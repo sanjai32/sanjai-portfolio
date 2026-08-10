@@ -16,7 +16,7 @@ export default function Experience() {
           eyebrow="Experience"
           title="Applications that are"
           accentWord="actually in use."
-          lede="Approximately one year of professional development work — building and maintaining systems that people inside the company depend on day to day."
+          lede="Approximately one year of professional development work — building and maintaining systems that people depend on day to day."
           accent="blue"
         />
 

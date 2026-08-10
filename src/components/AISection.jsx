@@ -14,7 +14,7 @@ const APPLIED = [
   {
     icon: Cpu,
     title: 'Local LLM integration',
-    text: 'A DeepSeek 32B model hosted on the company server, wired into the assessment platform as an answer-validation step.',
+    text: 'A DeepSeek 32B model hosted on a self-managed server, wired into the assessment platform as an answer-validation step.',
   },
   {
     icon: ScanEye,

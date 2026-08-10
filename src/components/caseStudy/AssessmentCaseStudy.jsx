@@ -68,11 +68,11 @@ export default function AssessmentCaseStudy({ project }) {
             <div className="min-w-0 flex-1">
               <p className="font-mono text-2xs uppercase tracking-[0.18em] text-fuchsia-300">Locally hosted model</p>
               <h4 className="mt-2 font-display text-[clamp(1.2rem,2.6vw,1.6rem)] font-bold tracking-tight text-white">
-                DeepSeek 32B, running on the company server
+                DeepSeek 32B, running on a self-managed server
               </h4>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
-                Answer validation runs against a model hosted on internal infrastructure rather than a third-party
-                API — assessment content never leaves the company's own server. The model participates as a
+                Answer validation runs against a model hosted on self-managed infrastructure rather than a third-party
+                API — assessment content never leaves it. The model participates as a
                 validation step inside the workflow.
               </p>
             </div>

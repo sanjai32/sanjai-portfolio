@@ -89,12 +89,12 @@ export const techCategories = [
     items: [
       {
         name: 'DeepSeek 32B',
-        use: 'Locally hosted model on the company server, used to validate candidate answers on the assessment platform.',
+        use: 'Locally hosted model used to validate candidate answers on the assessment platform.',
         projects: ['Assessment Platform'],
       },
       {
         name: 'Local LLM Hosting',
-        use: 'Running a model on internal infrastructure so assessment data never leaves the company server.',
+        use: 'Running a model on self-managed infrastructure so assessment data never leaves it.',
         projects: ['Assessment Platform'],
       },
       {
@@ -223,18 +223,25 @@ export const techCategories = [
     blurb: 'The day-to-day environment.',
     items: [
       {
-        name: 'PostgreSQL',
+        name: 'MySQL',
         use: 'Relational database backing the Django applications.',
         projects: ['Assessment Platform', 'Web Data Extraction'],
       },
       {
-        name: 'SQLite',
-        use: 'Local development database during early build and testing.',
-        projects: ['Assessment Platform', 'PDF Platform'],
+        name: 'PostgreSQL',
+        use: 'Relational database used alongside MySQL on Django projects.',
+        projects: [],
+      },
+      {
+        name: 'MongoDB',
+        use: 'Document storage where the data does not fit a fixed relational shape.',
+        projects: [],
       },
       { name: 'REST APIs', use: 'Designing and consuming the API contracts between backend and clients.', projects: [] },
       { name: 'Git', use: 'Version control and collaboration on every project.', projects: [] },
+      { name: 'GitHub', use: 'Hosting repositories and reviewing changes.', projects: [] },
       { name: 'Linux', use: 'Primary development and deployment environment.', projects: [] },
+      { name: 'Power BI', use: 'Building dashboards over cleaned datasets, with DAX measures and row-level security.', projects: [] },
     ],
   },
 ]
@@ -261,7 +268,7 @@ export const heroTech = [
     use:
       match?.use ??
       (t.name === 'AI/ML'
-        ? 'Local LLM integration, answer validation and a trained monitoring model in a live internal platform.'
+        ? 'Local LLM integration, answer validation and a trained monitoring model in a live production platform.'
         : 'Text recognition across scanned documents and automated extraction workflows.'),
   }
 })

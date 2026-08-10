@@ -15,13 +15,13 @@ export const projects = [
     category: 'AI / Full Stack / Assessment',
     categoryShort: 'AI + Assessments',
     accent: 'cyan',
-    status: 'Live — used internally',
+    status: 'Live in production',
     summary:
       "An assessment platform used by the company's HR team to run MCQ and technical assessments, with proctored and unproctored modes and a locally hosted model that validates candidate answers.",
     description: [
       "I worked on an assessment platform used by the company's HR team for candidate assessments. HR creates an assessment, candidates take it as MCQ or technical questions, and results come back through the same system.",
       'The platform runs in two modes. Unproctored assessments are completed without active monitoring. Proctored assessments add monitoring functionality, backed by a trained monitoring model that runs as part of that workflow.',
-      'Answer validation is handled by a DeepSeek 32B model hosted locally on the company server, so assessment content stays on internal infrastructure rather than going out to a third-party API.',
+      'Answer validation is handled by a DeepSeek 32B model hosted locally on a self-managed server, so assessment content stays on private infrastructure rather than going out to a third-party API.',
     ],
     problem:
       'HR needed a single place to create assessments, run them for candidates in either a monitored or unmonitored setting, and review results — instead of stitching together separate tools for questions, delivery and review.',
@@ -34,7 +34,7 @@ export const projects = [
       'Integrated the locally hosted DeepSeek 32B model into the answer-validation step.',
       'Worked on the proctored assessment flow and its monitoring-model integration.',
     ],
-    highlights: ['Production Application', 'Internal Company Platform', 'AI Integration', 'Full-Stack Development'],
+    highlights: ['Production Application', 'Live Platform', 'AI Integration', 'Full-Stack Development'],
     stack: {
       Backend: ['Python', 'Django', 'Django REST Framework'],
       Frontend: ['React', 'JavaScript'],
@@ -63,7 +63,7 @@ export const projects = [
         { id: 'proctored', label: 'Proctored', sub: 'Monitored', kind: 'flow', tone: 'violet', pos: [2.8, -1.6, 0.4], detail: 'The assessment runs with monitoring functionality enabled for the duration of the session.' },
         { id: 'monitor', label: 'Monitoring Model', sub: 'Trained model', kind: 'ai', tone: 'violet', pos: [2.8, -3.3, 0.4], detail: 'A trained monitoring model runs as part of the proctored assessment workflow.' },
         { id: 'validate', label: 'Answer Validation', sub: 'Backend step', kind: 'api', tone: 'cyan', pos: [0, -5.0, 0], detail: 'Submitted answers are passed into the validation step before results are produced.' },
-        { id: 'deepseek', label: 'DeepSeek 32B', sub: 'Local model', kind: 'ai', tone: 'magenta', pos: [0, -6.7, 0], detail: 'Hosted locally on the company server — assessment content is validated without leaving internal infrastructure.' },
+        { id: 'deepseek', label: 'DeepSeek 32B', sub: 'Local model', kind: 'ai', tone: 'magenta', pos: [0, -6.7, 0], detail: 'Hosted locally on a self-managed server — assessment content is validated without leaving private infrastructure.' },
         { id: 'results', label: 'Results', sub: 'Back to HR', kind: 'store', tone: 'blue', pos: [0, -8.4, 0], detail: 'Validated outcomes are stored and surfaced to the HR team for review.' },
       ],
       edges: [
@@ -89,16 +89,16 @@ export const projects = [
     category: 'Document Processing / FastAPI / Flutter',
     categoryShort: 'Document Processing',
     accent: 'violet',
-    status: 'Internal platform — web + mobile',
+    status: 'Production platform — web + mobile',
     summary:
-      'A comprehensive internal PDF platform covering organise, edit, security, optimise and conversion tooling — built so the company would not have to depend on expensive premium PDF services.',
+      'A comprehensive PDF platform covering organise, edit, security, optimise and conversion tooling — built to remove any dependence on expensive premium PDF services.',
     description: [
-      'I developed a comprehensive PDF processing platform for internal company use. The goal was to provide the PDF functionality people needed day to day without paying for premium document services.',
+      'I developed a comprehensive PDF processing platform. The goal was to provide the PDF functionality people needed day to day without paying for premium document services.',
       'The application supports large PDF files and ships as both a web application and a mobile application. The backend is FastAPI; the mobile client is Flutter.',
       'Rather than one library doing everything, the processing layer routes each operation to the engine best suited to it — page manipulation, low-level repair, text extraction, OCR and rendering are all handled by different specialised tools.',
     ],
     problem:
-      'Common document work — merging, splitting, converting, compressing, OCR — was spread across paid services. That meant recurring cost, and internal documents leaving company control.',
+      'Common document work — merging, splitting, converting, compressing, OCR — was spread across paid services. That meant recurring cost, and documents leaving our control.',
     solution:
       'A FastAPI service that routes each operation to a specialised PDF engine, exposed through a web client and a Flutter mobile app, running on the company\'s own infrastructure.',
     contribution: [
@@ -108,7 +108,7 @@ export const projects = [
       'Developed the Flutter mobile application against the same API.',
       'Handled large-file support across upload, processing and download.',
     ],
-    highlights: ['Internal Company Platform', 'Web + Mobile', 'Large File Processing', 'Document Engineering'],
+    highlights: ['Production Platform', 'Web + Mobile', 'Large File Processing', 'Document Engineering'],
     stack: {
       API: ['FastAPI', 'Uvicorn', 'Pydantic'],
       PDF: ['PyMuPDF', 'pypdf', 'pikepdf', 'pdfplumber', 'pdfminer.six', 'pdf2docx', 'img2pdf'],
@@ -193,7 +193,7 @@ export const projects = [
     category: 'Automation / Selenium / Django / React / OCR',
     categoryShort: 'Automation + Scraping',
     accent: 'blue',
-    status: 'Internal automation platform',
+    status: 'Production automation platform',
     summary:
       'An automated extraction system that navigates official websites, reaches the right page based on user input, pulls the required information and presents it through a React dashboard.',
     description: [

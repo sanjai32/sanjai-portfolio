@@ -10,20 +10,33 @@ export const experience = [
     period: 'Approximately 1 year', // TODO: replace with real dates
     current: true,
     intro:
-      'Working across the full stack on applications that are actually used inside the company — an assessment platform, a document-processing platform and an automated data-extraction system.',
+      'Working across the full stack on applications that are in real, day-to-day production use — an assessment platform, a document-processing platform and an automated data-extraction system.',
     responsibilities: [
       { label: 'Full-stack development', text: 'Building applications end to end, from API design through to the interface.' },
       { label: 'Django backend development', text: 'REST APIs, authentication, role-based access and business logic.' },
       { label: 'FastAPI development', text: 'Async endpoints handling file uploads and long-running document jobs.' },
       { label: 'React frontend development', text: 'Assessment interfaces and the data-extraction dashboard.' },
-      { label: 'Flutter application development', text: 'Mobile client for the internal document-processing platform.' },
+      { label: 'Flutter application development', text: 'Mobile client for the document-processing platform.' },
       { label: 'AI integration', text: 'Wiring a locally hosted model into an answer-validation workflow.' },
       { label: 'Automation', text: 'Selenium flows that navigate dynamic official websites unattended.' },
       { label: 'OCR', text: 'PaddleOCR, EasyOCR and Tesseract across extraction and document pipelines.' },
       { label: 'PDF processing', text: 'Routing document operations across specialised PDF engines.' },
-      { label: 'Production application development', text: 'Building and maintaining systems in day-to-day internal use.' },
+      { label: 'Production application development', text: 'Building and maintaining systems in day-to-day production use.' },
     ],
-    stack: ['Python', 'Django', 'DRF', 'FastAPI', 'React', 'Flutter', 'Selenium', 'OCR', 'PostgreSQL', 'Linux', 'Git'],
+    stack: [
+      'Python',
+      'Django',
+      'DRF',
+      'FastAPI',
+      'React',
+      'Flutter',
+      'Selenium',
+      'OCR',
+      'MySQL',
+      'PostgreSQL',
+      'Linux',
+      'Git',
+    ],
   },
 ]
 
@@ -44,7 +57,7 @@ export const journey = [
   {
     step: '02',
     title: 'Assessment Platform',
-    text: 'Built into a live internal platform: role-based flows, two assessment modes, real HR users.',
+    text: 'Built into a live platform: role-based flows, two assessment modes, real HR users.',
     tone: 'cyan',
   },
   {

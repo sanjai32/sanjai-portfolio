@@ -21,7 +21,7 @@ export default function Projects() {
           eyebrow="Featured Projects"
           title="Three systems,"
           accentWord="all in real use."
-          lede="An AI-assisted assessment platform, an internal document-processing platform on web and mobile, and an automated data-extraction system. Open any one for the full architecture."
+          lede="An AI-assisted assessment platform, a document-processing platform on web and mobile, and an automated data-extraction system. Open any one for the full architecture."
           accent="cyan"
         />
 

@@ -1,0 +1,533 @@
+================================================================================
+SANJAI KUMAR — PORTFOLIO
+Full content inventory of every detail presented on the site
+================================================================================
+
+Source of truth for all of this content:
+  src/data/site.js          identity + external links
+  src/data/experience.js    role, highlights, journey, process, learning
+  src/data/projects.js      the three projects + architecture diagrams
+  src/data/technologies.js  the full technology list
+
+Edit those four files and the whole site updates. Nothing below is hardcoded
+into components.
+
+
+================================================================================
+1. IDENTITY
+================================================================================
+
+Name              Sanjai Kumar
+Initials / logo   SK
+Role              Junior Software Developer
+Tagline           Full-Stack Development • Python • Django • AI/ML
+Location          India
+Experience        Approximately 1 year
+
+
+LINKS
+  GitHub    https://github.com/sanjai32
+  LinkedIn  https://www.linkedin.com/in/sanjai-kumar-808126276/
+  Email     sanjaikumar964@gmail.com
+  Resume    /resume.pdf   (2-page PDF, present in public/)
+
+
+================================================================================
+2. PAGE STRUCTURE (in order)
+================================================================================
+
+  Navbar            sticky, glass on scroll, active-section indicator
+  01  Hero          + interactive 3D technology system
+  --  Highlights    four qualitative stat cards
+  02  About         + 3D abstract system object
+  03  Journey       scroll-pinned horizontal timeline (6 stages)
+  04  Experience    current role and responsibilities
+  05  Projects      three project cards, each opening a full case study
+  05.1 Comparison   the three projects side by side
+  06  Tech Stack    3D technology ecosystem + filterable card wall
+  07  AI / ML       neural-network scene, applied vs. learning
+  08  How I Build   five-step engineering process
+  --  Contact       links + 3D backdrop
+  --  Footer
+
+Navigation items: Home · About · Experience · Projects · Tech Stack · AI/ML ·
+Contact, plus a Resume download button.
+
+
+================================================================================
+3. HERO
+================================================================================
+
+Eyebrow      Available for opportunities
+Name         Sanjai Kumar
+Role         Junior Software Developer
+Sub          Full-Stack · Python · Django · AI/ML
+
+Headline     Building real-world software, automation, and AI-powered
+             applications.
+
+Body         Full-stack developer with approximately 1 year of professional
+             experience building production-oriented applications using Python,
+             Django, React, FastAPI, Flutter, Selenium, OCR and AI technologies.
+
+Buttons      View My Work · Contact Me · Download Resume
+
+Technology badges (also the 8 orbiting 3D nodes):
+  Python · Django · React · FastAPI · Flutter · Selenium · AI/ML · OCR
+
+
+================================================================================
+4. PROFESSIONAL HIGHLIGHTS
+================================================================================
+
+  1 Year            Professional development experience
+  3                 Major application areas
+  Full Stack        Backend + frontend + mobile
+  AI + Automation   Real-world AI and automation workflows
+
+No invented metrics anywhere — no user counts, uptime, accuracy percentages or
+performance improvements.
+
+
+================================================================================
+5. ABOUT
+================================================================================
+
+Heading   I build practical software that solves real problems.
+
+Paragraph 1
+  I'm a Junior Software Developer focused on building practical software systems
+  that solve real problems. My work spans full-stack development, automation,
+  document processing, web scraping and AI-powered applications.
+
+Paragraph 2
+  I primarily work with Python, Django, React, FastAPI and Flutter, while
+  continuously expanding my knowledge in Machine Learning, Deep Learning,
+  Computer Vision and AI engineering.
+
+Paragraph 3
+  The three systems in my portfolio are all in real, day-to-day use —
+  an assessment platform with a locally hosted model, a document-processing
+  platform on web and mobile, and an automated data extraction system. Each one
+  started from a workflow someone was doing by hand.
+
+Info cards
+  Current Role   Junior Software Developer
+  Experience     ~1 Year
+  Focus          Full-Stack Development
+  Exploring      Machine Learning & AI
+
+
+================================================================================
+6. ENGINEERING JOURNEY (6 stages)
+================================================================================
+
+01  Full-Stack Development
+    Started with Django and React — APIs on one side, interfaces on the other,
+    and the contract between them.
+
+02  Assessment Platform
+    Built into a live platform: role-based flows, two assessment modes,
+    real HR users.
+
+03  AI Integration
+    Wired a locally hosted DeepSeek 32B model into answer validation, and a
+    trained monitoring model into proctoring.
+
+04  PDF & Document Engineering
+    FastAPI + Flutter platform routing document work across a dozen specialised
+    engines.
+
+05  Web Automation & Scraping
+    Selenium navigating dynamic official sites, with OCR resolving image and
+    CAPTCHA steps.
+
+06  Machine Learning Exploration
+    Now working outward from applied AI integration into the ML and
+    deep-learning fundamentals underneath it.
+
+
+================================================================================
+7. EXPERIENCE
+================================================================================
+
+Role      Junior Software Developer                              [CURRENT]
+Company   RediSolve Software Private Limited
+Period    Approximately 1 year                     [!] exact dates not yet set
+
+Intro
+  Working across the full stack on applications that are actually used inside
+  the company — an assessment platform, a document-processing platform and an
+  automated data-extraction system.
+
+Responsibilities
+  Full-stack development ......... Building applications end to end, from API
+                                   design through to the interface.
+  Django backend development ..... REST APIs, authentication, role-based access
+                                   and business logic.
+  FastAPI development ............ Async endpoints handling file uploads and
+                                   long-running document jobs.
+  React frontend development ..... Assessment interfaces and the data-extraction
+                                   dashboard.
+  Flutter application dev ........ Mobile client for the document-processing
+                                   platform.
+  AI integration ................. Wiring a locally hosted model into an
+                                   answer-validation workflow.
+  Automation ..................... Selenium flows that navigate dynamic official
+                                   websites unattended.
+  OCR ............................ PaddleOCR, EasyOCR and Tesseract across
+                                   extraction and document pipelines.
+  PDF processing ................. Routing document operations across
+                                   specialised PDF engines.
+  Production application dev ..... Building and maintaining systems in
+                                   day-to-day production use.
+
+Working with
+  Python · Django · DRF · FastAPI · React · Flutter · Selenium · OCR ·
+  PostgreSQL · Linux · Git
+
+NOT stated anywhere: salary, team size, awards, previous positions, exact
+start/end dates.
+
+
+================================================================================
+8. PROJECT 01 — AI-POWERED ASSESSMENT PLATFORM
+================================================================================
+
+Category   AI / Full Stack / Assessment
+Status     Live in production
+Accent     Cyan
+
+Summary
+  An assessment platform used by the company's HR team to run MCQ and technical
+  assessments, with proctored and unproctored modes and a locally hosted model
+  that validates candidate answers.
+
+Problem
+  HR needed a single place to create assessments, run them for candidates in
+  either a monitored or unmonitored setting, and review results — instead of
+  stitching together separate tools for questions, delivery and review.
+
+Solution
+  A Django + Django REST Framework backend with a React frontend, role-aware
+  flows for HR and candidates, two assessment modes, and a locally hosted LLM
+  wired in as an answer-validation step.
+
+My contribution
+  - Built backend APIs with DRF covering assessment creation, delivery and
+    result flows.
+  - Implemented role-based functionality separating HR and candidate journeys.
+  - Developed React interfaces for taking MCQ and technical assessments.
+  - Integrated the locally hosted DeepSeek 32B model into the answer-validation
+    step.
+  - Worked on the proctored assessment flow and its monitoring-model
+    integration.
+
+Assessment modes
+  Unproctored   Candidates complete the assessment without active monitoring.
+  Proctored     Runs with monitoring functionality enabled, backed by a trained
+                monitoring model.
+
+Key features
+  MCQ assessments · Technical assessments · Unproctored mode · Proctored mode ·
+  Monitoring model · AI answer validation · Role-based access · Result review
+
+Technology stack
+  Backend    Python, Django, Django REST Framework
+  Frontend   React, JavaScript
+  AI         DeepSeek 32B (local), Trained monitoring model, AI answer validation
+  Platform   REST APIs, Authentication, Role-based access, Relational database
+
+Architecture flow (interactive 3D diagram, 10 nodes)
+  HR → Create Assessment → Candidate → MCQ / Technical
+     → branches to Unproctored  ─┐
+     → branches to Proctored → Monitoring Model ─┤
+     → Answer Validation → DeepSeek 32B → Results
+
+Accuracy note shown on the site
+  "The AI is an answer-validation and monitoring component within the workflow.
+   It does not make hiring decisions."
+
+Deliberately NOT claimed: accuracy percentages, candidate counts, hiring
+decisions made by AI, performance improvements.
+
+
+================================================================================
+9. PROJECT 02 — PDF PROCESSING & DOCUMENT TOOLS
+================================================================================
+
+Category   Document Processing / FastAPI / Flutter
+Status     Production platform — web + mobile
+Accent     Violet
+
+Summary
+  A comprehensive PDF platform covering organise, edit, security,
+  optimise and conversion tooling — built so the company would not have to
+  depend on expensive premium PDF services.
+
+Problem
+  Common document work — merging, splitting, converting, compressing, OCR — was
+  spread across paid services. That meant recurring cost, and documents leaving
+  our control.
+
+Solution
+  A FastAPI service that routes each operation to a specialised PDF engine,
+  exposed through a web client and a Flutter mobile app, running on the
+  company's own infrastructure.
+
+My contribution
+  - Built the FastAPI backend and the endpoints behind every tool.
+  - Designed the processing layer that routes each operation to the right engine.
+  - Integrated the PDF, Office, OCR and image-processing libraries into one
+    pipeline.
+  - Developed the Flutter mobile application against the same API.
+  - Handled large-file support across upload, processing and download.
+
+Tool catalogue (31 tools in 6 groups)
+  Organize      Merge PDF, Split PDF, Remove Pages, Extract Pages,
+                Organize Pages, Duplex Scan Merge
+  Edit          Rotate PDF, Page Numbers, Watermark, Crop PDF, Sign PDF,
+                Edit PDF, PDF Forms
+  Security      Unlock PDF, Protect PDF, Redact PDF, Compare PDF
+  Optimize      Compress PDF, Repair PDF, OCR PDF
+  Convert to    JPG → PDF, Scan → PDF, Word → PDF, PowerPoint → PDF,
+                Excel → PDF, HTML → PDF
+  Convert from  PDF → JPG, PDF → Word, PDF → PowerPoint, PDF → Excel,
+                PDF → PDF/A
+
+Pipeline (6 stages)
+  Upload → Analyze → Process → Convert → Optimize → Export
+
+Processing engines (14, each with its role shown on hover)
+  PyMuPDF       Page rendering, rotation, redaction, image insertion, editing
+  pypdf         Merge, split, organise, page removal, page-level operations
+  pikepdf       Lower-level PDF repair and rewriting for malformed files
+  pdfplumber    Structured text extraction from pages
+  pdfminer.six  Text-extraction fallback when other parsers fail
+  pdf2docx      PDF → Word conversion
+  img2pdf       Image → PDF without re-encoding the source
+  WeasyPrint    HTML and rich text → PDF rendering
+  OCRmyPDF      Adds a searchable text layer to scanned PDFs
+  Tesseract     The OCR engine behind the searchable-PDF pipeline
+  OpenCV        Deskew, cleanup, scan handling before OCR
+  Pillow        Image handling, thumbnails, format conversion
+  NumPy         Array operations underpinning image processing
+  pi_heif       HEIF/HEIC support so phone photos convert cleanly
+
+Technology stack
+  API           FastAPI, Uvicorn, Pydantic
+  PDF           PyMuPDF, pypdf, pikepdf, pdfplumber, pdfminer.six, pdf2docx,
+                img2pdf
+  Office        python-docx, python-pptx, openpyxl, xlsxwriter, mammoth
+  HTML → PDF    WeasyPrint
+  OCR/Imaging   OCRmyPDF, Tesseract, OpenCV, Pillow, NumPy, pi_heif
+  Clients       Flutter, Dart, Web client
+
+Architecture (interactive 3D diagram, 14 nodes)
+  Flutter App + Web Client → FastAPI → Document Processing Layer
+    → PyMuPDF, pypdf, pikepdf, pdfplumber, pdf2docx, img2pdf, WeasyPrint,
+      OCRmyPDF, OpenCV, Pillow
+
+
+================================================================================
+10. PROJECT 03 — AUTOMATED WEB DATA EXTRACTION PLATFORM
+================================================================================
+
+Category   Automation / Selenium / Django / React / OCR
+Status     Production automation platform
+Accent     Blue
+
+Summary
+  An automated extraction system that navigates official websites, reaches the
+  right page based on user input, pulls the required information and presents it
+  through a React dashboard.
+
+Problem
+  Manually navigating official websites and retrieving information is repetitive
+  and time-consuming — the same sequence of clicks, forms and page hops,
+  repeated for every lookup.
+
+Solution
+  A Django backend that accepts the required input and orchestrates a Selenium
+  run: navigate, reach the target page, extract, resolve any image or CAPTCHA
+  step via OCR, validate, store, and surface the result in a React dashboard.
+
+My contribution
+  - Built the Selenium automation flows that navigate dynamic official websites
+    end to end.
+  - Developed Django REST APIs to accept input, trigger runs and expose results.
+  - Integrated PaddleOCR and EasyOCR for the image and CAPTCHA steps.
+  - Implemented validation and processing over extracted data before storage.
+  - Built the React dashboard where users submit input and review results.
+
+Key features
+  Input-driven runs · Automated navigation · Dynamic content handling ·
+  OCR fallback · Validation · React dashboard
+
+Technology stack
+  Backend      Python, Django, Django REST Framework
+  Automation   Selenium, Browser automation, Dynamic-site navigation
+  OCR          PaddleOCR, EasyOCR, OpenCV
+  Frontend     React, JavaScript
+
+Architecture flow (interactive 3D diagram, 12 nodes)
+  User → Input → Django API → Selenium → Browser → Official Website
+    → Navigate + Extract Data → OCR (PaddleOCR / EasyOCR)
+    → Validate & Process → Store → React Dashboard
+
+Note shown on the site
+  "The visualisation uses abstract UI representations — no real website content
+   is reproduced."
+
+Deliberately NOT claimed: scraping volumes, speed improvements, success rates.
+
+
+================================================================================
+11. PROJECT COMPARISON
+================================================================================
+
+  Project              Backend   Frontend        Main focus
+  -------------------  --------  --------------  ---------------------
+  Assessment Platform  Django    React           AI + Assessments
+  PDF Platform         FastAPI   Flutter + Web   Document Processing
+  Web Data Extraction  Django    React           Automation + Scraping
+
+
+================================================================================
+12. TECH STACK (8 categories, ~50 technologies)
+================================================================================
+
+Every entry carries a "how I use it" line and which projects it appears in.
+No proficiency bars or percentages anywhere.
+
+BACKEND       Python, Django, Django REST Framework, FastAPI, Uvicorn, Pydantic
+FRONTEND      React, JavaScript, HTML, CSS, Tailwind CSS
+MOBILE        Flutter, Dart
+AI / ML       DeepSeek 32B, Local LLM Hosting, AI Answer Validation,
+              Monitoring Model, Computer Vision, Machine Learning (learning)
+AUTOMATION    Selenium, Web Scraping, Browser Automation
+OCR           PaddleOCR, EasyOCR, Tesseract, OCRmyPDF
+PDF/DOCUMENTS PyMuPDF, pypdf, pikepdf, pdfplumber, pdfminer.six, pdf2docx,
+              img2pdf, WeasyPrint, python-docx, python-pptx, openpyxl,
+              xlsxwriter, mammoth, OpenCV, Pillow, NumPy, pi_heif
+DATABASES     MySQL, PostgreSQL, MongoDB
+& TOOLS       REST APIs, Git, GitHub, Linux, Power BI
+
+
+================================================================================
+13. AI / MACHINE LEARNING
+================================================================================
+
+Heading   Exploring intelligent systems.
+
+Intro
+  My professional work has introduced me to practical AI integration — AI-based
+  answer validation, monitoring models, OCR and computer vision workflows. I'm
+  currently expanding that foundation by learning Machine Learning and Deep
+  Learning.
+
+ALREADY APPLIED IN MY WORK
+  Local LLM integration   A DeepSeek 32B model hosted on the company server,
+                          wired into the assessment platform as an
+                          answer-validation step.
+  Monitoring model        A trained model participating in the proctored
+                          assessment workflow.
+  OCR & computer vision   PaddleOCR, EasyOCR, Tesseract and OpenCV across
+                          document pipelines and automated extraction runs.
+
+CURRENTLY EXPLORING
+  Machine Learning        Working through the fundamentals — models, training,
+                          evaluation.
+  Deep Learning           Neural network architectures and how they are trained.
+  Computer Vision         Building on the image-processing and OCR work already
+                          in my projects.
+  AI Engineering          Designing systems around models rather than just
+                          calling them.
+  LLM Applications        Extending the local-model integration work from the
+                          assessment platform.
+  AI-powered Automation   Combining automation workflows with model-driven
+                          decisions.
+
+Disclaimer shown on the site
+  "Listed as active learning, not professional expertise — the applied AI work
+   above is what has shipped."
+
+
+================================================================================
+14. HOW I BUILD SOFTWARE
+================================================================================
+
+Heading  Start from the workflow, not the feature list.
+
+01 Understand  Start with the business problem and the workflow people actually
+               follow today — not the feature list.
+02 Design      Break it into backend, frontend, data and integration layers, and
+               decide where each responsibility lives.
+03 Build       Implement with the technology that fits the job — the right PDF
+               engine, the right automation approach.
+04 Test        Validate against real workflows and the edge cases that only show
+               up with real documents and real sites.
+05 Improve     Tighten performance, reliability and usability once the system is
+               in front of the people using it.
+
+
+================================================================================
+15. CONTACT & FOOTER
+================================================================================
+
+Headline   Let's build something useful.
+
+Body       I'm interested in building reliable software, automation systems,
+           document-processing tools and practical AI-powered applications.
+
+Buttons    LinkedIn (professional profile) · GitHub (code and projects) ·
+           Email (direct message) · Resume (download PDF)
+
+Footer     Sanjai Kumar · Junior Software Developer
+           GitHub · LinkedIn · Email · back-to-top
+           © 2026 Sanjai Kumar
+           Built with React, Vite, Tailwind CSS, Framer Motion and
+           React Three Fiber.
+
+
+================================================================================
+16. SEO / METADATA
+================================================================================
+
+Title        Sanjai Kumar | Junior Software Developer | Full-Stack & AI
+Description  Portfolio of Sanjai Kumar, a Junior Software Developer building
+             full-stack applications, AI-powered assessment systems,
+             document-processing platforms and automation tools.
+Also set     Open Graph tags, Twitter/X card, JSON-LD Person schema,
+             canonical URL, favicon (SK monogram), OG image, robots.txt,
+             sitemap.xml
+
+[!] Domain placeholder "https://sanjaikumar.dev/" still appears in index.html
+    (canonical + og:url), public/robots.txt and public/sitemap.xml. Replace it
+    after your first deploy.
+
+
+================================================================================
+17. STILL TO FILL IN
+================================================================================
+
+  [x] public/resume.pdf — added (2 pages). Source: resume-source.html
+  [ ] Exact employment dates in src/data/experience.js (currently
+      "Approximately 1 year")
+  [ ] Real domain in index.html, robots.txt and sitemap.xml
+
+
+================================================================================
+18. WHAT IS DELIBERATELY ABSENT
+================================================================================
+
+Nothing on this site is invented. There are no:
+  fabricated years of experience · client names · user or candidate counts ·
+  revenue figures · performance metrics · AI or model accuracy percentages ·
+  certifications · awards · GitHub stars or contribution counts ·
+  testimonials · salary · uptime or production statistics ·
+  skill percentage bars · stock photography
+
+================================================================================
+END
+================================================================================

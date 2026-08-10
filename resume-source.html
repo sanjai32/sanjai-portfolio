@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Sanjai Kumar G — Junior Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink:       #16181d;
+    --body:      #33373f;
+    --muted:     #6b7280;
+    --accent:    #1a3866;
+    --accent-lt: #2d5da8;
+    --rule:      #d6dae1;
+  }
+
+  @page { size: A4; margin: 11mm 13mm; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    font-family: 'Inter', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 9.05pt;
+    line-height: 1.38;
+    color: var(--body);
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  /* ---------- header ---------- */
+  header { text-align: center; padding-bottom: 7pt; border-bottom: 1.6pt solid var(--accent); }
+
+  h1 {
+    font-size: 23pt;
+    font-weight: 800;
+    letter-spacing: -0.4pt;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .title {
+    margin-top: 3pt;
+    font-size: 9.6pt;
+    font-weight: 600;
+    color: var(--accent-lt);
+    letter-spacing: 0.1pt;
+  }
+
+  .contact {
+    margin-top: 4.5pt;
+    font-size: 8.7pt;
+    color: var(--muted);
+  }
+  .contact a { color: var(--muted); text-decoration: none; }
+  .sep { color: #b9bfc9; padding: 0 4pt; }
+
+  /* ---------- sections ---------- */
+  section { margin-top: 8pt; }
+  /* never let a section title strand itself at the foot of a page */
+  h2 { break-after: avoid; page-break-after: avoid; }
+  section > h2 + * { break-before: avoid; }
+
+  h2 {
+    font-size: 9.4pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9pt;
+    color: var(--accent);
+    padding-bottom: 2.5pt;
+    border-bottom: 0.7pt solid var(--rule);
+    margin-bottom: 6pt;
+  }
+
+  p.summary { text-align: justify; }
+
+  /* ---------- skills ---------- */
+  table.skills { width: 100%; border-collapse: collapse; }
+  table.skills td { padding: 1.9pt 0; vertical-align: top; }
+  table.skills td.k {
+    width: 78pt;
+    font-weight: 600;
+    color: var(--ink);
+    padding-right: 8pt;
+    white-space: nowrap;
+  }
+
+  /* ---------- entries ---------- */
+  .entry { margin-bottom: 6.5pt; break-inside: avoid; page-break-inside: avoid; }
+  .entry:last-child { margin-bottom: 0; }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10pt;
+  }
+  .role { font-size: 10pt; font-weight: 700; color: var(--ink); }
+  .when { font-size: 8.5pt; color: var(--muted); white-space: nowrap; font-weight: 500; }
+  .org { font-size: 9pt; font-weight: 500; color: var(--accent-lt); margin-top: 0.5pt; }
+
+  .stack {
+    font-size: 8.4pt;
+    color: var(--muted);
+    margin-top: 1.5pt;
+    letter-spacing: 0.05pt;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 7.5pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+    color: var(--accent);
+    background: #eef2f8;
+    border: 0.5pt solid #ccd7e8;
+    border-radius: 2pt;
+    padding: 0.6pt 3.5pt;
+    vertical-align: 1.2pt;
+  }
+
+  ul { list-style: none; margin-top: 3.5pt; }
+  li { position: relative; padding-left: 9pt; margin-bottom: 2.2pt; }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 1.5pt;
+    top: 4.1pt;
+    width: 2.4pt;
+    height: 2.4pt;
+    border-radius: 50%;
+    background: var(--accent-lt);
+  }
+  li:last-child { margin-bottom: 0; }
+  li b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- education ---------- */
+  table.edu { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.edu td { padding: 2.6pt 6pt 2.6pt 0; vertical-align: top; border-bottom: 0.5pt solid #eceef2; }
+  table.edu td:last-child { padding-right: 0; }
+  table.edu tr:last-child td { border-bottom: none; }
+  table.edu .deg { font-weight: 600; color: var(--ink); }
+  table.edu .inst { color: var(--body); }
+  table.edu .yr, table.edu .mk { color: var(--muted); font-size: 8.6pt; white-space: nowrap; text-align: right; }
+
+  .mini { margin-bottom: 5pt; break-inside: avoid; page-break-inside: avoid; }
+  .mini:last-child { margin-bottom: 0; }
+  .mini .mt { font-size: 9.4pt; font-weight: 700; color: var(--ink); }
+  .mini .ms { font-size: 8.4pt; color: var(--muted); margin-top: 0.5pt; }
+  .mini p { margin-top: 1.5pt; }
+
+  .inline-list { color: var(--body); }
+  .inline-list b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Sanjai Kumar G</h1>
+  <div class="title">Junior Software Developer &nbsp;·&nbsp; Full-Stack Development &nbsp;·&nbsp; Python &amp; Django &nbsp;·&nbsp; AI/ML</div>
+  <div class="contact">
+    <a href="mailto:sanjaikumar964@gmail.com">sanjaikumar964@gmail.com</a><span class="sep">|</span>+91 7904895701<span class="sep">|</span>Chennai, India
+    <br />
+    <a href="https://github.com/sanjai32">github.com/sanjai32</a><span class="sep">|</span><a href="https://www.linkedin.com/in/sanjai-kumar-808126276/">linkedin.com/in/sanjai-kumar-808126276</a>
+  </div>
+</header>
+
+<section>
+  <h2>Professional Summary</h2>
+  <p class="summary">
+    Junior Software Developer with approximately 1 year of professional experience building production applications that
+    are in day-to-day production use — an AI-assisted assessment platform, a document-processing
+    platform on web and mobile, and an automated web data-extraction system. Comfortable across Python, Django, Django
+    REST Framework, FastAPI, React and Flutter, with hands-on work in local LLM integration, browser automation and OCR.
+    Currently expanding into Machine Learning, Deep Learning and AI engineering.
+  </p>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <table class="skills">
+    <tr><td class="k">Languages</td><td>Python, JavaScript, Dart, SQL, HTML, CSS</td></tr>
+    <tr><td class="k">Backend</td><td>Django, Django REST Framework, FastAPI, Uvicorn, REST API design</td></tr>
+    <tr><td class="k">Frontend</td><td>React, Tailwind CSS</td></tr>
+    <tr><td class="k">Mobile</td><td>Flutter</td></tr>
+    <tr><td class="k">AI / ML</td><td>DeepSeek 32B (locally hosted), AI answer validation, monitoring model, Computer Vision, Machine Learning</td></tr>
+    <tr><td class="k">Automation</td><td>Selenium, browser automation, web scraping</td></tr>
+    <tr><td class="k">OCR</td><td>PaddleOCR, EasyOCR, Tesseract, OCRmyPDF</td></tr>
+    <tr><td class="k">Documents</td><td>PyMuPDF, pypdf, pikepdf, pdfplumber, pdfminer.six, pdf2docx, img2pdf, WeasyPrint, OpenCV, Pillow</td></tr>
+    <tr><td class="k">Databases</td><td>MySQL, PostgreSQL, MongoDB</td></tr>
+    <tr><td class="k">Tools</td><td>Git, GitHub, Linux, Power BI, VS Code, PyCharm, Jupyter</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Professional Experience</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="role">Junior Software Developer</span>
+      <span class="when">Approximately 1 year &nbsp;·&nbsp; Current</span>
+    </div>
+    <div class="org">RediSolve Software Private Limited &nbsp;·&nbsp; Chennai, India</div>
+    <ul>
+      <li>Build and maintain three production applications end to end — Django and FastAPI backends, React interfaces and a Flutter mobile client.</li>
+      <li>Design Django REST Framework and FastAPI services covering authentication, role-based access, business logic and long-running file processing jobs.</li>
+      <li>Integrate AI into production workflows: a locally hosted DeepSeek 32B model for answer validation, and a trained monitoring model used in proctored assessments.</li>
+      <li>Automate repetitive browser workflows with Selenium, using PaddleOCR and EasyOCR to resolve image and CAPTCHA steps.</li>
+      <li>Route document operations across specialised PDF engines, with large-file support across upload, processing and download.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="role">Data Analytics &amp; Science Intern</span>
+      <span class="when">1-month internship</span>
+    </div>
+    <div class="org">Imarticus Learning</div>
+    <ul>
+      <li>Collected, cleaned and prepared datasets from multiple sources for analysis.</li>
+      <li>Built interactive Power BI dashboards to visualise KPIs and business metrics.</li>
+      <li>Performed ETL operations using Power Query to transform raw data into structured formats.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Key Projects</h2>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="role">AI-Powered Assessment Platform</span>
+      <span class="when"><span class="tag">Live in Production</span></span>
+    </div>
+    <div class="stack">Django &nbsp;·&nbsp; Django REST Framework &nbsp;·&nbsp; React &nbsp;·&nbsp; DeepSeek 32B &nbsp;·&nbsp; Monitoring model</div>
+    <ul>
+      <li>Assessment platform used by the HR team to create and run MCQ and technical candidate assessments, currently live in production.</li>
+      <li>Two delivery modes — <b>unproctored</b>, and <b>proctored</b> with monitoring functionality backed by a trained model.</li>
+      <li>A <b>locally hosted DeepSeek 32B</b> model validates candidate answers on a self-managed server, so assessment content never leaves private infrastructure.</li>
+      <li>Built the DRF APIs for assessment creation, delivery and results, the role-based HR and candidate flows, and the React assessment interfaces.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="role">PDF Processing &amp; Document Tools Platform</span>
+      <span class="when"><span class="tag">Web + Mobile</span></span>
+    </div>
+    <div class="stack">FastAPI &nbsp;·&nbsp; Flutter &nbsp;·&nbsp; PyMuPDF &nbsp;·&nbsp; pypdf &nbsp;·&nbsp; OCRmyPDF &nbsp;·&nbsp; OpenCV</div>
+    <ul>
+      <li>Platform offering 30+ document tools: merge, split, extract and organise pages, rotate, watermark, crop, sign, forms, protect, unlock, redact, compare, compress, repair and OCR.</li>
+      <li>Conversion both to and from PDF — Word, PowerPoint, Excel, JPG, HTML and PDF/A.</li>
+      <li>Built so common document work would not depend on paid external services, keeping files on self-managed infrastructure.</li>
+      <li>Designed the processing layer that routes each operation to the most suitable engine (PyMuPDF, pypdf, pikepdf, pdfplumber, pdf2docx, img2pdf, WeasyPrint, OCRmyPDF, OpenCV).</li>
+      <li>Delivered the FastAPI backend, a web client and a Flutter mobile application, with large-file support throughout.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <span class="role">Automated Web Data Extraction Platform</span>
+      <span class="when"><span class="tag">Production</span></span>
+    </div>
+    <div class="stack">Django &nbsp;·&nbsp; React &nbsp;·&nbsp; Selenium &nbsp;·&nbsp; PaddleOCR &nbsp;·&nbsp; EasyOCR</div>
+    <ul>
+      <li>Replaces a repetitive manual lookup: the user supplies the required input, and the system navigates the target official website, reaches the correct page and extracts the data automatically.</li>
+      <li>Selenium drives a real browser through multi-step navigation, dynamic content and form interaction.</li>
+      <li>PaddleOCR and EasyOCR resolve the image and CAPTCHA steps in the workflow; extracted values are validated and processed before storage.</li>
+      <li>Built the Django REST APIs that orchestrate each run and the React dashboard where results are reviewed.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Additional Projects</h2>
+
+  <div class="mini">
+    <div class="mt">Supply Chain Management Analysis</div>
+    <div class="ms">Power BI &nbsp;·&nbsp; SQL &nbsp;·&nbsp; Excel &nbsp;·&nbsp; DAX</div>
+    <p>Cleaned supply chain data with SQL queries and Excel preprocessing, then built a Power BI dashboard covering
+      inventory, order fulfilment, supplier performance, transportation efficiency and costs using calculated fields
+      and DAX measures.</p>
+  </div>
+
+  <div class="mini">
+    <div class="mt">Cricket Data Analytics Dashboard</div>
+    <div class="ms">Power BI &nbsp;·&nbsp; DAX &nbsp;·&nbsp; Row-Level Security</div>
+    <p>Analysed delivery-level cricket data to track runs, wickets and player performance, with drill-down reports and
+      role-based access implemented through row-level security.</p>
+  </div>
+
+  <div class="mini">
+    <div class="mt">DoS Detection and Mitigation Framework for SDN-Based IoT Networks</div>
+    <div class="ms">Machine Learning &nbsp;·&nbsp; KNN &nbsp;·&nbsp; LightGBM</div>
+    <p>Hybrid approach using KNN for initial traffic classification and LightGBM for anomaly detection, with a workflow
+      that identifies suspicious traffic and generates real-time alerts for administrators.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <table class="edu">
+    <colgroup>
+      <col style="width:34%" /><col style="width:44%" /><col style="width:14%" /><col style="width:8%" />
+    </colgroup>
+    <tr>
+      <td class="deg">Bachelor of Engineering, Computer Science</td>
+      <td class="inst">SA Engineering College</td>
+      <td class="yr">2021 – 2025</td>
+      <td class="mk">80%</td>
+    </tr>
+    <tr>
+      <td class="deg">Higher Secondary (Computer Science)</td>
+      <td class="inst">SethuBhaskara Matriculation Higher Secondary School</td>
+      <td class="yr">2020 – 2021</td>
+      <td class="mk">85.6%</td>
+    </tr>
+    <tr>
+      <td class="deg">SSLC</td>
+      <td class="inst">St. Joseph's Matriculation School</td>
+      <td class="yr"></td>
+      <td class="mk">83.6%</td>
+    </tr>
+  </table>
+</section>
+
+<section>
+  <h2>Certifications</h2>
+  <p class="inline-list">
+    <b>AWS Cloud</b> &nbsp;·&nbsp; <b>Full Stack Development</b> (internship certification) &nbsp;·&nbsp;
+    <b>Data Science and Analytics</b> (internship certification)
+  </p>
+</section>
+
+</body>
+</html>

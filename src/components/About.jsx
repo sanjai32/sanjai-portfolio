@@ -83,7 +83,7 @@ export default function About() {
                   engineering.
                 </p>
                 <p>
-                  The three systems in my portfolio are all internal applications in real use — an assessment platform
+                  The three systems in my portfolio are all in real, day-to-day use — an assessment platform
                   with a locally hosted model, a document-processing platform on web and mobile, and an automated data
                   extraction system. Each one started from a workflow someone was doing by hand.
                 </p>
