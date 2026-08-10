@@ -17,13 +17,13 @@ const TONE_HEX = {
 export function OrbitFallback({ items = [], label = 'System', className = '' }) {
   return (
     <div className={`relative flex aspect-square w-full items-center justify-center ${className}`}>
-      <div className="absolute inset-[8%] rounded-full border border-white/[0.06]" />
+      <div className="absolute inset-[8%] rounded-full border border-line/[0.08]" />
       <div className="absolute inset-[22%] rounded-full border border-cyan-400/15" />
       <div className="absolute inset-[36%] rounded-full border border-violet-400/15" />
       <div className="absolute inset-[30%] rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.16),transparent_70%)] blur-2xl" />
 
-      <div className="relative z-10 flex h-24 w-24 items-center justify-center rounded-2xl border border-cyan-400/30 bg-ink-900/80 backdrop-blur-xl">
-        <span className="font-mono text-2xs uppercase tracking-[0.2em] text-cyan-300">{label}</span>
+      <div className="relative z-10 flex h-24 w-24 items-center justify-center rounded-2xl border border-cyan-400/30 bg-elev/80 backdrop-blur-xl">
+        <span className="font-mono text-2xs uppercase tracking-[0.2em] text-acc-cyan">{label}</span>
       </div>
 
       {items.map((item, i) => {
@@ -47,7 +47,7 @@ export function OrbitFallback({ items = [], label = 'System', className = '' }) 
                 '--tw-ring-color': 'rgba(255,255,255,0.12)',
               }}
             />
-            <span className="whitespace-nowrap text-[11px] font-semibold text-slate-300">
+            <span className="whitespace-nowrap text-[11px] font-semibold text-body">
               {item.name ?? item}
             </span>
           </div>
@@ -86,8 +86,8 @@ export function FlowFallback({ architecture, onSelect, activeId, className = '' 
                   onClick={() => onSelect?.(node.id)}
                   className={`group relative min-w-[142px] max-w-[210px] flex-1 rounded-xl border px-3.5 py-3 text-left transition-all duration-300 ${
                     active
-                      ? 'border-white/25 bg-white/[0.07]'
-                      : 'border-white/10 bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]'
+                      ? 'border-line/30 bg-line/[0.08]'
+                      : 'border-line/12 bg-line/[0.03] hover:border-line/25 hover:bg-line/[0.055]'
                   }`}
                   style={active ? { boxShadow: `0 0 0 1px ${color}55, 0 18px 40px -22px ${color}` } : undefined}
                 >
@@ -95,7 +95,7 @@ export function FlowFallback({ architecture, onSelect, activeId, className = '' 
                     className="absolute left-0 top-3 h-[calc(100%-1.5rem)] w-[2px] rounded-full"
                     style={{ background: color, opacity: active ? 1 : 0.5 }}
                   />
-                  <span className="block font-display text-[13px] font-bold leading-tight text-white">
+                  <span className="block font-display text-[13px] font-bold leading-tight text-fg">
                     {node.label}
                   </span>
                   {node.sub && (
@@ -108,7 +108,7 @@ export function FlowFallback({ architecture, onSelect, activeId, className = '' 
             })}
           </div>
           {ri < rows.length - 1 && (
-            <ArrowDown className="my-1.5 h-4 w-4 shrink-0 text-slate-700" aria-hidden="true" />
+            <ArrowDown className="my-1.5 h-4 w-4 shrink-0 text-dim/70" aria-hidden="true" />
           )}
         </div>
       ))}
@@ -124,7 +124,7 @@ export function StackFallback({ className = '' }) {
         {[0, 1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="absolute inset-0 rounded-lg border border-white/12 bg-gradient-to-br from-slate-900/90 to-ink-900/90"
+            className="absolute inset-0 rounded-lg border border-line/15 bg-gradient-to-br from-slate-900/90 to-ink-900/90"
             style={{
               transform: `translate(${i * 13}px, ${i * -11}px) rotate(${i * -1.6}deg)`,
               boxShadow: '0 24px 50px -30px rgba(0,0,0,1)',
@@ -145,29 +145,86 @@ export function StackFallback({ className = '' }) {
   )
 }
 
-/** Abstract browser stand-in for the scraping scene. */
-export function BrowserFallback({ className = '' }) {
+/**
+ * Court-run stand-in: the four portals, the CAPTCHA gate and the case record —
+ * the same three moving parts the 3D scene shows.
+ */
+export function CourtFallback({ className = '' }) {
+  const courts = ['Calcutta', 'Madras', 'Karnataka', 'Bombay']
+  const fields = ['Case No.', 'Filing No.', 'CNR']
+
   return (
-    <div className={`relative flex h-full w-full items-center justify-center p-6 ${className}`}>
-      <div className="w-full max-w-md overflow-hidden rounded-xl border border-blue-400/25 bg-ink-900/85 shadow-[0_40px_90px_-50px_rgba(59,130,246,0.9)]">
-        <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-3 py-2.5">
-          <span className="h-2 w-2 rounded-full bg-red-500/70" />
-          <span className="h-2 w-2 rounded-full bg-amber-500/70" />
-          <span className="h-2 w-2 rounded-full bg-green-500/70" />
-          <span className="ml-2 h-2.5 flex-1 rounded-full bg-white/[0.06]" />
+    <div className={`relative flex h-full w-full flex-col items-center justify-center gap-4 p-5 ${className}`}>
+      {/* the portals being cycled through */}
+      <ul className="flex flex-wrap justify-center gap-2">
+        {courts.map((court, i) => (
+          <li
+            key={court}
+            className="rounded-lg border px-2.5 py-1.5 font-mono text-[10px] tracking-tight"
+            style={{
+              borderColor: i === 0 ? 'rgba(59,130,246,0.5)' : 'rgba(255,255,255,0.1)',
+              background: i === 0 ? 'rgba(59,130,246,0.08)' : 'transparent',
+              color: i === 0 ? '#bfdbfe' : '#64748b',
+            }}
+          >
+            {court}
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex w-full max-w-md items-stretch gap-3">
+        {/* CAPTCHA gate */}
+        <div className="flex w-[104px] shrink-0 flex-col justify-center rounded-lg border border-fuchsia-400/40 bg-fuchsia-500/[0.05] p-2.5">
+          <div className="flex items-end justify-center gap-1">
+            {[0.55, 0.8, 0.45, 0.7, 0.6].map((h, i) => (
+              <span
+                key={i}
+                className="w-1.5 rounded-sm bg-fuchsia-200/60"
+                style={{ height: `${h * 22}px`, transform: `rotate(${i % 2 ? 8 : -8}deg)` }}
+              />
+            ))}
+          </div>
+          <p className="mt-2 text-center font-mono text-[7px] uppercase tracking-[0.14em] text-acc-magenta">
+            captcha → ocr
+          </p>
         </div>
-        <div className="space-y-2.5 p-5">
-          <div className="h-2 w-1/3 rounded-full bg-cyan-400/70" />
-          {[70, 92, 58, 84].map((w, i) => (
-            <div key={i} className="h-1.5 rounded-full bg-slate-600/45" style={{ width: `${w}%` }} />
-          ))}
-          <div className="mt-4 rounded-lg border border-cyan-400/50 bg-cyan-400/[0.07] p-3">
-            <div className="font-mono text-2xs uppercase tracking-[0.16em] text-cyan-300">target field</div>
-            <div className="mt-2 h-1.5 w-2/3 rounded-full bg-cyan-400/40" />
+
+        {/* the browser mid-run */}
+        <div className="min-w-0 flex-1 overflow-hidden rounded-lg border border-blue-400/25 bg-elev/85">
+          <div className="flex items-center gap-1.5 border-b border-line/10 bg-line/[0.035] px-2 py-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-red-500/60" />
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500/60" />
+            <span className="h-1.5 w-1.5 rounded-full bg-green-500/60" />
+            <span className="ml-1 h-1.5 flex-1 rounded-full bg-line/[0.08]" />
+          </div>
+          <div className="space-y-1.5 p-2.5">
+            <div className="h-1.5 w-1/3 rounded-full bg-cyan-400/70" />
+            {[82, 96, 64].map((w, i) => (
+              <div key={i} className="h-[3px] rounded-full bg-slate-600/45" style={{ width: `${w}%` }} />
+            ))}
+            <div className="!mt-2.5 rounded border border-cyan-400/45 bg-cyan-400/[0.07] p-1.5">
+              <div className="font-mono text-[7px] uppercase tracking-[0.14em] text-acc-cyan">case search</div>
+            </div>
           </div>
         </div>
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.14),transparent_65%)] blur-2xl" />
+
+      {/* the extracted record */}
+      <div className="w-full max-w-md rounded-lg border border-cyan-400/30 bg-cyan-400/[0.03] p-3">
+        <p className="font-mono text-[7px] uppercase tracking-[0.16em] text-acc-cyan">case record</p>
+        <dl className="mt-2 space-y-1.5">
+          {fields.map((field, i) => (
+            <div key={field} className="flex items-center gap-2.5">
+              <dt className="w-[58px] shrink-0 font-mono text-[8px] uppercase tracking-[0.1em] text-faint">
+                {field}
+              </dt>
+              <dd className="h-[3px] flex-1 rounded-full bg-cyan-400/40" style={{ maxWidth: `${88 - i * 14}%` }} />
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(59,130,246,0.12),transparent_65%)] blur-2xl" />
     </div>
   )
 }
@@ -203,10 +260,10 @@ export function SceneSkeleton({ label = 'Loading scene' }) {
     <div className="flex h-full w-full items-center justify-center">
       <div className="flex flex-col items-center gap-3">
         <div className="relative h-10 w-10">
-          <span className="absolute inset-0 rounded-full border border-cyan-400/25" />
-          <span className="absolute inset-0 animate-pulse-ring rounded-full border border-cyan-400/50" />
+          <span className="absolute inset-0 rounded-full border border-acc-cyan/25" />
+          <span className="absolute inset-2 rounded-full border border-acc-cyan/50" />
         </div>
-        <span className="font-mono text-2xs uppercase tracking-[0.2em] text-slate-600">{label}</span>
+        <span className="font-mono text-2xs uppercase tracking-[0.2em] text-dim">{label}</span>
       </div>
     </div>
   )

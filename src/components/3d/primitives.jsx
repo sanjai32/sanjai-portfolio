@@ -13,6 +13,22 @@ export const TONES = {
 
 export const toneColor = (tone) => TONES[tone] ?? TONES.cyan
 
+/**
+ * Scene palette. WebGL cannot read CSS variables, so the values the 3D scenes
+ * need are mirrored here — one place to change fog, particle colour and label
+ * legibility across every scene.
+ */
+export const SCENE = {
+  fog: '#050505',
+  particle: '#93c5fd',
+  glow: 1,
+  labelShadow: '0 2px 12px rgba(0,0,0,0.95)',
+}
+
+export function useScenePalette() {
+  return SCENE
+}
+
 /* ------------------------------------------------------------------ *
  * Glow sprite texture — generated once on a 2D canvas, shared by every
  * halo in the app. Avoids shipping any image asset.
@@ -39,13 +55,14 @@ export function getGlowTexture() {
 /** Soft additive bloom behind an object. */
 export function Halo({ color = TONES.cyan, scale = 2.2, opacity = 0.55 }) {
   const texture = useMemo(() => getGlowTexture(), [])
+  const { glow } = useScenePalette()
   return (
     <sprite scale={[scale, scale, 1]}>
       <spriteMaterial
         map={texture}
         color={color}
         transparent
-        opacity={opacity}
+        opacity={opacity * glow}
         depthWrite={false}
         blending={THREE.AdditiveBlending}
       />
@@ -87,6 +104,7 @@ export function GlowNode({
   const mesh = useRef()
   const color = toneColor(node.tone)
   const Geo = GEOMETRY[node.kind] ?? GEOMETRY.api
+  const { labelShadow } = useScenePalette()
 
   useFrame((state, delta) => {
     if (!group.current) return
@@ -147,11 +165,12 @@ export function GlowNode({
         >
           <div
             className="whitespace-nowrap text-center"
-            style={{ opacity: dimmed ? 0.35 : 1 }}
+            style={{ opacity: dimmed ? 0.35 : 1, textShadow: labelShadow }}
           >
             <div
-              className="font-display text-[13px] font-bold leading-tight tracking-tight"
-              style={{ color: active ? '#fff' : '#dbeafe' }}
+              className={`font-display text-[13px] font-bold leading-tight tracking-tight ${
+                active ? 'text-fg' : 'text-fg/85'
+              }`}
             >
               {node.label}
             </div>
@@ -230,8 +249,10 @@ export function FlowEdge({ from, to, color = TONES.cyan, active = false, dimmed 
  * ------------------------------------------------------------------ */
 
 /** Drifting dust. One draw call — a single `points` object. */
-export function Particles({ count = 240, radius = 14, color = '#7dd3fc', size = 0.045, speed = 0.02 }) {
+export function Particles({ count = 240, radius = 14, color, size = 0.045, speed = 0.02 }) {
   const ref = useRef()
+  const palette = useScenePalette()
+  const resolved = color ?? palette.particle
 
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3)
@@ -260,7 +281,7 @@ export function Particles({ count = 240, radius = 14, color = '#7dd3fc', size = 
       </bufferGeometry>
       <pointsMaterial
         size={size}
-        color={color}
+        color={resolved}
         transparent
         opacity={0.55}
         sizeAttenuation
@@ -316,4 +337,13 @@ export function GridFloor({ y = -6, size = 40, divisions = 40, color = '#1e3a5f'
   }, [size, divisions, color, opacity])
 
   return <primitive object={grid} position={[0, y, 0]} raycast={() => null} />
+}
+
+/**
+ * Fog that matches the page background. Without this the scene fades to black
+ * in light mode, which reads as a hole punched in the page.
+ */
+export function SceneFog({ near = 12, far = 28 }) {
+  const { fog } = useScenePalette()
+  return <fog attach="fog" args={[fog, near, far]} />
 }

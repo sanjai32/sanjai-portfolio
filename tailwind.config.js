@@ -4,6 +4,25 @@ export default {
   theme: {
     extend: {
       colors: {
+        /* Theme-aware semantic colours. These resolve through the CSS custom
+           properties in index.css, so light/dark is a token swap. */
+        canvas: 'rgb(var(--c-bg) / <alpha-value>)',
+        elev: 'rgb(var(--c-elev) / <alpha-value>)',
+        line: 'rgb(var(--c-line) / <alpha-value>)',
+        fg: 'rgb(var(--c-fg) / <alpha-value>)',
+        body: 'rgb(var(--c-body) / <alpha-value>)',
+        muted: 'rgb(var(--c-muted) / <alpha-value>)',
+        faint: 'rgb(var(--c-faint) / <alpha-value>)',
+        dim: 'rgb(var(--c-dim) / <alpha-value>)',
+        /* Accent text. Uses the lifted --t-* ramp, not the saturated brand
+           values, so small coloured text stays legible on near-black. */
+        acc: {
+          cyan: 'rgb(var(--t-cyan) / <alpha-value>)',
+          blue: 'rgb(var(--t-blue) / <alpha-value>)',
+          violet: 'rgb(var(--t-violet) / <alpha-value>)',
+          magenta: 'rgb(var(--t-magenta) / <alpha-value>)',
+          emerald: 'rgb(var(--t-emerald) / <alpha-value>)',
+        },
         ink: {
           950: '#050505',
           900: '#080808',
@@ -60,11 +79,6 @@ export default {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
         },
-        'pulse-ring': {
-          '0%': { transform: 'scale(0.9)', opacity: '0.55' },
-          '70%': { transform: 'scale(1.6)', opacity: '0' },
-          '100%': { transform: 'scale(1.6)', opacity: '0' },
-        },
         'sheen': {
           '0%': { transform: 'translateX(-120%)' },
           '100%': { transform: 'translateX(220%)' },
@@ -84,7 +98,6 @@ export default {
       },
       animation: {
         'float-y': 'float-y 7s ease-in-out infinite',
-        'pulse-ring': 'pulse-ring 2.6s cubic-bezier(0.22,1,0.36,1) infinite',
         sheen: 'sheen 1.1s cubic-bezier(0.22,1,0.36,1)',
         'dash-flow': 'dash-flow 1s linear infinite',
         caret: 'caret 1.1s steps(1) infinite',

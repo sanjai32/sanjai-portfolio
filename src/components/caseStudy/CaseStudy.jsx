@@ -3,20 +3,20 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import AssessmentCaseStudy from './AssessmentCaseStudy'
 import PdfCaseStudy from './PdfCaseStudy'
-import ScrapingCaseStudy from './ScrapingCaseStudy'
+import CourtCaseStudy from './CourtCaseStudy'
 import { getProject } from '../../data/projects'
 import { suspendScenes } from '../3d/sceneGate'
 
 const BODIES = {
   assessment: AssessmentCaseStudy,
+  court: CourtCaseStudy,
   pdf: PdfCaseStudy,
-  scraping: ScrapingCaseStudy,
 }
 
 const ACCENT = {
-  cyan: { text: 'text-cyan-300', bar: 'from-cyan-400 to-blue-500', glow: 'rgba(34,211,238,0.2)' },
-  violet: { text: 'text-violet-300', bar: 'from-violet-400 to-fuchsia-500', glow: 'rgba(139,92,246,0.2)' },
-  blue: { text: 'text-blue-300', bar: 'from-blue-400 to-cyan-400', glow: 'rgba(59,130,246,0.2)' },
+  cyan: { text: 'text-acc-cyan', bar: 'from-cyan-400 to-blue-500', glow: 'rgba(34,211,238,0.2)' },
+  violet: { text: 'text-acc-violet', bar: 'from-violet-400 to-fuchsia-500', glow: 'rgba(139,92,246,0.2)' },
+  blue: { text: 'text-acc-blue', bar: 'from-blue-400 to-cyan-400', glow: 'rgba(59,130,246,0.2)' },
 }
 
 /**
@@ -57,11 +57,24 @@ export default function CaseStudy({ projectId, onClose }) {
       releaseScenes()
       window.removeEventListener('keydown', onKey)
       clearTimeout(focusTimer)
+
       document.body.style.position = ''
       document.body.style.top = ''
       document.body.style.width = ''
+
+      // Un-fixing the body drops the document back to scroll 0, so we have to
+      // put it back — but `html { scroll-behavior: smooth }` would animate that
+      // as a visible scroll all the way down the page. Suspend smooth scrolling
+      // for the restore, then hand it back.
+      const html = document.documentElement
+      const previousBehavior = html.style.scrollBehavior
+      html.style.scrollBehavior = 'auto'
       window.scrollTo(0, scrollY)
-      restoreFocus.current?.focus?.()
+      html.style.scrollBehavior = previousBehavior
+
+      // preventScroll matters here too: re-focusing the card's button would
+      // otherwise scroll it into view and undo the restore.
+      restoreFocus.current?.focus?.({ preventScroll: true })
     }
   }, [project, onClose])
 
@@ -84,18 +97,18 @@ export default function CaseStudy({ projectId, onClose }) {
           {/* Opaque, not blurred: a backdrop-filter here would make the
               compositor blur the whole live page every frame, and at this
               opacity there is nothing left to see through it anyway. */}
-          <div className="absolute inset-0 bg-[#040406]" onClick={onClose} aria-hidden="true" />
+          <div className="absolute inset-0 bg-canvas" onClick={onClose} aria-hidden="true" />
 
           <motion.div
             initial={{ opacity: 0, y: 40, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.99 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 flex flex-col sm:inset-3 sm:rounded-3xl sm:border sm:border-white/10 lg:inset-6"
-            style={{ background: 'linear-gradient(180deg, #0a0a0f 0%, #050505 100%)' }}
+            className="absolute inset-0 flex flex-col sm:inset-3 sm:rounded-3xl sm:border sm:border-line/12 lg:inset-6"
+            style={{ background: 'linear-gradient(180deg, rgb(var(--c-elev)) 0%, rgb(var(--c-bg)) 100%)' }}
           >
             {/* ── Header ── */}
-            <header className="relative z-10 shrink-0 border-b border-white/8 bg-ink-950">
+            <header className="relative z-10 shrink-0 border-b border-line/10 bg-canvas">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 -top-24 h-48 blur-3xl"
@@ -107,14 +120,14 @@ export default function CaseStudy({ projectId, onClose }) {
                     <span className={`font-mono text-2xs font-bold tracking-[0.2em] ${accent.text}`}>
                       {project.number}
                     </span>
-                    <span className="h-3 w-px bg-white/15" />
-                    <span className="truncate font-mono text-2xs uppercase tracking-[0.14em] text-slate-500">
+                    <span className="h-3 w-px bg-line/20" />
+                    <span className="truncate font-mono text-2xs uppercase tracking-[0.14em] text-faint">
                       {project.category}
                     </span>
                   </div>
                   <h2
                     id="case-study-title"
-                    className="mt-2 font-display text-[clamp(1.25rem,3.4vw,2.1rem)] font-extrabold leading-tight tracking-tight text-white"
+                    className="mt-2 font-display text-[clamp(1.25rem,3.4vw,2.1rem)] font-extrabold leading-tight tracking-tight text-fg"
                   >
                     {project.title}
                   </h2>
@@ -125,7 +138,7 @@ export default function CaseStudy({ projectId, onClose }) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close case study"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.09] hover:text-white"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line/15 bg-line/[0.045] text-body transition-all duration-300 hover:-translate-y-0.5 hover:border-line/35 hover:bg-line/[0.1] hover:text-fg"
                 >
                   <X className="h-4.5 w-4.5" />
                 </button>
@@ -138,7 +151,7 @@ export default function CaseStudy({ projectId, onClose }) {
               <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
                 {Body && <Body project={project} scrollRef={scrollRef} />}
 
-                <div className="mt-16 flex justify-center border-t border-white/8 pt-10">
+                <div className="mt-16 flex justify-center border-t border-line/10 pt-10">
                   <button type="button" onClick={onClose} className="btn-ghost">
                     Close case study
                   </button>

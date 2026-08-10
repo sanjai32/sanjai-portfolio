@@ -50,7 +50,7 @@ export default function PdfCaseStudy({ project, scrollRef }) {
         <div className="grid gap-4 lg:grid-cols-3">
           {project.description.map((paragraph, i) => (
             <Reveal key={i} from="up" delay={i * 0.06}>
-              <p className="text-sm leading-relaxed text-slate-400">{paragraph}</p>
+              <p className="text-sm leading-relaxed text-muted">{paragraph}</p>
             </Reveal>
           ))}
         </div>
@@ -58,10 +58,10 @@ export default function PdfCaseStudy({ project, scrollRef }) {
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           {CALLOUTS.map(({ icon: Icon, title, text }) => (
             <Reveal key={title} from="up">
-              <div className="h-full rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-                <Icon className="h-4 w-4 text-violet-300" aria-hidden="true" />
-                <h4 className="mt-3.5 font-display text-[13px] font-bold text-white">{title}</h4>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{text}</p>
+              <div className="h-full rounded-2xl border border-line/10 bg-line/[0.025] p-5">
+                <Icon className="h-4 w-4 text-acc-violet" aria-hidden="true" />
+                <h4 className="mt-3.5 font-display text-[13px] font-bold text-fg">{title}</h4>
+                <p className="mt-1.5 text-xs leading-relaxed text-faint">{text}</p>
               </div>
             </Reveal>
           ))}
@@ -75,7 +75,7 @@ export default function PdfCaseStudy({ project, scrollRef }) {
       {/* ── Scroll-driven document stack ── */}
       <div ref={stackRef}>
         <Block index="03" title="Document pipeline" accent="violet">
-          <div className="relative overflow-hidden rounded-3xl border border-white/8 bg-ink-900/40">
+          <div className="relative overflow-hidden rounded-3xl border border-line/10 bg-elev/40">
             <div className="relative h-[420px] sm:h-[480px]">
               <Stage
                 priority
@@ -89,7 +89,7 @@ export default function PdfCaseStudy({ project, scrollRef }) {
               </Stage>
 
               {tier !== 'none' && (
-                <p className="pointer-events-none absolute inset-x-0 bottom-4 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-slate-700">
+                <p className="pointer-events-none absolute inset-x-0 bottom-4 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-dim/70">
                   scroll to separate the layers · hover an engine
                 </p>
               )}
@@ -107,7 +107,7 @@ export default function PdfCaseStudy({ project, scrollRef }) {
       </Block>
 
       <Block index="05" title="Processing engines" accent="violet">
-        <p className="-mt-2 mb-5 max-w-2xl text-sm leading-relaxed text-slate-500">
+        <p className="-mt-2 mb-5 max-w-2xl text-sm leading-relaxed text-faint">
           No single library covers everything a PDF platform needs. Each operation is routed to the engine that
           handles it best — hover any card for what it is responsible for.
         </p>

@@ -12,18 +12,25 @@ import { useScrollProgress } from '../../hooks/useScrollProgress'
  */
 export function AmbientBackdrop() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-ink-950">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-canvas">
       {/* base wash */}
-      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,#0d1220_0%,#070709_45%,#050505_100%)]" />
+      <div className="absolute inset-0 bg-canvas" />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(120% 80% at 50% -10%, rgb(var(--c-blue) / 0.09) 0%, transparent 45%)',
+        }}
+      />
 
       {/* grid, fading out toward the bottom of the viewport */}
       <div className="grid-bg absolute inset-0 opacity-70 [mask-image:radial-gradient(100%_70%_at_50%_0%,#000_10%,transparent_75%)]" />
 
       {/* aurora blooms — static by design, see the note above */}
       <div className="absolute inset-0">
-        <div className="absolute -left-[12%] top-[4%] h-[46vw] w-[46vw] rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.16),transparent_62%)] blur-[70px]" />
-        <div className="absolute -right-[10%] top-[24%] h-[52vw] w-[52vw] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.16),transparent_62%)] blur-[80px]" />
-        <div className="absolute bottom-[-14%] left-[26%] h-[44vw] w-[44vw] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.13),transparent_62%)] blur-[80px]" />
+        <div className="absolute -left-[12%] top-[4%] h-[46vw] w-[46vw] rounded-full bg-[radial-gradient(circle,rgb(var(--c-cyan) / var(--glow-a)),transparent_62%)] blur-[70px]" />
+        <div className="absolute -right-[10%] top-[24%] h-[52vw] w-[52vw] rounded-full bg-[radial-gradient(circle,rgb(var(--c-violet) / var(--glow-a)),transparent_62%)] blur-[80px]" />
+        <div className="absolute bottom-[-14%] left-[26%] h-[44vw] w-[44vw] rounded-full bg-[radial-gradient(circle,rgb(var(--c-blue) / var(--glow-a)),transparent_62%)] blur-[80px]" />
       </div>
 
       {/* No film grain here. A full-viewport noise layer has to be repainted
@@ -32,7 +39,12 @@ export function AmbientBackdrop() {
           for small, static surfaces. */}
 
       {/* vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(100%_100%_at_50%_50%,transparent_55%,rgba(0,0,0,0.65)_100%)]" />
+      <div
+        className="absolute inset-0"
+        style={{
+          background: 'radial-gradient(100% 100% at 50% 50%, transparent 55%, var(--vignette) 100%)',
+        }}
+      />
     </div>
   )
 }
@@ -41,7 +53,7 @@ export function AmbientBackdrop() {
 export function ScrollProgressBar() {
   const progress = useScrollProgress()
   return (
-    <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-white/[0.04]">
+    <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-line/[0.045]">
       <div
         className="h-full origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 shadow-[0_0_14px_rgba(59,130,246,0.75)]"
         style={{ transform: `scaleX(${progress})`, transformOrigin: 'left' }}
@@ -53,10 +65,10 @@ export function ScrollProgressBar() {
 /** A soft accent bloom scoped to one section. */
 export function SectionGlow({ tone = 'cyan', className = '' }) {
   const tones = {
-    cyan: 'rgba(34,211,238,0.14)',
-    blue: 'rgba(59,130,246,0.14)',
-    violet: 'rgba(139,92,246,0.15)',
-    magenta: 'rgba(217,70,239,0.13)',
+    cyan: 'rgb(var(--c-cyan) / var(--glow-a))',
+    blue: 'rgb(var(--c-blue) / var(--glow-a))',
+    violet: 'rgb(var(--c-violet) / var(--glow-a))',
+    magenta: 'rgb(var(--c-magenta) / var(--glow-a))',
   }
   return (
     <div
@@ -72,7 +84,7 @@ export function Hairline({ className = '' }) {
   return (
     <div
       aria-hidden="true"
-      className={`h-px w-full bg-gradient-to-r from-transparent via-white/12 to-transparent ${className}`}
+      className={`h-px w-full bg-gradient-to-r from-transparent via-line/15 to-transparent ${className}`}
     />
   )
 }

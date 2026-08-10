@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
-import { CameraRig, Halo, Lighting, Particles, TONES, getGlowTexture } from './primitives'
+import { CameraRig, Halo, Lighting, Particles, SceneFog, TONES, getGlowTexture, useScenePalette } from './primitives'
 
 const CONCEPTS = ['Machine Learning', 'Deep Learning', 'Computer Vision', 'OCR', 'LLMs', 'AI Automation']
 
@@ -12,6 +12,7 @@ const CONCEPTS = ['Machine Learning', 'Deep Learning', 'Computer Vision', 'OCR',
  * depiction of any specific trained model.
  */
 function Network({ tier }) {
+  const { labelShadow } = useScenePalette()
   const group = useRef()
   const linesRef = useRef()
   const pulseRef = useRef()
@@ -153,7 +154,7 @@ function Network({ tier }) {
             <Html center distanceFactor={13} position={[0, -0.45, 0]} zIndexRange={[20, 0]} wrapperClass="select-none">
               <div
                 className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.16em]"
-                style={{ color, pointerEvents: 'none', textShadow: '0 2px 12px rgba(0,0,0,1)' }}
+                style={{ color, pointerEvents: 'none', textShadow: labelShadow }}
               >
                 {label}
               </div>
@@ -171,8 +172,8 @@ export default function NeuralNetwork({ tier = 'full' }) {
       <Lighting intensity={0.8} />
       <CameraRig strength={tier === 'light' ? 0.2 : 0.5} />
       <Network tier={tier} />
-      <Particles count={tier === 'light' ? 60 : 200} radius={12} color="#c4b5fd" size={0.035} speed={0.01} />
-      <fog attach="fog" args={['#050505', 13, 30]} />
+      <Particles count={tier === 'light' ? 60 : 200} radius={12} size={0.035} speed={0.01} />
+      <SceneFog near={13} far={30} />
     </>
   )
 }

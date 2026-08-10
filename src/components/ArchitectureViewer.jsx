@@ -43,17 +43,17 @@ export default function ArchitectureViewer({ architecture, accent = 'cyan', heig
   const accentHex = TONE_HEX[accent] ?? TONE_HEX.cyan
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/8 bg-ink-900/40">
+    <div className="overflow-hidden rounded-3xl border border-line/10 bg-elev/40">
       {/* toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 bg-white/[0.02] px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/10 bg-line/[0.025] px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2.5">
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: accentHex, boxShadow: `0 0 10px ${accentHex}` }} />
-          <span className="font-mono text-2xs uppercase tracking-[0.18em] text-slate-400">System architecture</span>
+          <span className="font-mono text-2xs uppercase tracking-[0.18em] text-muted">System architecture</span>
         </div>
 
         <div className="flex items-center gap-1.5">
           {tier !== 'none' && (
-            <span className="mr-2 hidden items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-slate-600 sm:inline-flex">
+            <span className="mr-2 hidden items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-dim sm:inline-flex">
               <Move3d className="h-3 w-3" aria-hidden="true" />
               hover a node · step through the stages
             </span>
@@ -62,7 +62,7 @@ export default function ArchitectureViewer({ architecture, accent = 'cyan', heig
             type="button"
             onClick={() => step(-1)}
             aria-label="Previous stage"
-            className="grid h-7 w-7 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-400 transition-colors hover:border-white/25 hover:text-white"
+            className="grid h-7 w-7 place-items-center rounded-lg border border-line/12 bg-line/[0.035] text-muted transition-colors hover:border-line/30 hover:text-fg"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
@@ -70,7 +70,7 @@ export default function ArchitectureViewer({ architecture, accent = 'cyan', heig
             type="button"
             onClick={() => step(1)}
             aria-label="Next stage"
-            className="grid h-7 w-7 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-400 transition-colors hover:border-white/25 hover:text-white"
+            className="grid h-7 w-7 place-items-center rounded-lg border border-line/12 bg-line/[0.035] text-muted transition-colors hover:border-line/30 hover:text-fg"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
@@ -78,7 +78,7 @@ export default function ArchitectureViewer({ architecture, accent = 'cyan', heig
             type="button"
             onClick={() => setFocusId(null)}
             aria-label="Reset view"
-            className="grid h-7 w-7 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-400 transition-colors hover:border-white/25 hover:text-white"
+            className="grid h-7 w-7 place-items-center rounded-lg border border-line/12 bg-line/[0.035] text-muted transition-colors hover:border-line/30 hover:text-fg"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
@@ -134,21 +134,21 @@ export default function ArchitectureViewer({ architecture, accent = 'cyan', heig
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                      className="mx-auto max-w-lg rounded-2xl border border-white/10 bg-ink-950/90 p-4 backdrop-blur-xl"
+                      className="mx-auto max-w-lg rounded-2xl border border-line/12 bg-canvas/90 p-4 backdrop-blur-xl"
                     >
                       <div className="flex items-center gap-2">
                         <span
                           className="h-1.5 w-1.5 rounded-full"
                           style={{ background: TONE_HEX[activeNode.tone] ?? accentHex }}
                         />
-                        <span className="font-display text-[13px] font-bold text-white">{activeNode.label}</span>
+                        <span className="font-display text-[13px] font-bold text-fg">{activeNode.label}</span>
                         {activeNode.sub && (
-                          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
+                          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-faint">
                             {activeNode.sub}
                           </span>
                         )}
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{activeNode.detail}</p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted">{activeNode.detail}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -159,7 +159,7 @@ export default function ArchitectureViewer({ architecture, accent = 'cyan', heig
         </div>
 
         {/* ── stage list ── */}
-        <div className="border-t border-white/8 lg:border-l lg:border-t-0">
+        <div className="border-t border-line/10 lg:border-l lg:border-t-0">
           <div
             className={`overflow-y-auto p-2 ${
               tier === 'none' ? 'max-h-[340px] lg:max-h-none' : 'max-h-[300px] lg:h-full lg:max-h-none'
@@ -179,10 +179,10 @@ export default function ArchitectureViewer({ architecture, accent = 'cyan', heig
                       onBlur={() => setHoverId(null)}
                       onClick={() => setFocusId(focusId === node.id ? null : node.id)}
                       className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-200 ${
-                        isActive ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03]'
+                        isActive ? 'bg-line/[0.07]' : 'hover:bg-line/[0.035]'
                       }`}
                     >
-                      <span className="w-4 shrink-0 font-mono text-[9px] text-slate-700">
+                      <span className="w-4 shrink-0 font-mono text-[9px] text-dim/70">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span
@@ -195,13 +195,13 @@ export default function ArchitectureViewer({ architecture, accent = 'cyan', heig
                       <span className="min-w-0 flex-1">
                         <span
                           className={`block truncate text-[13px] font-semibold transition-colors ${
-                            isActive ? 'text-white' : 'text-slate-400'
+                            isActive ? 'text-fg' : 'text-muted'
                           }`}
                         >
                           {node.label}
                         </span>
                         {node.sub && (
-                          <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-slate-600">
+                          <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-dim">
                             {node.sub}
                           </span>
                         )}
@@ -216,7 +216,7 @@ export default function ArchitectureViewer({ architecture, accent = 'cyan', heig
       </div>
 
       {architecture.caption && (
-        <p className="border-t border-white/8 px-5 py-3 text-center font-mono text-[10px] tracking-tight text-slate-600">
+        <p className="border-t border-line/10 px-5 py-3 text-center font-mono text-[10px] tracking-tight text-dim">
           {architecture.caption}
         </p>
       )}

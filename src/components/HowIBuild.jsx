@@ -5,11 +5,11 @@ import { SectionGlow } from './ui/Ambient'
 import { buildProcess } from '../data/experience'
 
 const TONES = [
-  { dot: '#22D3EE', text: 'text-cyan-300', glow: 'rgba(34,211,238,0.2)' },
-  { dot: '#3B82F6', text: 'text-blue-300', glow: 'rgba(59,130,246,0.2)' },
-  { dot: '#6366F1', text: 'text-indigo-300', glow: 'rgba(99,102,241,0.2)' },
-  { dot: '#8B5CF6', text: 'text-violet-300', glow: 'rgba(139,92,246,0.2)' },
-  { dot: '#D946EF', text: 'text-fuchsia-300', glow: 'rgba(217,70,239,0.2)' },
+  { dot: '#22D3EE', text: 'text-acc-cyan', glow: 'rgba(34,211,238,0.2)' },
+  { dot: '#3B82F6', text: 'text-acc-blue', glow: 'rgba(59,130,246,0.2)' },
+  { dot: '#6366F1', text: 'text-acc-violet', glow: 'rgba(99,102,241,0.2)' },
+  { dot: '#8B5CF6', text: 'text-acc-violet', glow: 'rgba(139,92,246,0.2)' },
+  { dot: '#D946EF', text: 'text-acc-magenta', glow: 'rgba(217,70,239,0.2)' },
 ]
 
 export default function HowIBuild() {
@@ -32,7 +32,7 @@ export default function HowIBuild() {
             return (
               <RevealItem key={step.step} className="h-full">
                 <TiltCard
-                  className="group relative h-full overflow-hidden rounded-3xl border border-white/8 bg-white/[0.02] p-6 transition-colors duration-500 hover:border-white/20"
+                  className="group relative h-full overflow-hidden rounded-3xl border border-line/10 bg-line/[0.025] p-6 transition-colors duration-500 hover:border-line/25"
                   intensity={13}
                   lift={18}
                 >
@@ -46,7 +46,7 @@ export default function HowIBuild() {
                   {i < buildProcess.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="absolute -right-[7px] top-1/2 hidden h-px w-3.5 bg-white/12 lg:block"
+                      className="absolute -right-[7px] top-1/2 hidden h-px w-3.5 bg-line/15 lg:block"
                     />
                   )}
 
@@ -60,10 +60,10 @@ export default function HowIBuild() {
                     />
                   </div>
 
-                  <h3 className="relative mt-5 font-display text-lg font-bold tracking-tight text-white">
+                  <h3 className="relative mt-5 font-display text-lg font-bold tracking-tight text-fg">
                     {step.title}
                   </h3>
-                  <p className="relative mt-2.5 text-[13px] leading-relaxed text-slate-400">{step.text}</p>
+                  <p className="relative mt-2.5 text-[13px] leading-relaxed text-muted">{step.text}</p>
 
                   <span
                     aria-hidden="true"

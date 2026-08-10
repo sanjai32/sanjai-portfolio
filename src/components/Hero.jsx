@@ -41,9 +41,9 @@ export default function Hero() {
           <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.09 } } }}>
             <motion.div variants={rise}>
               <span className="eyebrow">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-cyan-400" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                <span className="relative flex h-1.5 w-1.5 items-center justify-center">
+                  <span className="absolute h-3 w-3 rounded-full bg-acc-cyan/20" />
+                  <span className="relative h-1.5 w-1.5 rounded-full bg-acc-cyan shadow-[0_0_8px_currentColor]" />
                 </span>
                 Available for opportunities
               </span>
@@ -60,21 +60,21 @@ export default function Hero() {
               <span className="font-display text-lg font-bold tracking-tight text-gradient sm:text-xl">
                 {site.role}
               </span>
-              <span className="hidden h-4 w-px bg-white/15 sm:block" />
-              <span className="font-mono text-2xs uppercase tracking-[0.16em] text-slate-500">
+              <span className="hidden h-4 w-px bg-line/20 sm:block" />
+              <span className="font-mono text-2xs uppercase tracking-[0.16em] text-faint">
                 Full-Stack · Python · Django · AI/ML
               </span>
             </motion.div>
 
             <motion.p
               variants={rise}
-              className="mt-7 max-w-xl text-[clamp(1.05rem,2.1vw,1.35rem)] font-medium leading-snug text-slate-200"
+              className="mt-7 max-w-xl text-[clamp(1.05rem,2.1vw,1.35rem)] font-medium leading-snug text-fg/90"
             >
               Building real-world software, automation, and{' '}
               <span className="text-gradient">AI-powered applications</span>.
             </motion.p>
 
-            <motion.p variants={rise} className="mt-4 max-w-xl text-[15px] leading-relaxed text-slate-400">
+            <motion.p variants={rise} className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
               Full-stack developer with approximately 1 year of professional experience building
               production-oriented applications using Python, Django, React, FastAPI, Flutter, Selenium, OCR and AI
               technologies.
@@ -136,13 +136,13 @@ export default function Hero() {
                   'left-0 bottom-0 border-l border-b',
                   'right-0 bottom-0 border-r border-b',
                 ].map((cls) => (
-                  <span key={cls} className={`absolute h-7 w-7 rounded-[3px] border-white/12 ${cls}`} />
+                  <span key={cls} className={`absolute h-7 w-7 rounded-[3px] border-line/15 ${cls}`} />
                 ))}
               </div>
 
               {tier !== 'none' && (
                 <div className="pointer-events-none absolute inset-x-0 bottom-1 flex justify-center">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/8 bg-ink-950/70 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500 backdrop-blur">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-line/10 bg-canvas/70 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-faint backdrop-blur">
                     <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
                     {touch ? 'tap a node' : 'hover a node'}
                   </span>
@@ -161,7 +161,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 0.8 }}
-        className="absolute inset-x-0 bottom-6 z-10 mx-auto hidden w-fit flex-col items-center gap-2 text-slate-600 transition-colors hover:text-cyan-300 lg:flex"
+        className="absolute inset-x-0 bottom-6 z-10 mx-auto hidden w-fit flex-col items-center gap-2 text-dim transition-colors hover:text-acc-cyan lg:flex"
       >
         <span className="font-mono text-[9px] uppercase tracking-[0.25em]">scroll</span>
         <ArrowDown className="h-3.5 w-3.5 animate-float-y" />

@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { Html, Line, OrbitControls } from '@react-three/drei'
-import { Halo, Lighting, Particles, TONES, toneColor } from './primitives'
+import { Halo, Lighting, Particles, SceneFog, TONES, toneColor, useScenePalette } from './primitives'
 import { techCategories } from '../../data/technologies'
 
 /** Even points on a sphere — keeps the category clusters from bunching up. */
@@ -101,6 +101,7 @@ function TechSatellite({ tech, position, color, active, dimmed, onHover, onLeave
 }
 
 function Cluster({ category, center, items, hovered, setHovered, radius }) {
+  const { labelShadow } = useScenePalette()
   const color = toneColor(category.accent)
   const group = useRef()
 
@@ -144,7 +145,7 @@ function Cluster({ category, center, items, hovered, setHovered, radius }) {
             color,
             opacity: anyHover && !clusterHovered ? 0.25 : 0.95,
             pointerEvents: 'none',
-            textShadow: '0 2px 12px rgba(0,0,0,1)',
+            textShadow: labelShadow,
           }}
         >
           {category.label}
@@ -214,7 +215,7 @@ export default function TechUniverse({ tier = 'full', onHoverChange }) {
           radius={clusterRadius}
         />
       ))}
-      <Particles count={tier === 'light' ? 70 : 220} radius={12} color="#93c5fd" size={0.035} speed={0.008} />
+      <Particles count={tier === 'light' ? 70 : 220} radius={12} size={0.035} speed={0.008} />
       <OrbitControls
         enableZoom={false}
         enablePan={false}
@@ -227,7 +228,7 @@ export default function TechUniverse({ tier = 'full', onHoverChange }) {
         maxPolarAngle={Math.PI / 2 + 0.75}
         makeDefault
       />
-      <fog attach="fog" args={['#050505', 14, 30]} />
+      <SceneFog near={14} far={30} />
     </>
   )
 }

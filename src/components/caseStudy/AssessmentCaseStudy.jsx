@@ -8,14 +8,14 @@ const MODES = [
     icon: EyeOff,
     title: 'Unproctored',
     text: 'Candidates complete the assessment without active monitoring.',
-    tone: 'text-slate-300',
-    border: 'border-white/10',
+    tone: 'text-body',
+    border: 'border-line/12',
   },
   {
     icon: Eye,
     title: 'Proctored',
     text: 'The assessment runs with monitoring functionality enabled, backed by a trained monitoring model.',
-    tone: 'text-violet-300',
+    tone: 'text-acc-violet',
     border: 'border-violet-400/25',
   },
 ]
@@ -28,7 +28,7 @@ export default function AssessmentCaseStudy({ project }) {
         <div className="grid gap-4 lg:grid-cols-3">
           {project.description.map((paragraph, i) => (
             <Reveal key={i} from="up" delay={i * 0.06}>
-              <p className="text-sm leading-relaxed text-slate-400">{paragraph}</p>
+              <p className="text-sm leading-relaxed text-muted">{paragraph}</p>
             </Reveal>
           ))}
         </div>
@@ -44,10 +44,10 @@ export default function AssessmentCaseStudy({ project }) {
         <div className="grid gap-4 md:grid-cols-2">
           {MODES.map(({ icon: Icon, title, text, tone, border }) => (
             <Reveal key={title} from="up">
-              <div className={`h-full rounded-2xl border ${border} bg-white/[0.02] p-6`}>
+              <div className={`h-full rounded-2xl border ${border} bg-line/[0.025] p-6`}>
                 <Icon className={`h-5 w-5 ${tone}`} aria-hidden="true" />
-                <h4 className="mt-4 font-display text-lg font-bold tracking-tight text-white">{title}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{text}</p>
+                <h4 className="mt-4 font-display text-lg font-bold tracking-tight text-fg">{title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
               </div>
             </Reveal>
           ))}
@@ -63,14 +63,14 @@ export default function AssessmentCaseStudy({ project }) {
           />
           <div className="relative flex flex-wrap items-start gap-5">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-fuchsia-400/25 bg-fuchsia-500/10">
-              <ServerCog className="h-5 w-5 text-fuchsia-300" aria-hidden="true" />
+              <ServerCog className="h-5 w-5 text-acc-magenta" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-2xs uppercase tracking-[0.18em] text-fuchsia-300">Locally hosted model</p>
-              <h4 className="mt-2 font-display text-[clamp(1.2rem,2.6vw,1.6rem)] font-bold tracking-tight text-white">
+              <p className="font-mono text-2xs uppercase tracking-[0.18em] text-acc-magenta">Locally hosted model</p>
+              <h4 className="mt-2 font-display text-[clamp(1.2rem,2.6vw,1.6rem)] font-bold tracking-tight text-fg">
                 DeepSeek 32B, running on a self-managed server
               </h4>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
                 Answer validation runs against a model hosted on self-managed infrastructure rather than a third-party
                 API — assessment content never leaves it. The model participates as a
                 validation step inside the workflow.

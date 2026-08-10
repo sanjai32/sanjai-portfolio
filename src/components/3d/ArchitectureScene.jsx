@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
-import { CameraRig, FlowEdge, GlowNode, Lighting, Particles, toneColor } from './primitives'
+import { CameraRig, FlowEdge, GlowNode, Lighting, Particles, SceneFog, toneColor } from './primitives'
 
 /**
  * Lays a graph out in world space: centres it on the origin and scales it so
@@ -165,7 +165,7 @@ export default function ArchitectureScene({
       {/* No ground plane here — these graphs read top-to-bottom, and a floor
           seen edge-on just draws horizontal streaks behind the nodes. */}
       <Particles count={tier === 'light' ? 60 : 170} radius={13} size={0.04} speed={0.01} />
-      <fog attach="fog" args={['#050505', 16, 40]} />
+      <SceneFog near={16} far={40} />
     </>
   )
 }

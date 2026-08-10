@@ -24,8 +24,8 @@
 
   body {
     font-family: 'Inter', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 9.05pt;
-    line-height: 1.38;
+    font-size: 8.8pt;
+    line-height: 1.34;
     color: var(--body);
     font-feature-settings: 'kern' 1, 'liga' 1;
   }
@@ -34,7 +34,7 @@
   header { text-align: center; padding-bottom: 7pt; border-bottom: 1.6pt solid var(--accent); }
 
   h1 {
-    font-size: 23pt;
+    font-size: 21.5pt;
     font-weight: 800;
     letter-spacing: -0.4pt;
     color: var(--ink);
@@ -58,7 +58,7 @@
   .sep { color: #b9bfc9; padding: 0 4pt; }
 
   /* ---------- sections ---------- */
-  section { margin-top: 8pt; }
+  section { margin-top: 7pt; }
   /* never let a section title strand itself at the foot of a page */
   h2 { break-after: avoid; page-break-after: avoid; }
   section > h2 + * { break-before: avoid; }
@@ -88,7 +88,7 @@
   }
 
   /* ---------- entries ---------- */
-  .entry { margin-bottom: 6.5pt; break-inside: avoid; page-break-inside: avoid; }
+  .entry { margin-bottom: 5.5pt; break-inside: avoid; page-break-inside: avoid; }
   .entry:last-child { margin-bottom: 0; }
 
   .entry-head {
@@ -146,7 +146,7 @@
   table.edu .inst { color: var(--body); }
   table.edu .yr, table.edu .mk { color: var(--muted); font-size: 8.6pt; white-space: nowrap; text-align: right; }
 
-  .mini { margin-bottom: 5pt; break-inside: avoid; page-break-inside: avoid; }
+  .mini { margin-bottom: 4pt; break-inside: avoid; page-break-inside: avoid; }
   .mini:last-child { margin-bottom: 0; }
   .mini .mt { font-size: 9.4pt; font-weight: 700; color: var(--ink); }
   .mini .ms { font-size: 8.4pt; color: var(--muted); margin-top: 0.5pt; }
@@ -172,8 +172,8 @@
   <h2>Professional Summary</h2>
   <p class="summary">
     Junior Software Developer with approximately 1 year of professional experience building production applications that
-    are in day-to-day production use — an AI-assisted assessment platform, a document-processing
-    platform on web and mobile, and an automated web data-extraction system. Comfortable across Python, Django, Django
+    are in day-to-day production use — an AI-assisted assessment platform, a multi-tenant court case
+    automation platform, and a document-processing platform on web and mobile. Comfortable across Python, Django, Django
     REST Framework, FastAPI, React and Flutter, with hands-on work in local LLM integration, browser automation and OCR.
     Currently expanding into Machine Learning, Deep Learning and AI engineering.
   </p>
@@ -184,14 +184,14 @@
   <table class="skills">
     <tr><td class="k">Languages</td><td>Python, JavaScript, Dart, SQL, HTML, CSS</td></tr>
     <tr><td class="k">Backend</td><td>Django, Django REST Framework, FastAPI, Uvicorn, REST API design</td></tr>
-    <tr><td class="k">Frontend</td><td>React, Tailwind CSS</td></tr>
+    <tr><td class="k">Frontend</td><td>React, Tailwind CSS, Zustand, Axios, React Hook Form, Zod</td></tr>
     <tr><td class="k">Mobile</td><td>Flutter</td></tr>
     <tr><td class="k">AI / ML</td><td>DeepSeek 32B (locally hosted), AI answer validation, monitoring model, Computer Vision, Machine Learning</td></tr>
-    <tr><td class="k">Automation</td><td>Selenium, browser automation, web scraping</td></tr>
+    <tr><td class="k">Automation</td><td>Selenium, headless Chrome, ChromeDriver, scheduled background jobs</td></tr>
     <tr><td class="k">OCR</td><td>PaddleOCR, EasyOCR, Tesseract, OCRmyPDF</td></tr>
     <tr><td class="k">Documents</td><td>PyMuPDF, pypdf, pikepdf, pdfplumber, pdfminer.six, pdf2docx, img2pdf, WeasyPrint, OpenCV, Pillow</td></tr>
     <tr><td class="k">Databases</td><td>MySQL, PostgreSQL, MongoDB</td></tr>
-    <tr><td class="k">Tools</td><td>Git, GitHub, Linux, Power BI, VS Code, PyCharm, Jupyter</td></tr>
+    <tr><td class="k">Tools</td><td>Git, GitHub, Linux / Ubuntu, Nginx, Power BI, VS Code, PyCharm, Jupyter</td></tr>
   </table>
 </section>
 
@@ -246,32 +246,33 @@
 
   <div class="entry">
     <div class="entry-head">
+      <span class="role">Court Case Management &amp; Automation Platform</span>
+      <span class="when"><span class="tag">Multi-tenant</span></span>
+    </div>
+    <div class="stack">Django &nbsp;·&nbsp; React &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; Selenium &nbsp;·&nbsp; PaddleOCR &nbsp;·&nbsp; EasyOCR &nbsp;·&nbsp; OpenCV</div>
+    <ul>
+      <li>Full-stack, multi-tenant platform for legal chambers to manage and monitor court cases across multiple Indian High Courts — a case is registered once and its status is retrieved and re-checked automatically.</li>
+      <li>Built <b>workspace-based multi-tenancy</b> and a five-level role hierarchy (Superadmin, Admin, Workspace Admin, Supervisor, Client), with every permission enforced server-side in Django.</li>
+      <li>Implemented <b>separate Selenium integrations per court</b> — Calcutta (incl. Original Side, Appellate Side, Jalpaiguri and Port Blair circuit benches), Madras (Chennai and Madurai), Karnataka and Bombay — because each portal differs in structure, search flow and case identifiers.</li>
+      <li>Integrated PaddleOCR, EasyOCR and OpenCV to process CAPTCHA images so protected searches could continue automatically.</li>
+      <li>Added scheduled background jobs for automated case monitoring, cause-list PDF extraction with pdfplumber, and registration by Case Number, Filing Number or CNR Number per portal.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
       <span class="role">PDF Processing &amp; Document Tools Platform</span>
       <span class="when"><span class="tag">Web + Mobile</span></span>
     </div>
     <div class="stack">FastAPI &nbsp;·&nbsp; Flutter &nbsp;·&nbsp; PyMuPDF &nbsp;·&nbsp; pypdf &nbsp;·&nbsp; OCRmyPDF &nbsp;·&nbsp; OpenCV</div>
     <ul>
       <li>Platform offering 30+ document tools: merge, split, extract and organise pages, rotate, watermark, crop, sign, forms, protect, unlock, redact, compare, compress, repair and OCR.</li>
-      <li>Conversion both to and from PDF — Word, PowerPoint, Excel, JPG, HTML and PDF/A.</li>
-      <li>Built so common document work would not depend on paid external services, keeping files on self-managed infrastructure.</li>
+      <li>Conversion both to and from PDF — Word, PowerPoint, Excel, JPG, HTML and PDF/A — built so common document work would not depend on paid external services.</li>
       <li>Designed the processing layer that routes each operation to the most suitable engine (PyMuPDF, pypdf, pikepdf, pdfplumber, pdf2docx, img2pdf, WeasyPrint, OCRmyPDF, OpenCV).</li>
       <li>Delivered the FastAPI backend, a web client and a Flutter mobile application, with large-file support throughout.</li>
     </ul>
   </div>
 
-  <div class="entry">
-    <div class="entry-head">
-      <span class="role">Automated Web Data Extraction Platform</span>
-      <span class="when"><span class="tag">Production</span></span>
-    </div>
-    <div class="stack">Django &nbsp;·&nbsp; React &nbsp;·&nbsp; Selenium &nbsp;·&nbsp; PaddleOCR &nbsp;·&nbsp; EasyOCR</div>
-    <ul>
-      <li>Replaces a repetitive manual lookup: the user supplies the required input, and the system navigates the target official website, reaches the correct page and extracts the data automatically.</li>
-      <li>Selenium drives a real browser through multi-step navigation, dynamic content and form interaction.</li>
-      <li>PaddleOCR and EasyOCR resolve the image and CAPTCHA steps in the workflow; extracted values are validated and processed before storage.</li>
-      <li>Built the Django REST APIs that orchestrate each run and the React dashboard where results are reviewed.</li>
-    </ul>
-  </div>
 </section>
 
 <section>

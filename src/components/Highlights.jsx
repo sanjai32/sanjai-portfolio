@@ -3,10 +3,10 @@ import TiltCard from './ui/TiltCard'
 import { highlights } from '../data/experience'
 
 const TONE = {
-  cyan: { text: 'text-cyan-300', ring: 'group-hover:border-cyan-400/40', glow: 'rgba(34,211,238,0.16)' },
-  blue: { text: 'text-blue-300', ring: 'group-hover:border-blue-400/40', glow: 'rgba(59,130,246,0.16)' },
-  violet: { text: 'text-violet-300', ring: 'group-hover:border-violet-400/40', glow: 'rgba(139,92,246,0.16)' },
-  magenta: { text: 'text-fuchsia-300', ring: 'group-hover:border-fuchsia-400/40', glow: 'rgba(217,70,239,0.16)' },
+  cyan: { text: 'text-acc-cyan', ring: 'group-hover:border-cyan-400/40', glow: 'rgba(34,211,238,0.16)' },
+  blue: { text: 'text-acc-blue', ring: 'group-hover:border-blue-400/40', glow: 'rgba(59,130,246,0.16)' },
+  violet: { text: 'text-acc-violet', ring: 'group-hover:border-violet-400/40', glow: 'rgba(139,92,246,0.16)' },
+  magenta: { text: 'text-acc-magenta', ring: 'group-hover:border-fuchsia-400/40', glow: 'rgba(217,70,239,0.16)' },
 }
 
 /**
@@ -23,7 +23,7 @@ export default function Highlights() {
             return (
               <RevealItem key={item.label}>
                 <TiltCard
-                  className={`group relative h-full overflow-hidden rounded-2xl border border-white/8 bg-white/[0.02] p-5 backdrop-blur-sm transition-colors duration-500 sm:p-6 ${tone.ring}`}
+                  className={`group relative h-full overflow-hidden rounded-2xl border border-line/10 bg-line/[0.025] p-5 backdrop-blur-sm transition-colors duration-500 sm:p-6 ${tone.ring}`}
                   intensity={6}
                   lift={8}
                 >
@@ -38,10 +38,10 @@ export default function Highlights() {
                   >
                     {item.value}
                   </div>
-                  <p className="mt-3 text-[13px] leading-snug text-slate-400">{item.label}</p>
+                  <p className="mt-3 text-[13px] leading-snug text-muted">{item.label}</p>
                   <span
                     aria-hidden="true"
-                    className="mt-4 block h-px w-full bg-gradient-to-r from-white/15 to-transparent"
+                    className="mt-4 block h-px w-full bg-gradient-to-r from-line/20 to-transparent"
                   />
                 </TiltCard>
               </RevealItem>

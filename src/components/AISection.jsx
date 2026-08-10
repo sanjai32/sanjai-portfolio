@@ -48,7 +48,7 @@ export default function AISection() {
 
         {/* ── Neural visualisation ── */}
         <Reveal from="up" delay={0.1}>
-          <div className="relative mt-14 overflow-hidden rounded-3xl border border-white/8 bg-ink-900/40">
+          <div className="relative mt-14 overflow-hidden rounded-3xl border border-line/10 bg-elev/40">
             <div className="relative h-[340px] sm:h-[420px]">
               <Stage
                 className="absolute inset-0"
@@ -57,7 +57,7 @@ export default function AISection() {
               >
                 <NeuralNetwork tier={tier} />
               </Stage>
-              <p className="pointer-events-none absolute inset-x-0 bottom-4 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-slate-700">
+              <p className="pointer-events-none absolute inset-x-0 bottom-4 text-center font-mono text-[9px] uppercase tracking-[0.2em] text-dim/70">
                 illustrative — not a depiction of any specific trained model
               </p>
             </div>
@@ -68,8 +68,8 @@ export default function AISection() {
         <div className="mt-16">
           <Reveal from="up">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-2xs tracking-[0.2em] text-slate-700">07.1</span>
-              <h3 className="font-mono text-2xs uppercase tracking-[0.2em] text-fuchsia-300">
+              <span className="font-mono text-2xs tracking-[0.2em] text-dim/70">07.1</span>
+              <h3 className="font-mono text-2xs uppercase tracking-[0.2em] text-acc-magenta">
                 Already applied in my work
               </h3>
               <span className="h-px flex-1 bg-gradient-to-r from-white/12 to-transparent" />
@@ -81,10 +81,10 @@ export default function AISection() {
               <RevealItem key={title}>
                 <TiltCard className="group h-full rounded-3xl glass hairline p-6" intensity={8} lift={12}>
                   <span className="grid h-10 w-10 place-items-center rounded-xl border border-fuchsia-400/20 bg-fuchsia-500/10">
-                    <Icon className="h-4.5 w-4.5 text-fuchsia-300" aria-hidden="true" />
+                    <Icon className="h-4.5 w-4.5 text-acc-magenta" aria-hidden="true" />
                   </span>
-                  <h4 className="mt-4 font-display text-base font-bold tracking-tight text-white">{title}</h4>
-                  <p className="mt-2 text-[13px] leading-relaxed text-slate-400">{text}</p>
+                  <h4 className="mt-4 font-display text-base font-bold tracking-tight text-fg">{title}</h4>
+                  <p className="mt-2 text-[13px] leading-relaxed text-muted">{text}</p>
                 </TiltCard>
               </RevealItem>
             ))}
@@ -95,15 +95,15 @@ export default function AISection() {
         <div className="mt-16">
           <Reveal from="up">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-2xs tracking-[0.2em] text-slate-700">07.2</span>
-              <h3 className="font-mono text-2xs uppercase tracking-[0.2em] text-violet-300">Currently exploring</h3>
+              <span className="font-mono text-2xs tracking-[0.2em] text-dim/70">07.2</span>
+              <h3 className="font-mono text-2xs uppercase tracking-[0.2em] text-acc-violet">Currently exploring</h3>
               <span className="h-px flex-1 bg-gradient-to-r from-white/12 to-transparent" />
             </div>
           </Reveal>
 
           <Reveal from="up" delay={0.05}>
-            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-400">
-              <GraduationCap className="mr-2 inline h-4 w-4 text-violet-300" aria-hidden="true" />
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted">
+              <GraduationCap className="mr-2 inline h-4 w-4 text-acc-violet" aria-hidden="true" />
               I'm actively expanding from full-stack development into AI/ML engineering — building on the integration
               work already in my projects rather than starting from scratch.
             </p>
@@ -112,23 +112,23 @@ export default function AISection() {
           <RevealGroup className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" stagger={0.05}>
             {learning.map((item) => (
               <RevealItem key={item.name}>
-                <div className="group relative h-full overflow-hidden rounded-2xl border border-white/8 bg-white/[0.02] p-5 transition-all duration-500 hover:-translate-y-1 hover:border-violet-400/30 hover:bg-violet-400/[0.04]">
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-line/10 bg-line/[0.025] p-5 transition-all duration-500 hover:-translate-y-1 hover:border-violet-400/30 hover:bg-violet-400/[0.04]">
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.28),transparent_70%)] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
                   />
                   <div className="relative flex items-center gap-2.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-violet-400 shadow-[0_0_10px_#8b5cf6]" />
-                    <h4 className="font-display text-sm font-bold tracking-tight text-white">{item.name}</h4>
+                    <h4 className="font-display text-sm font-bold tracking-tight text-fg">{item.name}</h4>
                   </div>
-                  <p className="relative mt-2.5 text-xs leading-relaxed text-slate-500">{item.text}</p>
+                  <p className="relative mt-2.5 text-xs leading-relaxed text-faint">{item.text}</p>
                 </div>
               </RevealItem>
             ))}
           </RevealGroup>
 
           <Reveal from="up" delay={0.1}>
-            <p className="mt-6 text-2xs leading-relaxed text-slate-600">
+            <p className="mt-6 text-2xs leading-relaxed text-dim">
               Listed as active learning, not professional expertise — the applied AI work above is what has shipped.
             </p>
           </Reveal>

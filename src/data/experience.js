@@ -10,15 +10,15 @@ export const experience = [
     period: 'Approximately 1 year', // TODO: replace with real dates
     current: true,
     intro:
-      'Working across the full stack on applications that are in real, day-to-day production use — an assessment platform, a document-processing platform and an automated data-extraction system.',
+      'Working across the full stack on applications that are in real, day-to-day production use — an assessment platform, a multi-tenant court case automation platform and a document-processing platform.',
     responsibilities: [
       { label: 'Full-stack development', text: 'Building applications end to end, from API design through to the interface.' },
       { label: 'Django backend development', text: 'REST APIs, authentication, role-based access and business logic.' },
       { label: 'FastAPI development', text: 'Async endpoints handling file uploads and long-running document jobs.' },
-      { label: 'React frontend development', text: 'Assessment interfaces and the data-extraction dashboard.' },
+      { label: 'React frontend development', text: 'Assessment interfaces and role-specific court case dashboards.' },
       { label: 'Flutter application development', text: 'Mobile client for the document-processing platform.' },
       { label: 'AI integration', text: 'Wiring a locally hosted model into an answer-validation workflow.' },
-      { label: 'Automation', text: 'Selenium flows that navigate dynamic official websites unattended.' },
+      { label: 'Automation', text: 'Selenium flows that navigate official court portals unattended, on a schedule.' },
       { label: 'OCR', text: 'PaddleOCR, EasyOCR and Tesseract across extraction and document pipelines.' },
       { label: 'PDF processing', text: 'Routing document operations across specialised PDF engines.' },
       { label: 'Production application development', text: 'Building and maintaining systems in day-to-day production use.' },
@@ -74,8 +74,8 @@ export const journey = [
   },
   {
     step: '05',
-    title: 'Web Automation & Scraping',
-    text: 'Selenium navigating dynamic official sites, with OCR resolving image and CAPTCHA steps.',
+    title: 'Court Automation Platform',
+    text: 'A multi-tenant platform automating four High Court portals, with OCR clearing the CAPTCHA steps.',
     tone: 'violet',
   },
   {

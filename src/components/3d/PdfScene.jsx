@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { Html, Line } from '@react-three/drei'
-import { CameraRig, Halo, Lighting, Particles, TONES } from './primitives'
+import { CameraRig, Halo, Lighting, Particles, SceneFog, TONES, useScenePalette } from './primitives'
 
 const PAGE_W = 2.05
 const PAGE_H = 2.75
@@ -86,6 +86,7 @@ function Page({ index, total, spreadRef, tone }) {
 
 /** Engine chips orbiting the stack — hover for what each library does. */
 function EngineRing({ engines, spreadRef, radius = 4.1 }) {
+  const { labelShadow } = useScenePalette()
   const ring = useRef()
   const [hovered, setHovered] = useState(null)
 
@@ -149,7 +150,7 @@ function EngineRing({ engines, spreadRef, radius = 4.1 }) {
                 style={{
                   color: active ? '#fff' : '#94a3b8',
                   opacity: hovered && !active ? 0.3 : 1,
-                  textShadow: '0 2px 10px rgba(0,0,0,0.95)',
+                  textShadow: labelShadow,
                   pointerEvents: 'none',
                 }}
               >
@@ -160,11 +161,11 @@ function EngineRing({ engines, spreadRef, radius = 4.1 }) {
             {active && (
               <Html center distanceFactor={10} position={[0, 1.0, 0]} zIndexRange={[45, 0]} wrapperClass="select-none">
                 <div
-                  className="w-[230px] rounded-xl border border-white/12 bg-ink-900/95 p-3 shadow-[0_24px_60px_-24px_rgba(0,0,0,1)] backdrop-blur-xl"
+                  className="w-[230px] rounded-xl border border-line/15 bg-elev/95 p-3 shadow-[0_24px_60px_-24px_rgba(0,0,0,1)] backdrop-blur-xl"
                   style={{ pointerEvents: 'none' }}
                 >
-                  <div className="font-display text-xs font-bold text-white">{engine.name}</div>
-                  <p className="mt-1 text-[10px] leading-relaxed text-slate-400">{engine.role}</p>
+                  <div className="font-display text-xs font-bold text-fg">{engine.name}</div>
+                  <p className="mt-1 text-[10px] leading-relaxed text-muted">{engine.role}</p>
                 </div>
               </Html>
             )}
@@ -216,8 +217,8 @@ export default function PdfScene({ engines = [], spreadRef, tier = 'full' }) {
         <ScanBeam />
       </group>
       <EngineRing engines={engines.slice(0, tier === 'light' ? 7 : 10)} spreadRef={ref} radius={tier === 'light' ? 3.6 : 4.2} />
-      <Particles count={tier === 'light' ? 60 : 180} radius={10} color="#a78bfa" size={0.04} speed={0.012} />
-      <fog attach="fog" args={['#050505', 11, 24]} />
+      <Particles count={tier === 'light' ? 60 : 180} radius={10} size={0.04} speed={0.012} />
+      <SceneFog near={11} far={24} />
     </>
   )
 }

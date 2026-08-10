@@ -8,7 +8,7 @@
 
 function Frame({ children, tint }) {
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/8 bg-ink-950/60">
+    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-line/10 bg-canvas/60">
       <div className="grid-bg absolute inset-0 opacity-40" />
       <div
         aria-hidden="true"
@@ -40,13 +40,10 @@ export function AssessmentArt() {
         </defs>
 
         {/* edges */}
-        <g
-          stroke="url(#a-line)"
-          strokeWidth="1.2"
-          fill="none"
-          strokeDasharray="4 4"
-          className="motion-safe:animate-dash-flow"
-        >
+        {/* Static dashes on purpose. Animating stroke-dashoffset repaints the
+            entire SVG every frame, and these cards sit on blurred surfaces —
+            it measured a ~9x frame-rate cost for motion nobody notices. */}
+        <g stroke="url(#a-line)" strokeWidth="1.2" fill="none" strokeDasharray="4 4">
           <path d="M160 30 L160 62" />
           <path d="M160 62 L92 96" />
           <path d="M160 62 L228 96" />
@@ -73,11 +70,7 @@ export function AssessmentArt() {
               fill={n.tone}
               filter={n.pulse ? 'url(#a-glow)' : undefined}
               opacity={n.pulse ? 1 : 0.9}
-            >
-              {n.pulse && (
-                <animate attributeName="r" values="4.5;6.5;4.5" dur="2.4s" repeatCount="indefinite" />
-              )}
-            </circle>
+            />
             <text
               x={n.x + (n.x < 130 ? -9 : n.x > 190 ? 9 : 0)}
               y={n.y - 9}
@@ -96,7 +89,7 @@ export function AssessmentArt() {
   )
 }
 
-/** 02 — fanned document stack that spreads on card hover. */
+/** 03 — fanned document stack that spreads on card hover. */
 export function PdfArt() {
   return (
     <Frame tint="rgba(139,92,246,0.16)">
@@ -105,7 +98,7 @@ export function PdfArt() {
           {[0, 1, 2, 3, 4].map((i) => (
             <div
               key={i}
-              className="absolute inset-0 rounded-lg border border-white/12 bg-gradient-to-br from-slate-900 to-ink-900 transition-transform duration-700 ease-smooth"
+              className="absolute inset-0 rounded-lg border border-line/15 bg-gradient-to-br from-slate-900 to-ink-900 transition-transform duration-700 ease-smooth"
               style={{
                 zIndex: 5 - i,
                 transform: `translate(${i * 7}px, ${i * -6}px) rotate(${i * -1.5}deg)`,
@@ -134,7 +127,7 @@ export function PdfArt() {
 
           {/* scan line */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
-            <div className="absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-cyan-400/25 to-transparent motion-safe:animate-float-y" />
+            <div className="absolute inset-x-0 top-1/3 h-8 bg-gradient-to-b from-transparent via-cyan-400/25 to-transparent" />
           </div>
         </div>
       </div>
@@ -144,7 +137,7 @@ export function PdfArt() {
         {['PyMuPDF', 'pypdf', 'pikepdf', 'OCRmyPDF'].map((n) => (
           <li
             key={n}
-            className="rounded border border-white/8 bg-ink-950/70 px-1.5 py-0.5 font-mono text-[8px] tracking-tight text-slate-500"
+            className="rounded border border-line/10 bg-canvas/70 px-1.5 py-0.5 font-mono text-[8px] tracking-tight text-faint"
           >
             {n}
           </li>
@@ -154,53 +147,97 @@ export function PdfArt() {
   )
 }
 
-/** 03 — abstract browser window mid-automation-run. */
-export function ScrapingArt() {
+/** 02 — a court portal being searched, and the record that comes back. */
+export function CourtArt() {
   return (
     <Frame tint="rgba(59,130,246,0.16)">
-      <div className="flex h-full items-center justify-center p-6">
-        <div className="w-full max-w-[248px] overflow-hidden rounded-lg border border-blue-400/25 bg-ink-950/85 shadow-[0_24px_50px_-30px_rgba(59,130,246,0.9)]">
-          <div className="flex items-center gap-1.5 border-b border-white/8 bg-white/[0.03] px-2.5 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-red-500/60" />
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-500/60" />
-            <span className="h-1.5 w-1.5 rounded-full bg-green-500/60" />
-            <span className="ml-1.5 h-1.5 flex-1 rounded-full bg-white/[0.07]" />
+      <div className="flex h-full flex-col items-center justify-center gap-2.5 p-4">
+        {/* the portals cycled through, first one active */}
+        <ul className="flex flex-wrap justify-center gap-1.5">
+          {['Calcutta', 'Madras', 'Karnataka', 'Bombay'].map((court, i) => (
+            <li
+              key={court}
+              className="rounded border px-1.5 py-0.5 font-mono text-[7.5px] tracking-tight"
+              style={{
+                borderColor: i === 0 ? 'rgba(59,130,246,0.55)' : 'rgba(255,255,255,0.1)',
+                background: i === 0 ? 'rgba(59,130,246,0.1)' : 'transparent',
+                color: i === 0 ? '#bfdbfe' : '#64748b',
+              }}
+            >
+              {court}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex w-full max-w-[262px] items-stretch gap-2">
+          {/* CAPTCHA gate */}
+          <div className="flex w-[62px] shrink-0 flex-col items-center justify-center rounded-md border border-fuchsia-400/40 bg-fuchsia-500/[0.06] p-1.5">
+            <div className="flex items-end gap-[3px]">
+              {[0.6, 0.85, 0.5, 0.75].map((h, i) => (
+                <span
+                  key={i}
+                  className="w-1 rounded-sm bg-fuchsia-200/60"
+                  style={{ height: `${h * 16}px`, transform: `rotate(${i % 2 ? 9 : -9}deg)` }}
+                />
+              ))}
+            </div>
+            <span className="mt-1.5 font-mono text-[6px] uppercase tracking-[0.12em] text-acc-magenta">ocr</span>
           </div>
-          <div className="space-y-1.5 p-3">
-            <div className="h-1.5 w-1/3 rounded-full bg-cyan-400/70" />
-            {[78, 94, 62].map((w, i) => (
-              <div key={i} className="h-[3px] rounded-full bg-slate-600/45" style={{ width: `${w}%` }} />
-            ))}
-            <div className="!mt-3 rounded border border-cyan-400/45 bg-cyan-400/[0.07] p-2">
-              <div className="font-mono text-[7px] uppercase tracking-[0.16em] text-cyan-300">extracted</div>
-              <div className="mt-1 h-1 w-3/5 rounded-full bg-cyan-400/45" />
+
+          {/* the portal page mid-run */}
+          <div className="min-w-0 flex-1 overflow-hidden rounded-md border border-blue-400/25 bg-canvas/85">
+            <div className="flex items-center gap-1 border-b border-line/10 bg-line/[0.035] px-1.5 py-1">
+              <span className="h-1 w-1 rounded-full bg-red-500/60" />
+              <span className="h-1 w-1 rounded-full bg-amber-500/60" />
+              <span className="h-1 w-1 rounded-full bg-green-500/60" />
+              <span className="ml-1 h-1 flex-1 rounded-full bg-line/[0.08]" />
+            </div>
+            <div className="space-y-1 p-2">
+              {/* three pillars — a courthouse read without any real emblem */}
+              <div className="mb-1.5 flex items-end justify-center gap-[3px] opacity-50">
+                <span className="h-[1.5px] w-6 self-center bg-blue-300/70" />
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className="h-2.5 w-[3px] bg-blue-300/60" />
+                ))}
+                <span className="h-[1.5px] w-6 self-center bg-blue-300/70" />
+              </div>
+              {[80, 96, 62].map((w, i) => (
+                <div key={i} className="h-[2.5px] rounded-full bg-slate-600/45" style={{ width: `${w}%` }} />
+              ))}
+              <div className="!mt-2 rounded border border-cyan-400/45 bg-cyan-400/[0.07] px-1.5 py-1">
+                <div className="font-mono text-[6px] uppercase tracking-[0.14em] text-acc-cyan">case search</div>
+              </div>
             </div>
           </div>
+        </div>
+
+        {/* the record that comes back */}
+        <div className="w-full max-w-[262px] rounded-md border border-cyan-400/30 bg-cyan-400/[0.03] px-2.5 py-2">
+          <div className="font-mono text-[6px] uppercase tracking-[0.14em] text-acc-cyan">case record</div>
+          <dl className="mt-1.5 space-y-1">
+            {['Case No.', 'Filing No.', 'CNR'].map((field, i) => (
+              <div key={field} className="flex items-center gap-2">
+                <dt className="w-[38px] shrink-0 font-mono text-[6px] uppercase tracking-[0.08em] text-faint">
+                  {field}
+                </dt>
+                <dd className="h-[2.5px] flex-1 rounded-full bg-cyan-400/45" style={{ maxWidth: `${88 - i * 15}%` }} />
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
 
       {/* automation cursor */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-[62%] top-[58%] h-2 w-2 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.9)] motion-safe:animate-float-y"
+        className="pointer-events-none absolute left-[64%] top-[52%] h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)] motion-safe:animate-float-y"
       />
-
-      <ul className="absolute inset-x-0 bottom-3 flex flex-wrap justify-center gap-1.5 px-3">
-        {['Selenium', 'PaddleOCR', 'EasyOCR'].map((n) => (
-          <li
-            key={n}
-            className="rounded border border-white/8 bg-ink-950/70 px-1.5 py-0.5 font-mono text-[8px] tracking-tight text-slate-500"
-          >
-            {n}
-          </li>
-        ))}
-      </ul>
     </Frame>
   )
 }
 
 export const PROJECT_ART = {
   assessment: AssessmentArt,
+  court: CourtArt,
   pdf: PdfArt,
-  scraping: ScrapingArt,
 }

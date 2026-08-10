@@ -1,138 +1,182 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { Line } from '@react-three/drei'
-import { CameraRig, Halo, Lighting, Particles, TONES } from './primitives'
+import { CameraRig, GlowNode, Halo, Lighting, Particles, SceneFog, TONES, toneColor } from './primitives'
+import { aboutArchitecture } from '../../data/stack'
+
+/*
+ * A morphing core with the application's layers orbiting it.
+ *
+ * Built from the same materials as every other scene on the site — dark faceted
+ * bodies with bright wireframe overlays, halos, dashed edges with travelling
+ * pulses, and GlowNode for the labelled satellites. The animation is the core
+ * itself: it shrinks, changes form and grows back on a loop, so the object is in
+ * constant motion without inventing a new visual language for this one section.
+ */
+
+const CORE_FORMS = ['icosahedron', 'octahedron', 'dodecahedron', 'torus']
+const FORM_HOLD = 3.8 // seconds each form holds
+
+/** Geometry for the core's current form, at a shared radius. */
+function CoreGeometry({ form, radius = 0.95 }) {
+  switch (form) {
+    case 'octahedron':
+      return <octahedronGeometry args={[radius * 1.15, 0]} />
+    case 'dodecahedron':
+      return <dodecahedronGeometry args={[radius, 0]} />
+    case 'torus':
+      return <torusKnotGeometry args={[radius * 0.62, radius * 0.24, 96, 14]} />
+    case 'icosahedron':
+    default:
+      return <icosahedronGeometry args={[radius, 1]} />
+  }
+}
 
 /**
- * An abstract "system" object for the About section: three nested shells —
- * data, logic and interface — with a bus of light running between them.
+ * The core. Shrinks, swaps form at the pinch, then grows back — so the change
+ * reads as a transformation rather than a cut.
  */
-function SystemCore({ tier }) {
-  const group = useRef()
-  const inner = useRef()
-  const mid = useRef()
-  const outer = useRef()
+function Core() {
+  const body = useRef()
+  const overlay = useRef()
+  const shell = useRef()
+  const [form, setForm] = useState(0)
+  const swapped = useRef(false)
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime
-    if (group.current) {
-      group.current.rotation.y = Math.sin(t * 0.15) * 0.3 + state.pointer.x * 0.25
-      group.current.rotation.x = 0.15 - state.pointer.y * 0.12
-      group.current.position.y = Math.sin(t * 0.45) * 0.16
+    const phase = (t % FORM_HOLD) / FORM_HOLD
+
+    // a pinch in the last fifth of each hold
+    const pinch = phase > 0.8 ? Math.sin(((phase - 0.8) / 0.2) * Math.PI) : 0
+    const scale = 1 - pinch * 0.55
+
+    if (phase > 0.9 && !swapped.current) {
+      swapped.current = true
+      setForm((f) => (f + 1) % CORE_FORMS.length)
     }
-    if (inner.current) {
-      inner.current.rotation.x += delta * 0.24
-      inner.current.rotation.y += delta * 0.3
+    if (phase < 0.5) swapped.current = false
+
+    for (const ref of [body, overlay]) {
+      if (ref.current) {
+        ref.current.scale.setScalar(scale)
+        ref.current.rotation.y += delta * 0.32
+        ref.current.rotation.x += delta * 0.13
+      }
     }
-    if (mid.current) {
-      mid.current.rotation.y -= delta * 0.16
-      mid.current.rotation.z += delta * 0.09
-    }
-    if (outer.current) {
-      outer.current.rotation.y += delta * 0.08
-      outer.current.rotation.x -= delta * 0.05
+    if (shell.current) {
+      shell.current.rotation.y -= delta * 0.16
+      shell.current.rotation.z += delta * 0.06
     }
   })
 
+  const current = CORE_FORMS[form]
+
   return (
-    <group ref={group}>
-      {/* data core */}
-      <mesh ref={inner} raycast={() => null}>
-        <torusKnotGeometry args={[0.78, 0.24, tier === 'light' ? 90 : 160, 16]} />
+    <group>
+      {/* dark faceted body — the same treatment as the hero core */}
+      <mesh ref={body} raycast={() => null}>
+        <CoreGeometry form={current} />
         <meshStandardMaterial
-          color="#0b4a63"
-          emissive="#0891b2"
-          emissiveIntensity={0.6}
-          roughness={0.24}
-          metalness={0.92}
+          color="#06283a"
+          emissive="#0e7490"
+          emissiveIntensity={0.38}
+          roughness={0.3}
+          metalness={0.95}
+          flatShading
         />
       </mesh>
 
-      {/* logic shell */}
-      <mesh ref={mid} raycast={() => null}>
-        <icosahedronGeometry args={[1.85, 1]} />
-        <meshBasicMaterial color={TONES.blue} wireframe transparent opacity={0.28} />
+      {/* bright wireframe over the body */}
+      <mesh ref={overlay} scale={1.02} raycast={() => null}>
+        <CoreGeometry form={current} />
+        <meshBasicMaterial color={TONES.cyan} wireframe transparent opacity={0.55} />
       </mesh>
 
-      {/* interface shell */}
-      <mesh ref={outer} raycast={() => null}>
-        <icosahedronGeometry args={[2.65, 0]} />
-        <meshBasicMaterial color={TONES.violet} wireframe transparent opacity={0.17} />
+      {/* outer cage, independent of the morph */}
+      <mesh ref={shell} raycast={() => null}>
+        <icosahedronGeometry args={[1.72, 1]} />
+        <meshBasicMaterial color={TONES.cyan} wireframe transparent opacity={0.13} />
       </mesh>
 
-      <Halo color={TONES.cyan} scale={7.5} opacity={0.32} />
-      <pointLight color={TONES.cyan} intensity={16} distance={10} decay={2} />
+      <Halo color={TONES.cyan} scale={6} opacity={0.3} />
+      <pointLight color={TONES.cyan} intensity={20} distance={13} decay={2} />
     </group>
   )
 }
 
-/** Rings of light circling the object like signal buses. */
-function Buses({ tier }) {
-  const refs = [useRef(), useRef(), useRef()]
+/** The layers, orbiting the core on a tilted ring. */
+function Satellites() {
+  const orbit = useRef()
+  const [hovered, setHovered] = useState(null)
 
-  const rings = useMemo(
-    () => [
-      { r: 3.3, tilt: [Math.PI / 2.2, 0, 0.2], color: TONES.cyan, speed: 0.22 },
-      { r: 3.9, tilt: [Math.PI / 1.7, 0.4, 0], color: TONES.violet, speed: -0.16 },
-      { r: 4.5, tilt: [Math.PI / 2.6, -0.5, 0.35], color: TONES.blue, speed: 0.11 },
-    ],
-    [],
-  )
+  const nodes = aboutArchitecture.nodes
+  const placed = useMemo(() => {
+    const radius = 3.05
+    return nodes.map((node, i) => {
+      const angle = (i / nodes.length) * Math.PI * 2
+      return {
+        ...node,
+        // A true circle, not a flattened one. Compressing y bunches nodes
+        // horizontally near the top and bottom of the ring, which is what made
+        // neighbouring labels collide.
+        pos: [Math.cos(angle) * radius, Math.sin(angle) * radius, Math.sin(angle * 2) * 0.7],
+      }
+    })
+  }, [nodes])
 
   useFrame((state, delta) => {
-    refs.forEach((ref, i) => {
-      if (ref.current) ref.current.rotation.z += delta * rings[i].speed
-    })
+    if (!orbit.current) return
+    orbit.current.rotation.z += delta * (hovered ? 0.015 : 0.07)
   })
 
   return (
-    <group>
-      {rings.map((ring, i) => (
-        <group key={i} rotation={ring.tilt}>
-          <mesh ref={refs[i]} raycast={() => null}>
-            <torusGeometry args={[ring.r, 0.008, 6, tier === 'light' ? 64 : 120]} />
-            <meshBasicMaterial color={ring.color} transparent opacity={0.45} />
-          </mesh>
+    <group ref={orbit}>
+      {placed.map((node, i) => (
+        <group key={node.id}>
+          <Line
+            points={[[0, 0, 0], node.pos]}
+            color={toneColor(node.tone)}
+            lineWidth={hovered === node.id ? 2.2 : 1.2}
+            transparent
+            opacity={hovered ? (hovered === node.id ? 0.9 : 0.08) : 0.35}
+            dashed
+            dashSize={0.28}
+            gapSize={0.2}
+            raycast={() => null}
+          />
+          <GlowNode
+            index={i}
+            node={node}
+            scale={0.46}
+            active={hovered === node.id}
+            dimmed={Boolean(hovered) && hovered !== node.id}
+            onHover={setHovered}
+            onLeave={() => setHovered(null)}
+            labelDistance={9}
+          />
         </group>
       ))}
     </group>
   )
 }
 
-/** Orbiting satellites standing in for the layers of a real application. */
-function Satellites({ tier }) {
+function Scene() {
   const group = useRef()
-  const labels = useMemo(
-    () => [
-      { color: TONES.cyan, r: 3.3, y: 0.6, speed: 0.3, size: 0.16 },
-      { color: TONES.blue, r: 3.9, y: -0.9, speed: -0.22, size: 0.13 },
-      { color: TONES.violet, r: 4.4, y: 1.3, speed: 0.17, size: 0.15 },
-      { color: TONES.magenta, r: 3.6, y: -1.5, speed: -0.27, size: 0.12 },
-    ],
-    [],
-  )
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     if (!group.current) return
-    const t = state.clock.elapsedTime
-    group.current.children.forEach((child, i) => {
-      const s = labels[i]
-      const angle = t * s.speed + i * 1.7
-      child.position.set(Math.cos(angle) * s.r, s.y + Math.sin(t * 0.6 + i) * 0.2, Math.sin(angle) * s.r)
-    })
+    const targetY = state.pointer.x * 0.22
+    const targetX = -state.pointer.y * 0.12
+    group.current.rotation.y += (targetY - group.current.rotation.y) * Math.min(1, delta * 2.5)
+    group.current.rotation.x += (targetX - group.current.rotation.x) * Math.min(1, delta * 2.5)
   })
-
-  if (tier === 'light') return null
 
   return (
     <group ref={group}>
-      {labels.map((s, i) => (
-        <mesh key={i} raycast={() => null}>
-          <octahedronGeometry args={[s.size, 0]} />
-          <meshStandardMaterial color={s.color} emissive={s.color} emissiveIntensity={1.4} metalness={0.6} />
-        </mesh>
-      ))}
+      <Core />
+      <Satellites />
     </group>
   )
 }
@@ -140,13 +184,11 @@ function Satellites({ tier }) {
 export default function AboutObject({ tier = 'full' }) {
   return (
     <>
-      <Lighting intensity={0.85} />
+      <Lighting intensity={0.9} />
       <CameraRig strength={tier === 'light' ? 0.15 : 0.5} />
-      <SystemCore tier={tier} />
-      <Buses tier={tier} />
-      <Satellites tier={tier} />
-      <Particles count={tier === 'light' ? 50 : 160} radius={9} color="#93c5fd" size={0.04} speed={0.014} />
-      <fog attach="fog" args={['#050505', 10, 22]} />
+      <Scene />
+      <Particles count={tier === 'light' ? 50 : 150} radius={11} size={0.04} speed={0.01} />
+      <SceneFog near={12} far={26} />
     </>
   )
 }

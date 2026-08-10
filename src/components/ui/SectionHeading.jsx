@@ -26,7 +26,7 @@ export default function SectionHeading({
     <div className={`${centered ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'} ${className}`}>
       <Reveal from={centered ? 'up' : 'right'}>
         <div className={`flex items-center gap-3 ${centered ? 'justify-center' : ''}`}>
-          {index && <span className="font-mono text-2xs tracking-[0.3em] text-slate-600">{index}</span>}
+          {index && <span className="font-mono text-2xs tracking-[0.3em] text-dim">{index}</span>}
           <span className="eyebrow">
             <span className={`h-1.5 w-1.5 rounded-full bg-gradient-to-br ${ACCENTS[accent]} to-transparent`} />
             {eyebrow}
@@ -43,7 +43,7 @@ export default function SectionHeading({
 
       {lede && (
         <Reveal from="up" delay={0.12}>
-          <p className={`mt-5 text-base leading-relaxed text-slate-400 sm:text-lg ${centered ? 'mx-auto' : ''}`}>
+          <p className={`mt-5 text-base leading-relaxed text-muted sm:text-lg ${centered ? 'mx-auto' : ''}`}>
             {lede}
           </p>
         </Reveal>

@@ -13,13 +13,13 @@ import { site } from '../data/site'
 import { useIsTouch, useRenderTier } from '../hooks/useEnvironment'
 
 const ACCENT = {
-  cyan: { text: 'text-cyan-300', dot: '#22D3EE', chip: 'border-cyan-400/35 bg-cyan-400/10 text-cyan-200' },
-  blue: { text: 'text-blue-300', dot: '#3B82F6', chip: 'border-blue-400/35 bg-blue-400/10 text-blue-200' },
-  violet: { text: 'text-violet-300', dot: '#8B5CF6', chip: 'border-violet-400/35 bg-violet-400/10 text-violet-200' },
+  cyan: { text: 'text-acc-cyan', dot: '#22D3EE', chip: 'border-cyan-400/35 bg-cyan-400/10 text-acc-cyan' },
+  blue: { text: 'text-acc-blue', dot: '#3B82F6', chip: 'border-blue-400/35 bg-blue-400/10 text-acc-blue' },
+  violet: { text: 'text-acc-violet', dot: '#8B5CF6', chip: 'border-violet-400/35 bg-violet-400/10 text-acc-violet' },
   magenta: {
-    text: 'text-fuchsia-300',
+    text: 'text-acc-magenta',
     dot: '#D946EF',
-    chip: 'border-fuchsia-400/35 bg-fuchsia-400/10 text-fuchsia-200',
+    chip: 'border-fuchsia-400/35 bg-fuchsia-400/10 text-acc-magenta',
   },
 }
 
@@ -43,7 +43,7 @@ const TechCard = forwardRef(function TechCard({ tech, accent, onOpen, index }, r
         <button
           type="button"
           onClick={() => onOpen(tech)}
-          className="relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/8 bg-white/[0.025] p-4 text-left transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.05]"
+          className="relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line/10 bg-line/[0.03] p-4 text-left transition-colors duration-300 hover:border-line/25 hover:bg-line/[0.055]"
         >
           <span
             aria-hidden="true"
@@ -52,7 +52,7 @@ const TechCard = forwardRef(function TechCard({ tech, accent, onOpen, index }, r
           />
 
           <div className="relative flex items-start justify-between gap-2">
-            <span className="font-display text-[13px] font-bold leading-tight tracking-tight text-white">
+            <span className="font-display text-[13px] font-bold leading-tight tracking-tight text-fg">
               {tech.name}
             </span>
             <span
@@ -62,12 +62,12 @@ const TechCard = forwardRef(function TechCard({ tech, accent, onOpen, index }, r
           </div>
 
           {tech.learning && (
-            <span className="relative mt-2 inline-flex w-fit items-center rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.14em] text-slate-500">
+            <span className="relative mt-2 inline-flex w-fit items-center rounded border border-line/12 bg-line/[0.045] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.14em] text-faint">
               learning
             </span>
           )}
 
-          <p className="relative mt-2.5 line-clamp-3 text-[11px] leading-relaxed text-slate-500 transition-colors duration-300 group-hover:text-slate-400">
+          <p className="relative mt-2.5 line-clamp-3 text-[11px] leading-relaxed text-faint transition-colors duration-300 group-hover:text-muted">
             {tech.use}
           </p>
 
@@ -98,7 +98,7 @@ function TechModal({ tech, onClose }) {
           aria-modal="true"
           aria-label={`${tech.name} details`}
         >
-          <div className="absolute inset-0 bg-ink-950/85 backdrop-blur-xl" onClick={onClose} aria-hidden="true" />
+          <div className="absolute inset-0 bg-canvas/85 backdrop-blur-xl" onClick={onClose} aria-hidden="true" />
           <motion.div
             initial={{ opacity: 0, y: 22, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -115,26 +115,26 @@ function TechModal({ tech, onClose }) {
             <div className="relative flex items-start justify-between gap-4">
               <div>
                 <p className={`font-mono text-2xs uppercase tracking-[0.18em] ${tone.text}`}>{tech.category}</p>
-                <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-white">{tech.name}</h3>
+                <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-fg">{tech.name}</h3>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-white/30 hover:text-white"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-line/15 bg-line/[0.045] text-body transition-colors hover:border-line/35 hover:text-fg"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="relative mt-6">
-              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-slate-600">How I use it</p>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{tech.use}</p>
+              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-dim">How I use it</p>
+              <p className="mt-2.5 text-sm leading-relaxed text-body">{tech.use}</p>
             </div>
 
             {tech.projects?.length > 0 && (
-              <div className="relative mt-6 border-t border-white/8 pt-5">
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-slate-600">Used in</p>
+              <div className="relative mt-6 border-t border-line/10 pt-5">
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-dim">Used in</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {tech.projects.map((p) => (
                     <li key={p}>
@@ -182,7 +182,7 @@ export default function TechStack() {
 
         {/* ── 3D ecosystem ── */}
         <Reveal from="up" delay={0.1}>
-          <div className="relative mt-14 overflow-hidden rounded-3xl border border-white/8 bg-ink-900/40">
+          <div className="relative mt-14 overflow-hidden rounded-3xl border border-line/10 bg-elev/40">
             <div className="relative h-[400px] sm:h-[480px] lg:h-[540px]">
               {/* Narrow viewports need the camera further back: the ring is
                   as wide as it is tall, so a phone crops it horizontally. */}
@@ -199,7 +199,7 @@ export default function TechStack() {
               </Stage>
 
               {tier !== 'none' && (
-                <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/8 bg-ink-950/70 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500 backdrop-blur">
+                <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-line/10 bg-canvas/70 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-faint backdrop-blur">
                   <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
                   {site.name.split(' ')[0]} · core
                 </span>
@@ -215,12 +215,12 @@ export default function TechStack() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 6 }}
                       transition={{ duration: 0.22 }}
-                      className="mx-auto max-w-lg rounded-2xl border border-white/10 bg-ink-950/92 p-4 backdrop-blur-xl"
+                      className="mx-auto max-w-lg rounded-2xl border border-line/12 bg-canvas/92 p-4 backdrop-blur-xl"
                     >
-                      <p className="font-display text-sm font-bold text-white">{hovered3d.name}</p>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{hovered3d.use}</p>
+                      <p className="font-display text-sm font-bold text-fg">{hovered3d.name}</p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted">{hovered3d.use}</p>
                       {hovered3d.projects?.length > 0 && (
-                        <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-slate-600">
+                        <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-dim">
                           {hovered3d.projects.join(' · ')}
                         </p>
                       )}
@@ -232,7 +232,7 @@ export default function TechStack() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="text-center font-mono text-[9px] uppercase tracking-[0.2em] text-slate-700"
+                        className="text-center font-mono text-[9px] uppercase tracking-[0.2em] text-dim/70"
                       >
                         <Orbit className="mr-1.5 inline h-3 w-3" aria-hidden="true" />
                         {touch ? 'drag to rotate · tap a satellite' : 'drag to rotate · hover a satellite'}
@@ -257,13 +257,13 @@ export default function TechStack() {
                   onClick={() => setFilter(cat.id)}
                   aria-pressed={isActive}
                   className={`relative shrink-0 rounded-xl px-4 py-2 text-[13px] font-medium transition-colors duration-200 ${
-                    isActive ? 'text-white' : 'text-slate-500 hover:text-slate-300'
+                    isActive ? 'text-fg' : 'text-faint hover:text-body'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="stack-filter"
-                      className="absolute inset-0 -z-10 rounded-xl border border-white/12 bg-white/[0.07]"
+                      className="absolute inset-0 -z-10 rounded-xl border border-line/15 bg-line/[0.08]"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}

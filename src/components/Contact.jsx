@@ -92,7 +92,7 @@ export default function Contact() {
           </Reveal>
 
           <Reveal from="up" delay={0.12}>
-            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-400">
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted">
               I'm interested in building reliable software, automation systems, document-processing tools and
               practical AI-powered applications.
             </p>
@@ -107,7 +107,7 @@ export default function Contact() {
                   href={href}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   {...(download ? { download: true } : {})}
-                  className={`relative flex h-full flex-col items-center gap-3 overflow-hidden rounded-2xl border border-white/10 bg-ink-950/70 px-4 py-6 text-center backdrop-blur-md transition-all duration-400 ${tone}`}
+                  className={`relative flex h-full flex-col items-center gap-3 overflow-hidden rounded-2xl border border-line/12 bg-canvas/70 px-4 py-6 text-center backdrop-blur-md transition-all duration-400 ${tone}`}
                 >
                   <span
                     aria-hidden="true"
@@ -115,17 +115,17 @@ export default function Contact() {
                     style={{ background: `radial-gradient(circle, ${dot}44, transparent 70%)` }}
                   />
                   <Icon
-                    className="relative h-5 w-5 text-slate-300 transition-colors duration-300 group-hover:text-white"
+                    className="relative h-5 w-5 text-body transition-colors duration-300 group-hover:text-fg"
                     aria-hidden="true"
                   />
                   <span className="relative">
-                    <span className="block font-display text-sm font-bold text-white">{label}</span>
-                    <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.14em] text-slate-600">
+                    <span className="block font-display text-sm font-bold text-fg">{label}</span>
+                    <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.14em] text-dim">
                       {hint}
                     </span>
                   </span>
                   <ArrowUpRight
-                    className="absolute right-3 top-3 h-3.5 w-3.5 text-slate-700 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-slate-400"
+                    className="absolute right-3 top-3 h-3.5 w-3.5 text-dim/70 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-muted"
                     aria-hidden="true"
                   />
                 </a>

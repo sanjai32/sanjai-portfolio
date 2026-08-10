@@ -8,10 +8,10 @@ import { journey } from '../data/experience'
 import { useIsMobile, useReducedMotion } from '../hooks/useEnvironment'
 
 const TONE = {
-  cyan: { dot: '#22D3EE', text: 'text-cyan-300', border: 'border-cyan-400/40', glow: 'rgba(34,211,238,0.18)' },
-  blue: { dot: '#3B82F6', text: 'text-blue-300', border: 'border-blue-400/40', glow: 'rgba(59,130,246,0.18)' },
-  violet: { dot: '#8B5CF6', text: 'text-violet-300', border: 'border-violet-400/40', glow: 'rgba(139,92,246,0.18)' },
-  magenta: { dot: '#D946EF', text: 'text-fuchsia-300', border: 'border-fuchsia-400/40', glow: 'rgba(217,70,239,0.18)' },
+  cyan: { dot: '#22D3EE', text: 'text-acc-cyan', border: 'border-cyan-400/40', glow: 'rgba(34,211,238,0.18)' },
+  blue: { dot: '#3B82F6', text: 'text-acc-blue', border: 'border-blue-400/40', glow: 'rgba(59,130,246,0.18)' },
+  violet: { dot: '#8B5CF6', text: 'text-acc-violet', border: 'border-violet-400/40', glow: 'rgba(139,92,246,0.18)' },
+  magenta: { dot: '#D946EF', text: 'text-acc-magenta', border: 'border-fuchsia-400/40', glow: 'rgba(217,70,239,0.18)' },
 }
 
 function StepCard({ item, active, index }) {
@@ -19,7 +19,7 @@ function StepCard({ item, active, index }) {
   return (
     <article
       className={`relative flex h-full w-[76vw] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border p-6 transition-all duration-500 ease-smooth sm:w-[380px] sm:p-8 ${
-        active ? `${tone.border} bg-white/[0.05]` : 'border-white/8 bg-white/[0.02]'
+        active ? `${tone.border} bg-line/[0.055]` : 'border-line/10 bg-line/[0.025]'
       }`}
       style={active ? { boxShadow: `0 40px 90px -50px ${tone.glow.replace('0.18', '0.9')}` } : undefined}
     >
@@ -52,17 +52,17 @@ function StepCard({ item, active, index }) {
 
         <h3
           className={`mt-5 font-display text-[clamp(1.15rem,2.2vw,1.5rem)] font-bold leading-tight tracking-tight transition-colors duration-500 ${
-            active ? 'text-white' : 'text-slate-300'
+            active ? 'text-fg' : 'text-body'
           }`}
         >
           {item.title}
         </h3>
-        <p className="mt-3 text-sm leading-relaxed text-slate-400">{item.text}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
       </div>
 
       <div className="relative mt-8 flex items-center gap-2">
-        <span className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
-        <span className={`font-mono text-[9px] uppercase tracking-[0.2em] ${active ? tone.text : 'text-slate-700'}`}>
+        <span className="h-px flex-1 bg-gradient-to-r from-line/20 to-transparent" />
+        <span className={`font-mono text-[9px] uppercase tracking-[0.2em] ${active ? tone.text : 'text-dim/70'}`}>
           stage {index + 1} / {journey.length}
         </span>
       </div>
@@ -133,24 +133,24 @@ function HorizontalJourney() {
             filling bar people read that as the end of the document. */}
         <div className="shell relative z-10 mb-6">
           <div className="mb-3 flex items-end justify-between gap-4">
-            <p className="flex items-baseline gap-2 font-mono text-2xs uppercase tracking-[0.18em] text-slate-500">
-              <span className="text-lg font-bold leading-none text-white">
+            <p className="flex items-baseline gap-2 font-mono text-2xs uppercase tracking-[0.18em] text-faint">
+              <span className="text-lg font-bold leading-none text-fg">
                 {String(active + 1).padStart(2, '0')}
               </span>
-              <span className="text-slate-600">/ {String(journey.length).padStart(2, '0')}</span>
+              <span className="text-dim">/ {String(journey.length).padStart(2, '0')}</span>
               <span className="ml-1 hidden sm:inline">{journey[active]?.title}</span>
             </p>
 
-            <p className="flex shrink-0 items-center gap-2 font-mono text-2xs uppercase tracking-[0.18em] text-slate-500">
+            <p className="flex shrink-0 items-center gap-2 font-mono text-2xs uppercase tracking-[0.18em] text-faint">
               {active < journey.length - 1 ? 'keep scrolling' : 'section complete'}
               <ArrowRight
-                className={`h-3.5 w-3.5 ${active < journey.length - 1 ? 'text-cyan-400 motion-safe:animate-float-y' : 'text-slate-700'}`}
+                className={`h-3.5 w-3.5 ${active < journey.length - 1 ? 'text-acc-cyan motion-safe:animate-float-y' : 'text-dim/70'}`}
                 aria-hidden="true"
               />
             </p>
           </div>
 
-          <div className="relative h-[3px] w-full overflow-hidden rounded-full bg-white/[0.07]">
+          <div className="relative h-[3px] w-full overflow-hidden rounded-full bg-line/[0.08]">
             <motion.div
               className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500"
               style={{ scaleX: lineScale, transformOrigin: 'left' }}
@@ -185,12 +185,12 @@ function HorizontalJourney() {
           <motion.p
             animate={{ opacity: active >= journey.length - 1 ? 1 : 0.55 }}
             transition={{ duration: 0.4 }}
-            className="flex items-center gap-2 font-mono text-2xs uppercase tracking-[0.2em] text-slate-500"
+            className="flex items-center gap-2 font-mono text-2xs uppercase tracking-[0.2em] text-faint"
           >
             {active >= journey.length - 1 ? (
               <>
                 Continue to Experience
-                <ArrowDown className="h-3.5 w-3.5 text-cyan-400 motion-safe:animate-float-y" aria-hidden="true" />
+                <ArrowDown className="h-3.5 w-3.5 text-acc-cyan motion-safe:animate-float-y" aria-hidden="true" />
               </>
             ) : (
               <>
@@ -218,21 +218,21 @@ function VerticalJourney() {
         accent="violet"
       />
 
-      <ol className="relative mt-12 space-y-4 border-l border-white/10 pl-6">
+      <ol className="relative mt-12 space-y-4 border-l border-line/12 pl-6">
         {journey.map((item, i) => {
           const tone = TONE[item.tone] ?? TONE.cyan
           return (
             <Reveal as="li" key={item.step} from="up" delay={i * 0.05} className="relative">
               <span
-                className="absolute -left-[31px] top-5 h-2.5 w-2.5 rounded-full ring-4 ring-ink-950"
+                className="absolute -left-[31px] top-5 h-2.5 w-2.5 rounded-full ring-4 ring-canvas"
                 style={{ background: tone.dot, boxShadow: `0 0 14px ${tone.dot}` }}
               />
-              <div className="rounded-2xl border border-white/8 bg-white/[0.025] p-5">
+              <div className="rounded-2xl border border-line/10 bg-line/[0.03] p-5">
                 <div className="flex items-center gap-3">
                   <span className={`font-mono text-[11px] font-bold ${tone.text}`}>{item.step}</span>
-                  <h3 className="font-display text-base font-bold tracking-tight text-white">{item.title}</h3>
+                  <h3 className="font-display text-base font-bold tracking-tight text-fg">{item.title}</h3>
                 </div>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-400">{item.text}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted">{item.text}</p>
               </div>
             </Reveal>
           )

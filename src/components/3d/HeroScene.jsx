@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { Html, Line } from '@react-three/drei'
-import { CameraRig, Halo, Lighting, Particles, TONES } from './primitives'
+import { CameraRig, Halo, Lighting, Particles, SceneFog, TONES } from './primitives'
 import { heroTech } from '../../data/technologies'
 
 const ACCENTS = [TONES.cyan, TONES.blue, TONES.violet, TONES.magenta]
@@ -143,14 +143,14 @@ function TechNode({ tech, position, color, active, dimmed, onHover, onLeave, ind
       {active && (
         <Html center distanceFactor={11} position={[0, 1.15, 0]} zIndexRange={[40, 0]} wrapperClass="select-none">
           <div
-            className="w-[248px] rounded-xl border border-white/12 bg-ink-900/95 p-3.5 text-left shadow-[0_24px_60px_-24px_rgba(0,0,0,1)] backdrop-blur-xl"
+            className="w-[248px] rounded-xl border border-line/15 bg-elev/95 p-3.5 text-left shadow-[0_24px_60px_-24px_rgba(0,0,0,1)] backdrop-blur-xl"
             style={{ pointerEvents: 'none' }}
           >
             <div className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} />
-              <span className="font-display text-[13px] font-bold text-white">{tech.name}</span>
+              <span className="font-display text-[13px] font-bold text-fg">{tech.name}</span>
             </div>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">{tech.use}</p>
+            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">{tech.use}</p>
           </div>
         </Html>
       )}
@@ -229,7 +229,7 @@ function System({ tier }) {
         ))}
       </group>
 
-      <Particles count={tier === 'light' ? 90 : 260} radius={11} color="#7dd3fc" size={0.05} speed={0.015} />
+      <Particles count={tier === 'light' ? 90 : 260} radius={11} size={0.05} speed={0.015} />
     </group>
   )
 }
@@ -240,7 +240,7 @@ export default function HeroScene({ tier = 'full' }) {
       <Lighting />
       <CameraRig strength={tier === 'light' ? 0.25 : 0.85} />
       <System tier={tier} />
-      <fog attach="fog" args={['#050505', 12, 26]} />
+      <SceneFog near={12} far={26} />
     </>
   )
 }

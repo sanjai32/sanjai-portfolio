@@ -39,7 +39,7 @@ LINKS
   Navbar            sticky, glass on scroll, active-section indicator
   01  Hero          + interactive 3D technology system
   --  Highlights    four qualitative stat cards
-  02  About         + 3D abstract system object
+  02  About         + 3D labelled architecture stack
   03  Journey       scroll-pinned horizontal timeline (6 stages)
   04  Experience    current role and responsibilities
   05  Projects      three project cards, each opening a full case study
@@ -156,8 +156,8 @@ Company   RediSolve Software Private Limited
 Period    Approximately 1 year                     [!] exact dates not yet set
 
 Intro
-  Working across the full stack on applications that are actually used inside
-  the company — an assessment platform, a document-processing platform and an
+  Working across the full stack on applications that are in real, day-to-day
+  production use — an assessment platform, a document-processing platform and an
   automated data-extraction system.
 
 Responsibilities
@@ -253,7 +253,86 @@ decisions made by AI, performance improvements.
 
 
 ================================================================================
-9. PROJECT 02 — PDF PROCESSING & DOCUMENT TOOLS
+9. PROJECT 02 — COURT CASE MANAGEMENT & AUTOMATION PLATFORM
+================================================================================
+
+Category   Legal Tech / Automation / Full Stack
+Status     Multi-tenant platform
+Accent     Blue
+
+Summary
+  A full-stack, multi-tenant platform that automates court case tracking across
+  multiple Indian High Courts. Django, React, Selenium and OCR automate official
+  court-portal navigation, CAPTCHA processing, case extraction and scheduled
+  case-status monitoring.
+
+Problem
+  Legal chambers track cases by hand across several High Court websites — each
+  with its own layout, search workflow, case-identifier format and CAPTCHA.
+
+Solution
+  A Django and React platform where a case is registered once. Court-specific
+  Selenium integrations navigate each portal, OCR clears the CAPTCHA steps,
+  scheduled background jobs re-check for updates, and results land in
+  role-scoped workspaces.
+
+My contribution
+  - Multi-tenant workspace architecture and the five-level role hierarchy, with
+    permissions enforced server-side in Django.
+  - DRF APIs for authentication, case, user, workspace and court operations.
+  - Separate Selenium integrations per High Court.
+  - PaddleOCR / EasyOCR / OpenCV CAPTCHA processing inside the automation run.
+  - Scheduled background jobs for automated case monitoring.
+  - Cause-list PDF extraction with pdfplumber.
+  - React frontend with role-specific dashboards.
+
+Role hierarchy (permissions narrow down the chain)
+  Superadmin → Admin → Workspace Admin → Supervisor → Client
+
+Courts covered
+  Calcutta High Court    Original Side · Appellate Side · Jalpaiguri Circuit
+                         Bench · Port Blair Circuit Bench
+  Madras High Court      Principal Seat, Chennai · Madurai Bench
+  Karnataka High Court   single-portal integration
+  Bombay High Court      single-portal integration
+
+Case identifiers
+  Case Number · Filing Number · CNR Number
+
+Key features (11)
+  Multi-tenant workspaces · Role-based case management · Multi-court coverage ·
+  Automated portal navigation · OCR CAPTCHA processing · Automated case
+  monitoring · Cause-list PDF extraction · Court-specific integrations ·
+  Multiple case identifiers · Case management dashboard · Server-side access
+  control
+
+Technology stack
+  Frontend        React, JavaScript, Tailwind CSS, Zustand, Axios,
+                  React Hook Form, Zod
+  Backend         Python, Django, Django REST Framework
+  Database        PostgreSQL
+  Automation      Selenium, Headless Chrome, ChromeDriver
+  OCR / Imaging   PaddleOCR, EasyOCR, OpenCV
+  Documents       pdfplumber, PyMuPDF
+  Background      Scheduled case monitoring
+  Deployment      Linux / Ubuntu, Nginx, Git, GitHub
+
+Architecture (interactive 3D diagram, 12 nodes)
+  React Frontend → Django REST API → { PostgreSQL, Case Logic,
+                                       Workspace & Users }
+    Case Logic → Scheduled Jobs → Selenium Automation
+      → { Court Portal, OCR, Cause-List PDF } → Case Information
+      → React Dashboard
+
+Note shown on the site
+  "The visualisation uses abstract UI representations — no court website content
+   is reproduced."
+
+Deliberately NOT claimed: case volumes, success rates, time saved.
+
+
+================================================================================
+10. PROJECT 03 — PDF PROCESSING & DOCUMENT TOOLS
 ================================================================================
 
 Category   Document Processing / FastAPI / Flutter
@@ -273,7 +352,7 @@ Problem
 Solution
   A FastAPI service that routes each operation to a specialised PDF engine,
   exposed through a web client and a Flutter mobile app, running on the
-  company's own infrastructure.
+  self-managed infrastructure.
 
 My contribution
   - Built the FastAPI backend and the endpoints behind every tool.
@@ -330,67 +409,14 @@ Architecture (interactive 3D diagram, 14 nodes)
 
 
 ================================================================================
-10. PROJECT 03 — AUTOMATED WEB DATA EXTRACTION PLATFORM
-================================================================================
-
-Category   Automation / Selenium / Django / React / OCR
-Status     Production automation platform
-Accent     Blue
-
-Summary
-  An automated extraction system that navigates official websites, reaches the
-  right page based on user input, pulls the required information and presents it
-  through a React dashboard.
-
-Problem
-  Manually navigating official websites and retrieving information is repetitive
-  and time-consuming — the same sequence of clicks, forms and page hops,
-  repeated for every lookup.
-
-Solution
-  A Django backend that accepts the required input and orchestrates a Selenium
-  run: navigate, reach the target page, extract, resolve any image or CAPTCHA
-  step via OCR, validate, store, and surface the result in a React dashboard.
-
-My contribution
-  - Built the Selenium automation flows that navigate dynamic official websites
-    end to end.
-  - Developed Django REST APIs to accept input, trigger runs and expose results.
-  - Integrated PaddleOCR and EasyOCR for the image and CAPTCHA steps.
-  - Implemented validation and processing over extracted data before storage.
-  - Built the React dashboard where users submit input and review results.
-
-Key features
-  Input-driven runs · Automated navigation · Dynamic content handling ·
-  OCR fallback · Validation · React dashboard
-
-Technology stack
-  Backend      Python, Django, Django REST Framework
-  Automation   Selenium, Browser automation, Dynamic-site navigation
-  OCR          PaddleOCR, EasyOCR, OpenCV
-  Frontend     React, JavaScript
-
-Architecture flow (interactive 3D diagram, 12 nodes)
-  User → Input → Django API → Selenium → Browser → Official Website
-    → Navigate + Extract Data → OCR (PaddleOCR / EasyOCR)
-    → Validate & Process → Store → React Dashboard
-
-Note shown on the site
-  "The visualisation uses abstract UI representations — no real website content
-   is reproduced."
-
-Deliberately NOT claimed: scraping volumes, speed improvements, success rates.
-
-
-================================================================================
 11. PROJECT COMPARISON
 ================================================================================
 
   Project              Backend   Frontend        Main focus
-  -------------------  --------  --------------  ---------------------
+  -------------------  --------  --------------  -------------------------
   Assessment Platform  Django    React           AI + Assessments
+  Court Case Platform  Django    React           Automation + Multi-tenant
   PDF Platform         FastAPI   Flutter + Web   Document Processing
-  Web Data Extraction  Django    React           Automation + Scraping
 
 
 ================================================================================
@@ -401,17 +427,19 @@ Every entry carries a "how I use it" line and which projects it appears in.
 No proficiency bars or percentages anywhere.
 
 BACKEND       Python, Django, Django REST Framework, FastAPI, Uvicorn, Pydantic
-FRONTEND      React, JavaScript, HTML, CSS, Tailwind CSS
+FRONTEND      React, JavaScript, HTML, CSS, Tailwind CSS, Zustand, Axios,
+              React Hook Form, Zod
 MOBILE        Flutter, Dart
 AI / ML       DeepSeek 32B, Local LLM Hosting, AI Answer Validation,
               Monitoring Model, Computer Vision, Machine Learning (learning)
-AUTOMATION    Selenium, Web Scraping, Browser Automation
+AUTOMATION    Selenium, Web Scraping, Browser Automation, Headless Chrome,
+              Scheduled Jobs
 OCR           PaddleOCR, EasyOCR, Tesseract, OCRmyPDF
 PDF/DOCUMENTS PyMuPDF, pypdf, pikepdf, pdfplumber, pdfminer.six, pdf2docx,
               img2pdf, WeasyPrint, python-docx, python-pptx, openpyxl,
               xlsxwriter, mammoth, OpenCV, Pillow, NumPy, pi_heif
 DATABASES     MySQL, PostgreSQL, MongoDB
-& TOOLS       REST APIs, Git, GitHub, Linux, Power BI
+& TOOLS       REST APIs, Git, GitHub, Linux, Nginx, Power BI
 
 
 ================================================================================
@@ -427,7 +455,7 @@ Intro
   Learning.
 
 ALREADY APPLIED IN MY WORK
-  Local LLM integration   A DeepSeek 32B model hosted on the company server,
+  Local LLM integration   A DeepSeek 32B model hosted on a self-managed server,
                           wired into the assessment platform as an
                           answer-validation step.
   Monitoring model        A trained model participating in the proctored

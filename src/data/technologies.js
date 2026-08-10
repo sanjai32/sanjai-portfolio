@@ -13,17 +13,17 @@ export const techCategories = [
       {
         name: 'Python',
         use: 'Primary language across backend services, automation scripts, document processing and AI workflows.',
-        projects: ['Assessment Platform', 'PDF Platform', 'Web Data Extraction'],
+        projects: ['Assessment Platform', 'PDF Platform', 'Court Case Platform'],
       },
       {
         name: 'Django',
         use: 'Building production backend systems, REST APIs, authentication, business logic and data workflows.',
-        projects: ['Assessment Platform', 'Web Data Extraction'],
+        projects: ['Assessment Platform', 'Court Case Platform'],
       },
       {
         name: 'Django REST Framework',
         use: 'Designing serializers, viewsets and role-aware API endpoints consumed by React frontends.',
-        projects: ['Assessment Platform', 'Web Data Extraction'],
+        projects: ['Assessment Platform', 'Court Case Platform'],
       },
       {
         name: 'FastAPI',
@@ -50,13 +50,13 @@ export const techCategories = [
     items: [
       {
         name: 'React',
-        use: 'Building the interfaces for the assessment platform and the data-extraction dashboard.',
-        projects: ['Assessment Platform', 'Web Data Extraction'],
+        use: 'Building the interfaces for the assessment platform and the court case dashboard.',
+        projects: ['Assessment Platform', 'Court Case Platform'],
       },
       {
         name: 'JavaScript',
         use: 'Application logic, API integration and interactive behaviour on the client.',
-        projects: ['Assessment Platform', 'Web Data Extraction'],
+        projects: ['Assessment Platform', 'Court Case Platform'],
       },
       { name: 'HTML', use: 'Semantic, accessible markup as the base of every interface I build.', projects: [] },
       { name: 'CSS', use: 'Layout, responsive behaviour and component styling.', projects: [] },
@@ -64,6 +64,26 @@ export const techCategories = [
         name: 'Tailwind CSS',
         use: 'Utility-first styling for building consistent UI quickly without fighting a stylesheet.',
         projects: [],
+      },
+      {
+        name: 'Zustand',
+        use: 'Lightweight client state — auth, workspace context and case filters, without Redux boilerplate.',
+        projects: ['Court Case Platform'],
+      },
+      {
+        name: 'Axios',
+        use: 'HTTP layer with interceptors for auth tokens and consistent API error handling.',
+        projects: ['Court Case Platform'],
+      },
+      {
+        name: 'React Hook Form',
+        use: 'Case registration and management forms, kept fast and uncontrolled.',
+        projects: ['Court Case Platform'],
+      },
+      {
+        name: 'Zod',
+        use: 'Schema validation on form input before it reaches the API.',
+        projects: ['Court Case Platform'],
       },
     ],
   },
@@ -110,7 +130,7 @@ export const techCategories = [
       {
         name: 'Computer Vision',
         use: 'Image preprocessing for scans, CAPTCHA handling and document pipelines.',
-        projects: ['PDF Platform', 'Web Data Extraction'],
+        projects: ['PDF Platform', 'Court Case Platform'],
       },
       {
         name: 'Machine Learning',
@@ -129,17 +149,27 @@ export const techCategories = [
       {
         name: 'Selenium',
         use: 'Driving real browsers: navigation, form interaction and extraction from dynamic official websites.',
-        projects: ['Web Data Extraction'],
+        projects: ['Court Case Platform'],
       },
       {
         name: 'Web Scraping',
         use: 'Designing extraction flows that reach the right page and pull structured data reliably.',
-        projects: ['Web Data Extraction'],
+        projects: ['Court Case Platform'],
       },
       {
         name: 'Browser Automation',
         use: 'Handling waits, dynamic content, session state and failure retries in automated runs.',
-        projects: ['Web Data Extraction'],
+        projects: ['Court Case Platform'],
+      },
+      {
+        name: 'Headless Chrome',
+        use: 'The browser the automation drives, run headless on the server via ChromeDriver.',
+        projects: ['Court Case Platform'],
+      },
+      {
+        name: 'Scheduled Jobs',
+        use: 'Background tasks that re-check registered cases periodically for updated information.',
+        projects: ['Court Case Platform'],
       },
     ],
   },
@@ -152,12 +182,12 @@ export const techCategories = [
       {
         name: 'PaddleOCR',
         use: 'Text recognition on images encountered during automated extraction runs.',
-        projects: ['Web Data Extraction'],
+        projects: ['Court Case Platform'],
       },
       {
         name: 'EasyOCR',
         use: 'Alternative recognition engine used where it performs better on a given image type.',
-        projects: ['Web Data Extraction'],
+        projects: ['Court Case Platform'],
       },
       {
         name: 'Tesseract',
@@ -180,7 +210,7 @@ export const techCategories = [
       {
         name: 'PyMuPDF',
         use: 'Page rendering, rotation, redaction, image insertion and general document manipulation.',
-        projects: ['PDF Platform'],
+        projects: ['PDF Platform', 'Court Case Platform'],
       },
       {
         name: 'pypdf',
@@ -194,8 +224,8 @@ export const techCategories = [
       },
       {
         name: 'pdfplumber',
-        use: 'Structured text extraction from PDF pages.',
-        projects: ['PDF Platform'],
+        use: 'Structured text extraction from PDF pages, including court cause-list documents.',
+        projects: ['PDF Platform', 'Court Case Platform'],
       },
       {
         name: 'pdfminer.six',
@@ -210,7 +240,7 @@ export const techCategories = [
       { name: 'openpyxl', use: 'Reading and writing Excel workbooks.', projects: ['PDF Platform'] },
       { name: 'xlsxwriter', use: 'Generating Excel output from extracted document data.', projects: ['PDF Platform'] },
       { name: 'mammoth', use: 'Converting Word documents to clean HTML during conversion flows.', projects: ['PDF Platform'] },
-      { name: 'OpenCV', use: 'Image preprocessing for scans, deskewing and cleanup before OCR.', projects: ['PDF Platform', 'Web Data Extraction'] },
+      { name: 'OpenCV', use: 'Image preprocessing for scans, deskewing and cleanup before OCR.', projects: ['PDF Platform', 'Court Case Platform'] },
       { name: 'Pillow', use: 'Image handling, thumbnails and format conversion.', projects: ['PDF Platform'] },
       { name: 'NumPy', use: 'Array operations underpinning the image-processing steps.', projects: ['PDF Platform'] },
       { name: 'pi_heif', use: 'HEIF/HEIC image support so phone photos convert cleanly.', projects: ['PDF Platform'] },
@@ -225,7 +255,7 @@ export const techCategories = [
       {
         name: 'MySQL',
         use: 'Relational database backing the Django applications.',
-        projects: ['Assessment Platform', 'Web Data Extraction'],
+        projects: ['Assessment Platform', 'Court Case Platform'],
       },
       {
         name: 'PostgreSQL',
@@ -240,7 +270,8 @@ export const techCategories = [
       { name: 'REST APIs', use: 'Designing and consuming the API contracts between backend and clients.', projects: [] },
       { name: 'Git', use: 'Version control and collaboration on every project.', projects: [] },
       { name: 'GitHub', use: 'Hosting repositories and reviewing changes.', projects: [] },
-      { name: 'Linux', use: 'Primary development and deployment environment.', projects: [] },
+      { name: 'Linux', use: 'Primary development and deployment environment — Ubuntu on the server.', projects: [] },
+      { name: 'Nginx', use: 'Reverse proxy and static file serving in front of the application.', projects: ['Court Case Platform'] },
       { name: 'Power BI', use: 'Building dashboards over cleaned datasets, with DAX measures and row-level security.', projects: [] },
     ],
   },
