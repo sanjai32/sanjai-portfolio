@@ -1,4 +1,4 @@
-import { Briefcase, CircleDot, Info } from 'lucide-react'
+import { Briefcase, CircleDot } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
 import Reveal, { RevealGroup, RevealItem } from './ui/Reveal'
 import TiltCard from './ui/TiltCard'
@@ -101,17 +101,6 @@ export default function Experience() {
           ))}
         </div>
 
-        {/* Honest placeholder note */}
-        <Reveal from="up" delay={0.1}>
-          <p className="mt-6 flex items-start gap-2.5 text-2xs leading-relaxed text-slate-600">
-            <Info className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            Company name and exact dates are placeholders in{' '}
-            <code className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
-              src/data/experience.js
-            </code>{' '}
-            — nothing here is invented.
-          </p>
-        </Reveal>
       </div>
     </section>
   )

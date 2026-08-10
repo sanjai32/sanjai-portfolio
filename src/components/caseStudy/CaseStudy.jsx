@@ -5,6 +5,7 @@ import AssessmentCaseStudy from './AssessmentCaseStudy'
 import PdfCaseStudy from './PdfCaseStudy'
 import ScrapingCaseStudy from './ScrapingCaseStudy'
 import { getProject } from '../../data/projects'
+import { suspendScenes } from '../3d/sceneGate'
 
 const BODIES = {
   assessment: AssessmentCaseStudy,
@@ -40,6 +41,11 @@ export default function CaseStudy({ projectId, onClose }) {
     document.body.style.top = `-${scrollY}px`
     document.body.style.width = '100%'
 
+    // Park every scene on the page behind us. Frozen scroll means their own
+    // visibility checks can never fire, so without this they keep rendering
+    // under the dialog and compete with the case study's own 3D.
+    const releaseScenes = suspendScenes()
+
     const onKey = (e) => {
       if (e.key === 'Escape') onClose()
     }
@@ -48,6 +54,7 @@ export default function CaseStudy({ projectId, onClose }) {
     const focusTimer = setTimeout(() => closeRef.current?.focus(), 80)
 
     return () => {
+      releaseScenes()
       window.removeEventListener('keydown', onKey)
       clearTimeout(focusTimer)
       document.body.style.position = ''
@@ -74,7 +81,10 @@ export default function CaseStudy({ projectId, onClose }) {
           aria-modal="true"
           aria-labelledby="case-study-title"
         >
-          <div className="absolute inset-0 bg-ink-950/92 backdrop-blur-2xl" onClick={onClose} aria-hidden="true" />
+          {/* Opaque, not blurred: a backdrop-filter here would make the
+              compositor blur the whole live page every frame, and at this
+              opacity there is nothing left to see through it anyway. */}
+          <div className="absolute inset-0 bg-[#040406]" onClick={onClose} aria-hidden="true" />
 
           <motion.div
             initial={{ opacity: 0, y: 40, scale: 0.985 }}
@@ -85,7 +95,7 @@ export default function CaseStudy({ projectId, onClose }) {
             style={{ background: 'linear-gradient(180deg, #0a0a0f 0%, #050505 100%)' }}
           >
             {/* ── Header ── */}
-            <header className="relative z-10 shrink-0 border-b border-white/8 bg-ink-950/80 backdrop-blur-xl">
+            <header className="relative z-10 shrink-0 border-b border-white/8 bg-ink-950">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 -top-24 h-48 blur-3xl"

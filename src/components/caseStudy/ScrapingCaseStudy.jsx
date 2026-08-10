@@ -51,7 +51,14 @@ export default function ScrapingCaseStudy({ project }) {
       <Block index="03" title="The automated run" accent="blue">
         <div className="overflow-hidden rounded-3xl border border-white/8 bg-ink-900/40">
           <div className="relative h-[400px] sm:h-[460px]">
-            <Stage className="absolute inset-0" camera={{ position: [0, 0, 8.5], fov: 45 }} fallback={<BrowserFallback />}>
+            <Stage
+              priority
+              lazyRootMargin="60px"
+              dpr={[1, 1.5]}
+              className="absolute inset-0"
+              camera={{ position: [0, 0, 8.5], fov: 45 }}
+              fallback={<BrowserFallback />}
+            >
               <ScrapingScene tier={tier} />
             </Stage>
 

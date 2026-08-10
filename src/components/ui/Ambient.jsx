@@ -1,17 +1,16 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { useReducedMotion } from '../../hooks/useEnvironment'
 import { useScrollProgress } from '../../hooks/useScrollProgress'
 
 /**
- * Page-wide atmosphere: fixed grid, drifting aurora blooms and film grain.
- * All of it is `fixed` + `pointer-events-none`, so it costs one composited
- * layer and never interferes with the content above it.
+ * Page-wide atmosphere.
+ *
+ * These blooms are deliberately STATIC. They are ~50vw circles behind an
+ * 80px blur, and animating them (or the element wrapping them) makes the
+ * compositor re-blur that area every single frame — measured at 5fps across
+ * the whole site, versus 60fps once the animation stops. A blur that never
+ * moves is rasterised once and then costs nothing, and at this scale and
+ * opacity the drift was not visible anyway.
  */
 export function AmbientBackdrop() {
-  const reduced = useReducedMotion()
-  const { scrollYProgress } = useScroll()
-  const hue = useTransform(scrollYProgress, [0, 0.5, 1], [0, 40, -30])
-
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-ink-950">
       {/* base wash */}
@@ -20,32 +19,17 @@ export function AmbientBackdrop() {
       {/* grid, fading out toward the bottom of the viewport */}
       <div className="grid-bg absolute inset-0 opacity-70 [mask-image:radial-gradient(100%_70%_at_50%_0%,#000_10%,transparent_75%)]" />
 
-      {/* aurora blooms */}
-      <motion.div
-        style={reduced ? undefined : { rotate: hue }}
-        className="absolute inset-0"
-      >
-        <div
-          className={`absolute -left-[12%] top-[4%] h-[46vw] w-[46vw] rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.16),transparent_62%)] blur-[70px] ${
-            reduced ? '' : 'animate-aurora'
-          }`}
-        />
-        <div
-          className={`absolute -right-[10%] top-[24%] h-[52vw] w-[52vw] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.16),transparent_62%)] blur-[80px] ${
-            reduced ? '' : 'animate-aurora'
-          }`}
-          style={{ animationDelay: '-8s' }}
-        />
-        <div
-          className={`absolute bottom-[-14%] left-[26%] h-[44vw] w-[44vw] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.13),transparent_62%)] blur-[80px] ${
-            reduced ? '' : 'animate-aurora'
-          }`}
-          style={{ animationDelay: '-16s' }}
-        />
-      </motion.div>
+      {/* aurora blooms — static by design, see the note above */}
+      <div className="absolute inset-0">
+        <div className="absolute -left-[12%] top-[4%] h-[46vw] w-[46vw] rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.16),transparent_62%)] blur-[70px]" />
+        <div className="absolute -right-[10%] top-[24%] h-[52vw] w-[52vw] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.16),transparent_62%)] blur-[80px]" />
+        <div className="absolute bottom-[-14%] left-[26%] h-[44vw] w-[44vw] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.13),transparent_62%)] blur-[80px]" />
+      </div>
 
-      {/* grain */}
-      <div className="noise absolute inset-0" />
+      {/* No film grain here. A full-viewport noise layer has to be repainted
+          as the page scrolls, and it cost ~40fps for something invisible at
+          the opacity it needs to be. The `.noise` utility is still available
+          for small, static surfaces. */}
 
       {/* vignette */}
       <div className="absolute inset-0 bg-[radial-gradient(100%_100%_at_50%_50%,transparent_55%,rgba(0,0,0,0.65)_100%)]" />

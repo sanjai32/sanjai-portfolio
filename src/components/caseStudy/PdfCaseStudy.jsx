@@ -78,6 +78,9 @@ export default function PdfCaseStudy({ project, scrollRef }) {
           <div className="relative overflow-hidden rounded-3xl border border-white/8 bg-ink-900/40">
             <div className="relative h-[420px] sm:h-[480px]">
               <Stage
+                priority
+                lazyRootMargin="60px"
+                dpr={[1, 1.5]}
                 className="absolute inset-0"
                 camera={{ position: [0, 0, 9], fov: 45 }}
                 fallback={<StackFallback />}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
+import { ArrowDown, ArrowRight } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 import { SectionGlow } from './ui/Ambient'
@@ -99,7 +100,15 @@ function HorizontalJourney() {
   const activeTone = TONE[journey[active]?.tone] ?? TONE.cyan
 
   return (
-    <div ref={wrapRef} className="relative h-[420vh]">
+    // The pin lasts exactly as long as the rail needs to travel, so one pixel
+    // of scrolling moves the cards roughly one pixel. A fixed height (this was
+    // 420vh) means scrolling three screens to move the track a thousand pixels,
+    // which reads as a frozen page rather than a horizontal one.
+    <div
+      ref={wrapRef}
+      className="relative"
+      style={{ height: distance ? `calc(100vh + ${distance}px)` : '100vh' }}
+    >
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         {/* background responds to the active stage */}
         <motion.div
@@ -119,26 +128,47 @@ function HorizontalJourney() {
           />
         </div>
 
-        {/* progress rail */}
+        {/* Progress. Deliberately loud: while the section is pinned the page
+            stops moving vertically, and without an obvious "2 of 6" plus a
+            filling bar people read that as the end of the document. */}
         <div className="shell relative z-10 mb-6">
-          <div className="relative h-px w-full bg-white/8">
+          <div className="mb-3 flex items-end justify-between gap-4">
+            <p className="flex items-baseline gap-2 font-mono text-2xs uppercase tracking-[0.18em] text-slate-500">
+              <span className="text-lg font-bold leading-none text-white">
+                {String(active + 1).padStart(2, '0')}
+              </span>
+              <span className="text-slate-600">/ {String(journey.length).padStart(2, '0')}</span>
+              <span className="ml-1 hidden sm:inline">{journey[active]?.title}</span>
+            </p>
+
+            <p className="flex shrink-0 items-center gap-2 font-mono text-2xs uppercase tracking-[0.18em] text-slate-500">
+              {active < journey.length - 1 ? 'keep scrolling' : 'section complete'}
+              <ArrowRight
+                className={`h-3.5 w-3.5 ${active < journey.length - 1 ? 'text-cyan-400 motion-safe:animate-float-y' : 'text-slate-700'}`}
+                aria-hidden="true"
+              />
+            </p>
+          </div>
+
+          <div className="relative h-[3px] w-full overflow-hidden rounded-full bg-white/[0.07]">
             <motion.div
-              className="absolute inset-y-0 left-0 origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500"
+              className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500"
               style={{ scaleX: lineScale, transformOrigin: 'left' }}
             />
-            <div className="absolute inset-x-0 -top-1 flex justify-between">
-              {journey.map((item, i) => (
-                <span
-                  key={item.step}
-                  className="h-2 w-2 rounded-full transition-all duration-500"
-                  style={{
-                    background: i <= active ? (TONE[item.tone] ?? TONE.cyan).dot : '#1e293b',
-                    boxShadow: i === active ? `0 0 14px ${(TONE[item.tone] ?? TONE.cyan).dot}` : 'none',
-                    transform: i === active ? 'scale(1.4)' : 'scale(1)',
-                  }}
-                />
-              ))}
-            </div>
+          </div>
+
+          <div className="mt-2 flex justify-between">
+            {journey.map((item, i) => (
+              <span
+                key={item.step}
+                className="h-1.5 w-1.5 rounded-full transition-all duration-500"
+                style={{
+                  background: i <= active ? (TONE[item.tone] ?? TONE.cyan).dot : '#1e293b',
+                  boxShadow: i === active ? `0 0 12px ${(TONE[item.tone] ?? TONE.cyan).dot}` : 'none',
+                  transform: i === active ? 'scale(1.5)' : 'scale(1)',
+                }}
+              />
+            ))}
           </div>
         </div>
 
@@ -149,10 +179,26 @@ function HorizontalJourney() {
           ))}
         </motion.div>
 
-        <div className="shell relative z-10 mt-8">
-          <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-slate-700">
-            keep scrolling — the rail advances
-          </p>
+        {/* Once the rail is spent, say plainly that the page carries on —
+            this is the moment people would otherwise assume it had ended. */}
+        <div className="shell relative z-10 mt-8 h-6">
+          <motion.p
+            animate={{ opacity: active >= journey.length - 1 ? 1 : 0.55 }}
+            transition={{ duration: 0.4 }}
+            className="flex items-center gap-2 font-mono text-2xs uppercase tracking-[0.2em] text-slate-500"
+          >
+            {active >= journey.length - 1 ? (
+              <>
+                Continue to Experience
+                <ArrowDown className="h-3.5 w-3.5 text-cyan-400 motion-safe:animate-float-y" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                the rail advances as you scroll
+              </>
+            )}
+          </motion.p>
         </div>
       </div>
     </div>

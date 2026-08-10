@@ -87,14 +87,27 @@ export default function ArchitectureViewer({ architecture, accent = 'cyan', heig
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_268px]">
         {/* ── viewport ── */}
-        <div className={`relative ${height} min-h-[380px]`}>
+        {/* The fixed height frames the 3D scene; the flow diagram is a document
+            and sizes to its own content instead of being cropped by it. */}
+        <div className={`relative ${tier === 'none' ? '' : `${height} min-h-[380px]`}`}>
           {tier === 'none' ? (
-            <div className="h-full overflow-y-auto px-4">
-              <FlowFallback architecture={architecture} activeId={focusId} onSelect={(id) => setFocusId(id === focusId ? null : id)} />
+            <div className="px-4 py-2">
+              <FlowFallback
+                architecture={architecture}
+                activeId={focusId}
+                onSelect={(id) => setFocusId(id === focusId ? null : id)}
+              />
             </div>
           ) : (
             <>
+              {/* These live inside the case-study overlay, so they keep
+                  running while everything behind the overlay is parked.
+                  DPR is clamped: the viewport is large and the scene is all
+                  additive sprites and fog, which is fill-rate bound. */}
               <Stage
+                priority
+                lazyRootMargin="60px"
+                dpr={[1, 1.5]}
                 className="absolute inset-0"
                 camera={{ position: [0, 0, 16], fov: 42 }}
                 fallback={<div className="h-full w-full" />}
@@ -147,7 +160,11 @@ export default function ArchitectureViewer({ architecture, accent = 'cyan', heig
 
         {/* ── stage list ── */}
         <div className="border-t border-white/8 lg:border-l lg:border-t-0">
-          <div className="max-h-[300px] overflow-y-auto p-2 lg:max-h-none lg:h-full">
+          <div
+            className={`overflow-y-auto p-2 ${
+              tier === 'none' ? 'max-h-[340px] lg:max-h-none' : 'max-h-[300px] lg:h-full lg:max-h-none'
+            }`}
+          >
             <ol className="space-y-0.5">
               {nodes.map((node, i) => {
                 const isActive = activeId === node.id

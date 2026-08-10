@@ -193,7 +193,9 @@ function ScanBeam() {
 }
 
 export default function PdfScene({ engines = [], spreadRef, tier = 'full' }) {
-  const pageCount = tier === 'light' ? 6 : 9
+  // Each page is a large translucent plane; stacked, they are almost pure
+  // overdraw, so the count is the main quality/cost dial in this scene.
+  const pageCount = tier === 'light' ? 4 : 7
   const fallbackRef = useRef(0)
   const ref = spreadRef ?? fallbackRef
 

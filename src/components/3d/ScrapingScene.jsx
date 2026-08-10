@@ -113,7 +113,10 @@ function BrowserWindow({ stage }) {
         </div>
       </Html>
 
-      <Halo color={TONES.blue} scale={9} opacity={0.2} />
+      {/* Kept small deliberately: a halo scaled to cover the window is a
+          full-viewport additive blend every frame, which is the single most
+          expensive thing in this scene on a weak GPU. */}
+      <Halo color={TONES.blue} scale={5} opacity={0.16} />
     </group>
   )
 }
