@@ -1,0 +1,267 @@
+/**
+ * Every technology listed here is one Sanjai has actually used in professional work.
+ * `use` describes how it is used — no proficiency scores, no percentages.
+ */
+
+export const techCategories = [
+  {
+    id: 'backend',
+    label: 'Backend',
+    accent: 'cyan',
+    blurb: 'Where most of the systems logic lives.',
+    items: [
+      {
+        name: 'Python',
+        use: 'Primary language across backend services, automation scripts, document processing and AI workflows.',
+        projects: ['Assessment Platform', 'PDF Platform', 'Web Data Extraction'],
+      },
+      {
+        name: 'Django',
+        use: 'Building production backend systems, REST APIs, authentication, business logic and data workflows.',
+        projects: ['Assessment Platform', 'Web Data Extraction'],
+      },
+      {
+        name: 'Django REST Framework',
+        use: 'Designing serializers, viewsets and role-aware API endpoints consumed by React frontends.',
+        projects: ['Assessment Platform', 'Web Data Extraction'],
+      },
+      {
+        name: 'FastAPI',
+        use: 'Async API layer for the PDF platform — file uploads, long-running document jobs and typed request models.',
+        projects: ['PDF Platform'],
+      },
+      {
+        name: 'Uvicorn',
+        use: 'ASGI server running the FastAPI document-processing service.',
+        projects: ['PDF Platform'],
+      },
+      {
+        name: 'Pydantic',
+        use: 'Request/response validation and typed configuration for document-processing endpoints.',
+        projects: ['PDF Platform'],
+      },
+    ],
+  },
+  {
+    id: 'frontend',
+    label: 'Frontend',
+    accent: 'blue',
+    blurb: 'Interfaces for the systems I build.',
+    items: [
+      {
+        name: 'React',
+        use: 'Building the interfaces for the assessment platform and the data-extraction dashboard.',
+        projects: ['Assessment Platform', 'Web Data Extraction'],
+      },
+      {
+        name: 'JavaScript',
+        use: 'Application logic, API integration and interactive behaviour on the client.',
+        projects: ['Assessment Platform', 'Web Data Extraction'],
+      },
+      { name: 'HTML', use: 'Semantic, accessible markup as the base of every interface I build.', projects: [] },
+      { name: 'CSS', use: 'Layout, responsive behaviour and component styling.', projects: [] },
+      {
+        name: 'Tailwind CSS',
+        use: 'Utility-first styling for building consistent UI quickly without fighting a stylesheet.',
+        projects: [],
+      },
+    ],
+  },
+  {
+    id: 'mobile',
+    label: 'Mobile',
+    accent: 'violet',
+    blurb: 'The document tools shipped to phones too.',
+    items: [
+      {
+        name: 'Flutter',
+        use: 'Mobile client for the PDF platform — file picking, job progress and result handling on device.',
+        projects: ['PDF Platform'],
+      },
+      { name: 'Dart', use: 'Language behind the Flutter mobile application.', projects: ['PDF Platform'] },
+    ],
+  },
+  {
+    id: 'ai',
+    label: 'AI / ML',
+    accent: 'magenta',
+    blurb: 'Integrated in production, still actively learning the theory.',
+    items: [
+      {
+        name: 'DeepSeek 32B',
+        use: 'Locally hosted model on the company server, used to validate candidate answers on the assessment platform.',
+        projects: ['Assessment Platform'],
+      },
+      {
+        name: 'Local LLM Hosting',
+        use: 'Running a model on internal infrastructure so assessment data never leaves the company server.',
+        projects: ['Assessment Platform'],
+      },
+      {
+        name: 'AI Answer Validation',
+        use: 'Wiring model output into the assessment flow as a validation step for submitted answers.',
+        projects: ['Assessment Platform'],
+      },
+      {
+        name: 'Monitoring Model',
+        use: 'A trained model used as part of the proctored assessment workflow.',
+        projects: ['Assessment Platform'],
+      },
+      {
+        name: 'Computer Vision',
+        use: 'Image preprocessing for scans, CAPTCHA handling and document pipelines.',
+        projects: ['PDF Platform', 'Web Data Extraction'],
+      },
+      {
+        name: 'Machine Learning',
+        use: 'Actively learning — currently working through the fundamentals alongside applied AI integration.',
+        projects: [],
+        learning: true,
+      },
+    ],
+  },
+  {
+    id: 'automation',
+    label: 'Automation',
+    accent: 'cyan',
+    blurb: 'Turning repetitive manual work into a workflow.',
+    items: [
+      {
+        name: 'Selenium',
+        use: 'Driving real browsers: navigation, form interaction and extraction from dynamic official websites.',
+        projects: ['Web Data Extraction'],
+      },
+      {
+        name: 'Web Scraping',
+        use: 'Designing extraction flows that reach the right page and pull structured data reliably.',
+        projects: ['Web Data Extraction'],
+      },
+      {
+        name: 'Browser Automation',
+        use: 'Handling waits, dynamic content, session state and failure retries in automated runs.',
+        projects: ['Web Data Extraction'],
+      },
+    ],
+  },
+  {
+    id: 'ocr',
+    label: 'OCR',
+    accent: 'blue',
+    blurb: 'Reading text out of images and scans.',
+    items: [
+      {
+        name: 'PaddleOCR',
+        use: 'Text recognition on images encountered during automated extraction runs.',
+        projects: ['Web Data Extraction'],
+      },
+      {
+        name: 'EasyOCR',
+        use: 'Alternative recognition engine used where it performs better on a given image type.',
+        projects: ['Web Data Extraction'],
+      },
+      {
+        name: 'Tesseract',
+        use: 'OCR engine behind the searchable-PDF pipeline.',
+        projects: ['PDF Platform'],
+      },
+      {
+        name: 'OCRmyPDF',
+        use: 'Adding a searchable text layer to scanned PDFs without altering the original page image.',
+        projects: ['PDF Platform'],
+      },
+    ],
+  },
+  {
+    id: 'documents',
+    label: 'PDF / Documents',
+    accent: 'violet',
+    blurb: 'The engine room of the document platform.',
+    items: [
+      {
+        name: 'PyMuPDF',
+        use: 'Page rendering, rotation, redaction, image insertion and general document manipulation.',
+        projects: ['PDF Platform'],
+      },
+      {
+        name: 'pypdf',
+        use: 'Merge, split, organise, page removal and other page-level operations.',
+        projects: ['PDF Platform'],
+      },
+      {
+        name: 'pikepdf',
+        use: 'Lower-level PDF repair and rewriting when a file is malformed.',
+        projects: ['PDF Platform'],
+      },
+      {
+        name: 'pdfplumber',
+        use: 'Structured text extraction from PDF pages.',
+        projects: ['PDF Platform'],
+      },
+      {
+        name: 'pdfminer.six',
+        use: 'Extraction fallback when other parsers cannot read a document.',
+        projects: ['PDF Platform'],
+      },
+      { name: 'pdf2docx', use: 'PDF → Word conversion.', projects: ['PDF Platform'] },
+      { name: 'img2pdf', use: 'Image → PDF conversion without re-encoding the source image.', projects: ['PDF Platform'] },
+      { name: 'WeasyPrint', use: 'HTML and rich-text → PDF rendering.', projects: ['PDF Platform'] },
+      { name: 'python-docx', use: 'Reading and writing Word documents.', projects: ['PDF Platform'] },
+      { name: 'python-pptx', use: 'Reading and writing PowerPoint files.', projects: ['PDF Platform'] },
+      { name: 'openpyxl', use: 'Reading and writing Excel workbooks.', projects: ['PDF Platform'] },
+      { name: 'xlsxwriter', use: 'Generating Excel output from extracted document data.', projects: ['PDF Platform'] },
+      { name: 'mammoth', use: 'Converting Word documents to clean HTML during conversion flows.', projects: ['PDF Platform'] },
+      { name: 'OpenCV', use: 'Image preprocessing for scans, deskewing and cleanup before OCR.', projects: ['PDF Platform', 'Web Data Extraction'] },
+      { name: 'Pillow', use: 'Image handling, thumbnails and format conversion.', projects: ['PDF Platform'] },
+      { name: 'NumPy', use: 'Array operations underpinning the image-processing steps.', projects: ['PDF Platform'] },
+      { name: 'pi_heif', use: 'HEIF/HEIC image support so phone photos convert cleanly.', projects: ['PDF Platform'] },
+    ],
+  },
+  {
+    id: 'tools',
+    label: 'Databases & Tools',
+    accent: 'blue',
+    blurb: 'The day-to-day environment.',
+    items: [
+      {
+        name: 'PostgreSQL',
+        use: 'Relational database backing the Django applications.',
+        projects: ['Assessment Platform', 'Web Data Extraction'],
+      },
+      {
+        name: 'SQLite',
+        use: 'Local development database during early build and testing.',
+        projects: ['Assessment Platform', 'PDF Platform'],
+      },
+      { name: 'REST APIs', use: 'Designing and consuming the API contracts between backend and clients.', projects: [] },
+      { name: 'Git', use: 'Version control and collaboration on every project.', projects: [] },
+      { name: 'Linux', use: 'Primary development and deployment environment.', projects: [] },
+    ],
+  },
+]
+
+/** Flat lookup used by the 3D tech universe and hover cards. */
+export const allTech = techCategories.flatMap((c) =>
+  c.items.map((t) => ({ ...t, category: c.label, categoryId: c.id, accent: c.accent })),
+)
+
+/** Compact set surfaced in the hero orbit + hero badges. */
+export const heroTech = [
+  { name: 'Python', short: 'PY' },
+  { name: 'Django', short: 'DJ' },
+  { name: 'React', short: 'RE' },
+  { name: 'FastAPI', short: 'FA' },
+  { name: 'Flutter', short: 'FL' },
+  { name: 'Selenium', short: 'SE' },
+  { name: 'AI/ML', short: 'AI' },
+  { name: 'OCR', short: 'OC' },
+].map((t) => {
+  const match = allTech.find((a) => a.name === t.name)
+  return {
+    ...t,
+    use:
+      match?.use ??
+      (t.name === 'AI/ML'
+        ? 'Local LLM integration, answer validation and a trained monitoring model in a live internal platform.'
+        : 'Text recognition across scanned documents and automated extraction workflows.'),
+  }
+})

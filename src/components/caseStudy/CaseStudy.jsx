@@ -1,0 +1,143 @@
+import { useEffect, useRef } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { X } from 'lucide-react'
+import AssessmentCaseStudy from './AssessmentCaseStudy'
+import PdfCaseStudy from './PdfCaseStudy'
+import ScrapingCaseStudy from './ScrapingCaseStudy'
+import { getProject } from '../../data/projects'
+
+const BODIES = {
+  assessment: AssessmentCaseStudy,
+  pdf: PdfCaseStudy,
+  scraping: ScrapingCaseStudy,
+}
+
+const ACCENT = {
+  cyan: { text: 'text-cyan-300', bar: 'from-cyan-400 to-blue-500', glow: 'rgba(34,211,238,0.2)' },
+  violet: { text: 'text-violet-300', bar: 'from-violet-400 to-fuchsia-500', glow: 'rgba(139,92,246,0.2)' },
+  blue: { text: 'text-blue-300', bar: 'from-blue-400 to-cyan-400', glow: 'rgba(59,130,246,0.2)' },
+}
+
+/**
+ * Full-screen case-study surface. Rendered as a modal dialog so the reading
+ * experience owns the whole viewport without losing the visitor's place on
+ * the page behind it.
+ */
+export default function CaseStudy({ projectId, onClose }) {
+  const project = projectId ? getProject(projectId) : null
+  const scrollRef = useRef(null)
+  const closeRef = useRef(null)
+  const restoreFocus = useRef(null)
+
+  useEffect(() => {
+    if (!project) return
+
+    restoreFocus.current = document.activeElement
+    const scrollY = window.scrollY
+
+    // Freeze the page behind the dialog without losing scroll position.
+    document.body.style.position = 'fixed'
+    document.body.style.top = `-${scrollY}px`
+    document.body.style.width = '100%'
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+
+    const focusTimer = setTimeout(() => closeRef.current?.focus(), 80)
+
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      clearTimeout(focusTimer)
+      document.body.style.position = ''
+      document.body.style.top = ''
+      document.body.style.width = ''
+      window.scrollTo(0, scrollY)
+      restoreFocus.current?.focus?.()
+    }
+  }, [project, onClose])
+
+  const accent = ACCENT[project?.accent] ?? ACCENT.cyan
+  const Body = project ? BODIES[project.id] : null
+
+  return (
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          className="fixed inset-0 z-[70]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-study-title"
+        >
+          <div className="absolute inset-0 bg-ink-950/92 backdrop-blur-2xl" onClick={onClose} aria-hidden="true" />
+
+          <motion.div
+            initial={{ opacity: 0, y: 40, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 24, scale: 0.99 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 flex flex-col sm:inset-3 sm:rounded-3xl sm:border sm:border-white/10 lg:inset-6"
+            style={{ background: 'linear-gradient(180deg, #0a0a0f 0%, #050505 100%)' }}
+          >
+            {/* ── Header ── */}
+            <header className="relative z-10 shrink-0 border-b border-white/8 bg-ink-950/80 backdrop-blur-xl">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 -top-24 h-48 blur-3xl"
+                style={{ background: `radial-gradient(50% 100% at 50% 100%, ${accent.glow}, transparent 70%)` }}
+              />
+              <div className="relative mx-auto flex w-full max-w-6xl items-start justify-between gap-5 px-5 py-5 sm:px-8 sm:py-6">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className={`font-mono text-2xs font-bold tracking-[0.2em] ${accent.text}`}>
+                      {project.number}
+                    </span>
+                    <span className="h-3 w-px bg-white/15" />
+                    <span className="truncate font-mono text-2xs uppercase tracking-[0.14em] text-slate-500">
+                      {project.category}
+                    </span>
+                  </div>
+                  <h2
+                    id="case-study-title"
+                    className="mt-2 font-display text-[clamp(1.25rem,3.4vw,2.1rem)] font-extrabold leading-tight tracking-tight text-white"
+                  >
+                    {project.title}
+                  </h2>
+                </div>
+
+                <button
+                  ref={closeRef}
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close case study"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.09] hover:text-white"
+                >
+                  <X className="h-4.5 w-4.5" />
+                </button>
+              </div>
+              <div className={`h-px w-full bg-gradient-to-r ${accent.bar} opacity-40`} />
+            </header>
+
+            {/* ── Body ── */}
+            <div ref={scrollRef} className="relative flex-1 overflow-y-auto overscroll-contain">
+              <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+                {Body && <Body project={project} scrollRef={scrollRef} />}
+
+                <div className="mt-16 flex justify-center border-t border-white/8 pt-10">
+                  <button type="button" onClick={onClose} className="btn-ghost">
+                    Close case study
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}

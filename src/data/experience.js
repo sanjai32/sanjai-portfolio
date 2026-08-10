@@ -1,0 +1,111 @@
+/**
+ * Company name, dates and any other specifics are intentionally left as
+ * placeholders — fill them in from `company` / `period` below when available.
+ */
+
+export const experience = [
+  {
+    role: 'Junior Software Developer',
+    company: 'RediSolve Software Private Limited', // TODO: replace with real company
+    period: 'Approximately 1 year', // TODO: replace with real dates
+    current: true,
+    intro:
+      'Working across the full stack on applications that are actually used inside the company — an assessment platform, a document-processing platform and an automated data-extraction system.',
+    responsibilities: [
+      { label: 'Full-stack development', text: 'Building applications end to end, from API design through to the interface.' },
+      { label: 'Django backend development', text: 'REST APIs, authentication, role-based access and business logic.' },
+      { label: 'FastAPI development', text: 'Async endpoints handling file uploads and long-running document jobs.' },
+      { label: 'React frontend development', text: 'Assessment interfaces and the data-extraction dashboard.' },
+      { label: 'Flutter application development', text: 'Mobile client for the internal document-processing platform.' },
+      { label: 'AI integration', text: 'Wiring a locally hosted model into an answer-validation workflow.' },
+      { label: 'Automation', text: 'Selenium flows that navigate dynamic official websites unattended.' },
+      { label: 'OCR', text: 'PaddleOCR, EasyOCR and Tesseract across extraction and document pipelines.' },
+      { label: 'PDF processing', text: 'Routing document operations across specialised PDF engines.' },
+      { label: 'Production application development', text: 'Building and maintaining systems in day-to-day internal use.' },
+    ],
+    stack: ['Python', 'Django', 'DRF', 'FastAPI', 'React', 'Flutter', 'Selenium', 'OCR', 'PostgreSQL', 'Linux', 'Git'],
+  },
+]
+
+export const highlights = [
+  { value: '1 Year', label: 'Professional development experience', tone: 'cyan' },
+  { value: '3', label: 'Major application areas', tone: 'blue' },
+  { value: 'Full Stack', label: 'Backend + frontend + mobile', tone: 'violet' },
+  { value: 'AI + Automation', label: 'Real-world AI and automation workflows', tone: 'magenta' },
+]
+
+export const journey = [
+  {
+    step: '01',
+    title: 'Full-Stack Development',
+    text: 'Started with Django and React — APIs on one side, interfaces on the other, and the contract between them.',
+    tone: 'cyan',
+  },
+  {
+    step: '02',
+    title: 'Assessment Platform',
+    text: 'Built into a live internal platform: role-based flows, two assessment modes, real HR users.',
+    tone: 'cyan',
+  },
+  {
+    step: '03',
+    title: 'AI Integration',
+    text: 'Wired a locally hosted DeepSeek 32B model into answer validation, and a trained monitoring model into proctoring.',
+    tone: 'blue',
+  },
+  {
+    step: '04',
+    title: 'PDF & Document Engineering',
+    text: 'FastAPI + Flutter platform routing document work across a dozen specialised engines.',
+    tone: 'violet',
+  },
+  {
+    step: '05',
+    title: 'Web Automation & Scraping',
+    text: 'Selenium navigating dynamic official sites, with OCR resolving image and CAPTCHA steps.',
+    tone: 'violet',
+  },
+  {
+    step: '06',
+    title: 'Machine Learning Exploration',
+    text: 'Now working outward from applied AI integration into the ML and deep-learning fundamentals underneath it.',
+    tone: 'magenta',
+  },
+]
+
+export const buildProcess = [
+  {
+    step: '01',
+    title: 'Understand',
+    text: 'Start with the business problem and the workflow people actually follow today — not the feature list.',
+  },
+  {
+    step: '02',
+    title: 'Design',
+    text: 'Break it into backend, frontend, data and integration layers, and decide where each responsibility lives.',
+  },
+  {
+    step: '03',
+    title: 'Build',
+    text: 'Implement with the technology that fits the job — the right PDF engine, the right automation approach.',
+  },
+  {
+    step: '04',
+    title: 'Test',
+    text: 'Validate against real workflows and the edge cases that only show up with real documents and real sites.',
+  },
+  {
+    step: '05',
+    title: 'Improve',
+    text: 'Tighten performance, reliability and usability once the system is in front of the people using it.',
+  },
+]
+
+export const learning = [
+  { name: 'Machine Learning', text: 'Working through the fundamentals — models, training, evaluation.' },
+  { name: 'Deep Learning', text: 'Neural network architectures and how they are trained in practice.' },
+  { name: 'Computer Vision', text: 'Building on the image-processing and OCR work already in my projects.' },
+  { name: 'AI Engineering', text: 'Designing systems around models rather than just calling them.' },
+  { name: 'LLM Applications', text: 'Extending the local-model integration work from the assessment platform.' },
+  { name: 'AI-powered Automation', text: 'Combining automation workflows with model-driven decisions.' },
+]
