@@ -1,221 +1,317 @@
 ================================================================================
-SANJAI KUMAR — PORTFOLIO
-Full content inventory of every detail presented on the site
+SANJAI KUMAR G - COMPLETE PORTFOLIO DESCRIPTION
 ================================================================================
 
-Source of truth for all of this content:
-  src/data/site.js          identity + external links
-  src/data/experience.js    role, highlights, journey, process, learning
-  src/data/projects.js      the three projects + architecture diagrams
-  src/data/technologies.js  the full technology list
-
-Edit those four files and the whole site updates. Nothing below is hardcoded
-into components.
+Everything about me and my portfolio in one place: profile, experience,
+projects, skills, education and how the website is built. Generated from the
+site data and my resume on 30 December 2026.
 
 
 ================================================================================
-1. IDENTITY
+1. PERSONAL DETAILS
 ================================================================================
 
-Name              Sanjai Kumar
-Initials / logo   SK
-Role              Junior Software Developer
-Tagline           Full-Stack Development • Python • Django • AI/ML
-Location          India
-Experience        Approximately 1 year
-
-
-LINKS
-  GitHub    https://github.com/sanjai32
-  LinkedIn  https://www.linkedin.com/in/sanjai-kumar-808126276/
-  Email     sanjaikumar964@gmail.com
-  Resume    /resume.pdf   (2-page PDF, present in public/)
-
-
-================================================================================
-2. PAGE STRUCTURE (in order)
-================================================================================
-
-  Navbar            sticky, glass on scroll, active-section indicator
-  01  Hero          + interactive 3D technology system
-  --  Highlights    four qualitative stat cards
-  02  About         + 3D labelled architecture stack
-  03  Journey       scroll-pinned horizontal timeline (6 stages)
-  04  Experience    current role and responsibilities
-  05  Projects      three project cards, each opening a full case study
-  05.1 Comparison   the three projects side by side
-  06  Tech Stack    3D technology ecosystem + filterable card wall
-  07  AI / ML       neural-network scene, applied vs. learning
-  08  How I Build   five-step engineering process
-  --  Contact       links + 3D backdrop
-  --  Footer
-
-Navigation items: Home · About · Experience · Projects · Tech Stack · AI/ML ·
-Contact, plus a Resume download button.
+Name                Sanjai Kumar G (shown on the site as Sanjai Kumar)
+Role                Junior Software Developer
+Focus               Full-Stack Development, Python, Django, AI/ML
+Location            Chennai, India
+Current company     RediSolve Software Private Limited
+Joined              3 November 2025
+Experience          1 year 1 month as of 30 December 2026
+Status              Available for opportunities
+Email               sanjaikumar964@gmail.com
+Phone               +91 7904895701 (resume only, not on the site)
+GitHub              https://github.com/sanjai32
+LinkedIn            https://www.linkedin.com/in/sanjai-kumar-808126276/
+Resume              public/resume.pdf (2 pages)
 
 
 ================================================================================
-3. HERO
+2. PROFESSIONAL SUMMARY
 ================================================================================
 
-Eyebrow      Available for opportunities
-Name         Sanjai Kumar
-Role         Junior Software Developer
-Sub          Full-Stack · Python · Django · AI/ML
+Junior Software Developer with 1+ year of professional experience building
+applications that people use every day: a face-verified IT asset system, an
+AI-assisted assessment platform, a multi-tenant court case automation platform,
+and a document-processing platform on web and mobile.
 
-Headline     Building real-world software, automation, and AI-powered
-             applications.
+I work across Python, Django, Django REST Framework, FastAPI, React and Flutter,
+with hands-on experience in face recognition, local LLM integration, browser
+automation, OCR and applied machine learning. I am currently expanding into
+Machine Learning, Deep Learning and AI engineering.
 
-Body         Full-stack developer with approximately 1 year of professional
-             experience building production-oriented applications using Python,
-             Django, React, FastAPI, Flutter, Selenium, OCR and AI technologies.
-
-Buttons      View My Work · Contact Me · Download Resume
-
-Technology badges (also the 8 orbiting 3D nodes):
-  Python · Django · React · FastAPI · Flutter · Selenium · AI/ML · OCR
-
-
-================================================================================
-4. PROFESSIONAL HIGHLIGHTS
-================================================================================
-
-  1 Year            Professional development experience
-  3                 Major application areas
-  Full Stack        Backend + frontend + mobile
-  AI + Automation   Real-world AI and automation workflows
-
-No invented metrics anywhere — no user counts, uptime, accuracy percentages or
-performance improvements.
+Highlights
+----------
+  1+ year             Professional development experience
+  4                   Applications in real use
+  Full Stack          Backend + frontend + mobile
+  AI + Automation     Real-world AI and automation workflows
 
 
 ================================================================================
-5. ABOUT
+3. PROFESSIONAL EXPERIENCE
 ================================================================================
 
-Heading   I build practical software that solves real problems.
+Junior Software Developer
+RediSolve Software Private Limited, Chennai, India
+Nov 2025 - Present
 
-Paragraph 1
-  I'm a Junior Software Developer focused on building practical software systems
-  that solve real problems. My work spans full-stack development, automation,
-  document processing, web scraping and AI-powered applications.
+Working across the full stack on applications that are in real, day-to-day
+production use — a face-verified IT asset system, an assessment platform, a
+multi-tenant court case automation platform and a document-processing platform.
 
-Paragraph 2
-  I primarily work with Python, Django, React, FastAPI and Flutter, while
-  continuously expanding my knowledge in Machine Learning, Deep Learning,
-  Computer Vision and AI engineering.
+  - Full-stack development: Building applications end to end, from API design
+    through to the interface.
+  - Django backend development: REST APIs, authentication, role-based access and
+    business logic.
+  - FastAPI development: Async APIs for asset handovers, file uploads and
+    long-running document jobs.
+  - React frontend development: Asset management, assessment interfaces and
+    role-specific court case dashboards.
+  - Flutter application development: Mobile client for the document-processing
+    platform.
+  - AI integration: Face verification for asset handovers, and a locally hosted
+    model for answer validation.
+  - Automation: Selenium flows that navigate official court portals unattended,
+    on a schedule.
+  - OCR: PaddleOCR, EasyOCR and Tesseract across extraction and document
+    pipelines.
+  - PDF processing: Routing document operations across specialised PDF engines.
+  - Production application development: Building and maintaining systems in
+    day-to-day production use.
 
-Paragraph 3
-  The three systems in my portfolio are all in real, day-to-day use —
-  an assessment platform with a locally hosted model, a document-processing
-  platform on web and mobile, and an automated data extraction system. Each one
-  started from a workflow someone was doing by hand.
-
-Info cards
-  Current Role   Junior Software Developer
-  Experience     ~1 Year
-  Focus          Full-Stack Development
-  Exploring      Machine Learning & AI
+Working with  Python, Django, DRF, FastAPI, React, Flutter, Selenium, OCR,
+              MySQL, PostgreSQL, MongoDB, Linux, Git
 
 
-================================================================================
-6. ENGINEERING JOURNEY (6 stages)
-================================================================================
+Data Analytics & Science Intern
+Imarticus Learning
+1-month internship
 
-01  Full-Stack Development
-    Started with Django and React — APIs on one side, interfaces on the other,
-    and the contract between them.
-
-02  Assessment Platform
-    Built into a live platform: role-based flows, two assessment modes,
-    real HR users.
-
-03  AI Integration
-    Wired a locally hosted DeepSeek 32B model into answer validation, and a
-    trained monitoring model into proctoring.
-
-04  PDF & Document Engineering
-    FastAPI + Flutter platform routing document work across a dozen specialised
-    engines.
-
-05  Web Automation & Scraping
-    Selenium navigating dynamic official sites, with OCR resolving image and
-    CAPTCHA steps.
-
-06  Machine Learning Exploration
-    Now working outward from applied AI integration into the ML and
-    deep-learning fundamentals underneath it.
+  - Collected, cleaned and prepared datasets from multiple sources for analysis.
+  - Built interactive Power BI dashboards to visualise KPIs and business
+    metrics.
+  - Performed ETL operations using Power Query to transform raw data into
+    structured formats.
 
 
 ================================================================================
-7. EXPERIENCE
+4. PROJECT 01 - SMART IT ASSET CIRCULATION SYSTEM
 ================================================================================
 
-Role      Junior Software Developer                              [CURRENT]
-Company   RediSolve Software Private Limited
-Period    Approximately 1 year                     [!] exact dates not yet set
-
-Intro
-  Working across the full stack on applications that are in real, day-to-day
-  production use — an assessment platform, a document-processing platform and an
-  automated data-extraction system.
-
-Responsibilities
-  Full-stack development ......... Building applications end to end, from API
-                                   design through to the interface.
-  Django backend development ..... REST APIs, authentication, role-based access
-                                   and business logic.
-  FastAPI development ............ Async endpoints handling file uploads and
-                                   long-running document jobs.
-  React frontend development ..... Assessment interfaces and the data-extraction
-                                   dashboard.
-  Flutter application dev ........ Mobile client for the document-processing
-                                   platform.
-  AI integration ................. Wiring a locally hosted model into an
-                                   answer-validation workflow.
-  Automation ..................... Selenium flows that navigate dynamic official
-                                   websites unattended.
-  OCR ............................ PaddleOCR, EasyOCR and Tesseract across
-                                   extraction and document pipelines.
-  PDF processing ................. Routing document operations across
-                                   specialised PDF engines.
-  Production application dev ..... Building and maintaining systems in
-                                   day-to-day production use.
-
-Working with
-  Python · Django · DRF · FastAPI · React · Flutter · Selenium · OCR ·
-  PostgreSQL · Linux · Git
-
-NOT stated anywhere: salary, team size, awards, previous positions, exact
-start/end dates.
-
-
-================================================================================
-8. PROJECT 01 — AI-POWERED ASSESSMENT PLATFORM
-================================================================================
-
-Category   AI / Full Stack / Assessment
-Status     Live in production
-Accent     Cyan
+Category    Face Recognition / Full Stack / ML
+Status      Latest project — in daily use
+Highlights  In Daily Use, Face Verification, Sole Developer, 225 Automated Tests
 
 Summary
-  An assessment platform used by the company's HR team to run MCQ and technical
-  assessments, with proctored and unproctored modes and a locally hosted model
-  that validates candidate answers.
+-------
+A face-verified web app that lets an IT team issue, return and track company
+assets — laptops, security keys, headsets and access keys — in real time, with
+HR system sync, automated email reminders and ML-based anomaly detection.
 
-Problem
-  HR needed a single place to create assessments, run them for candidates in
-  either a monitored or unmonitored setting, and review results — instead of
-  stitching together separate tools for questions, delivery and review.
+Overview
+--------
+I built this system for the IT team as the sole developer, from the database
+layer to the user interface. It is deployed and in daily use.
 
-Solution
-  A Django + Django REST Framework backend with a React frontend, role-aware
-  flows for HR and candidates, two assessment modes, and a locally hosted LLM
-  wired in as an answer-validation step.
+An asset is issued or returned only after a live face scan confirms the
+employee. Administrators sign in with their face too, so there are no passwords.
+Employee records stay in line with the company's HR system automatically.
 
-My contribution
-  - Built backend APIs with DRF covering assessment creation, delivery and
-    result flows.
+I handled every stage: requirements with the IT team, database design, the
+backend API, the face-recognition and machine-learning features, the frontend,
+security hardening, automated tests and deployment.
+
+The problem
+-----------
+The IT team needed to know who holds which asset at any moment. With manual
+entries, it is difficult to prove who took an asset, follow up on late returns
+or keep employee records in line with HR.
+
+The solution
+------------
+A React and FastAPI application where every handover is confirmed by a live face
+scan and logged. Employee records sync from HR every 15 minutes, overdue
+reminders send themselves, and access is controlled by role on the server as
+well as in the UI.
+
+Key numbers
+-----------
+  82,000+     Records held in the system
+  225         Automated tests with pytest
+  ~97 req/s   Load-tested with 20 concurrent administrators and no errors
+  15 min      Interval for automatic HR record sync
+
+What I built
+------------
+  - Gathered requirements with the IT team and improved the system from user
+    feedback after launch.
+  - Designed the MongoDB database, which holds 82,000+ records, with verified
+    backups before every data change.
+  - Built the FastAPI backend, including face recognition, HR sync, role-based
+    access and the email queue.
+  - Added machine-learning insights that flag unusual activity and assets at
+    risk of needing maintenance.
+  - Developed the React interface and tested every page and dialog at common
+    laptop sizes.
+  - Handled security hardening, 225 automated tests, and deployment on Linux
+    with HTTPS.
+
+How it works, step by step
+--------------------------
+  1. Select: The administrator picks the asset to issue or return.
+  2. Scan: The employee completes a live face scan.
+  3. Verify: The scan confirms who they are. It is single-use and expires after
+     5 minutes.
+  4. Record: Asset status, history and the audit trail are updated.
+  5. Notify: An itemised receipt goes out by email.
+  6. Remind: Overdue reminders repeat until the asset comes back.
+
+Key features
+------------
+  - Face-verified handovers: Assets are issued or returned only after a live
+    face scan confirms the employee.
+  - Passwordless admin sign-in: Administrators sign in with their face, matched
+    only against administrators' faces.
+  - Asset management: Asset groups, statuses and full history, with bulk status
+    change, search, filters and CSV export.
+  - HR system sync: Employee records sync every 15 minutes. Leavers and excluded
+    departments are deactivated automatically.
+  - Email receipts and reminders: Itemised issue and return receipts, plus
+    overdue reminders that repeat until the asset is returned.
+  - Recipient rules: Email rules by department and asset group, plus a shared CC
+    list, set from the admin panel.
+  - Role-based access: Super Admin and Admin roles, with per-page access by role
+    or individual user.
+  - Dashboard and ML insights: Live counts, daily activity, unusual-activity
+    flags and maintenance-risk scoring.
+  - Audit trail: Sign-ins, scans, issues, returns, settings changes and exports
+    are logged with the admin responsible.
+
+Technical highlights
+--------------------
+  - Encrypted biometrics: Face templates and photos are encrypted at rest with
+    AES-256-GCM.
+  - Replay protection: Each face scan can be used only once and expires after 5
+    minutes.
+  - Reliable email delivery: A background outbox queue retries failures. Each
+    email is claimed in one atomic step, so several server instances never send
+    it twice.
+  - Load-tested: About 97 requests per second with 20 concurrent administrators
+    and no errors.
+  - Safe HR integration: The HR database is strictly read-only, and a preview
+    shows exactly who would change before a sync runs.
+  - Responsive UI: Tested down to 14-inch screens with display scaling, with a
+    custom dropdown that always fits on screen.
+
+Technology stack
+----------------
+  Frontend          React 19, Vite, Tailwind CSS 4, React Router, Framer Motion,
+                    Axios, Lucide icons
+  Backend           Python, FastAPI, Pydantic, Uvicorn
+  Database          MongoDB, PyMongo (async)
+  Face recognition  InsightFace, ArcFace, ONNX Runtime, OpenCV
+  Machine learning  scikit-learn, Isolation Forest, Random Forest
+  Integrations      SQL Server (ODBC, read-only), SMTP email
+  Security          AES-256-GCM, HTTPS (TLS 1.3), Rate limiting, Server-side
+                    sessions
+  Quality           pytest, ESLint
+  Deployment        Linux, systemd
+
+Architecture
+------------
+Face scan confirms the person → handover is recorded → email and insights follow
+
+  - IT Administrator (Face sign-in): Signs in with a face scan, with no
+    password, and runs the handover.
+  - React Frontend (React 19 · Vite): Handovers, assets, people, settings and
+    the dashboard.
+  - FastAPI (Async backend): Sessions, rate limiting and role-based access,
+    enforced on the server.
+  - HR System (SQL Server): The source of employee records. The connection is
+    strictly read-only.
+  - Face Verification (InsightFace): Confirms the employee from a live scan that
+    is single-use and expires after 5 minutes.
+  - Issue / Return (Handover logic): Completes a handover only after the face
+    scan is confirmed.
+  - HR Sync (Every 15 minutes): Updates employee records and deactivates leavers
+    automatically.
+  - MongoDB (Assets · audit trail): Assets, people, history and the audit trail,
+    with face data encrypted at rest.
+  - ML Insights (scikit-learn): Isolation Forest flags unusual activity, and
+    Random Forest scores maintenance risk.
+  - Email Outbox (Automatic retries): A background queue that claims each email
+    once, so nothing is sent twice.
+  - Dashboard (Live analytics): Live counts, daily issue and return activity,
+    and ML insights.
+  - Receipts & Reminders (SMTP): Itemised receipts, and overdue reminders that
+    repeat until the asset is back.
+
+  Connections:
+    IT Administrator -> React Frontend
+    React Frontend -> FastAPI
+    FastAPI -> Face Verification
+    FastAPI -> Issue / Return
+    Face Verification -> Issue / Return
+    HR System -> HR Sync
+    HR Sync -> MongoDB
+    Issue / Return -> MongoDB
+    MongoDB -> ML Insights
+    MongoDB -> Email Outbox
+    ML Insights -> Dashboard
+    Email Outbox -> Receipts & Reminders
+
+Note shown on the site
+----------------------
+Internal details such as server addresses and employee data are left out because
+this page is public.
+
+
+================================================================================
+5. PROJECT 02 - AI-POWERED ASSESSMENT PLATFORM
+================================================================================
+
+Category    AI / Full Stack / Assessment
+Status      Live in production
+Highlights  Production Application, Live Platform, AI Integration, Full-Stack
+            Development
+
+Summary
+-------
+An assessment platform used by the company's HR team to run MCQ and technical
+assessments, with proctored and unproctored modes and a locally hosted model
+that validates candidate answers.
+
+Overview
+--------
+I worked on an assessment platform used by the company's HR team for candidate
+assessments. HR creates an assessment, candidates take it as MCQ or technical
+questions, and results come back through the same system.
+
+The platform runs in two modes. Unproctored assessments are completed without
+active monitoring. Proctored assessments add monitoring functionality, backed by
+a trained monitoring model that runs as part of that workflow.
+
+Answer validation is handled by a DeepSeek 32B model hosted locally on a
+self-managed server, so assessment content stays on private infrastructure
+rather than going out to a third-party API.
+
+The problem
+-----------
+HR needed a single place to create assessments, run them for candidates in
+either a monitored or unmonitored setting, and review results — instead of
+stitching together separate tools for questions, delivery and review.
+
+The solution
+------------
+A Django + Django REST Framework backend with a React frontend, role-aware flows
+for HR and candidates, two assessment modes, and a locally hosted LLM wired in
+as an answer-validation step.
+
+What I built
+------------
+  - Built backend APIs with Django REST Framework covering assessment creation,
+    delivery and result flows.
   - Implemented role-based functionality separating HR and candidate journeys.
   - Developed React interfaces for taking MCQ and technical assessments.
   - Integrated the locally hosted DeepSeek 32B model into the answer-validation
@@ -223,339 +319,792 @@ My contribution
   - Worked on the proctored assessment flow and its monitoring-model
     integration.
 
-Assessment modes
-  Unproctored   Candidates complete the assessment without active monitoring.
-  Proctored     Runs with monitoring functionality enabled, backed by a trained
-                monitoring model.
-
 Key features
-  MCQ assessments · Technical assessments · Unproctored mode · Proctored mode ·
-  Monitoring model · AI answer validation · Role-based access · Result review
+------------
+  - MCQ assessments: Multiple-choice assessments created by HR and delivered to
+    candidates.
+  - Technical assessments: Longer-form technical questions for role-specific
+    evaluation.
+  - Unproctored mode: Candidates complete the assessment without active
+    monitoring.
+  - Proctored mode: Assessment runs with monitoring functionality enabled.
+  - Monitoring model: A trained model participates in the proctored assessment
+    workflow.
+  - AI answer validation: A locally hosted DeepSeek 32B model validates
+    submitted answers.
+  - Role-based access: Separate capabilities and views for HR and for
+    candidates.
+  - Result review: Assessment outcomes surfaced back to the HR team.
 
 Technology stack
-  Backend    Python, Django, Django REST Framework
-  Frontend   React, JavaScript
-  AI         DeepSeek 32B (local), Trained monitoring model, AI answer validation
-  Platform   REST APIs, Authentication, Role-based access, Relational database
+----------------
+  Backend           Python, Django, Django REST Framework
+  Frontend          React, JavaScript
+  AI                DeepSeek 32B (local), Trained monitoring model, AI answer
+                    validation
+  Platform          REST APIs, Authentication, Role-based access, Relational
+                    database
 
-Architecture flow (interactive 3D diagram, 10 nodes)
-  HR → Create Assessment → Candidate → MCQ / Technical
-     → branches to Unproctored  ─┐
-     → branches to Proctored → Monitoring Model ─┤
-     → Answer Validation → DeepSeek 32B → Results
+Architecture
+------------
+HR creates → candidate takes → mode branches → validation → result
 
-Accuracy note shown on the site
-  "The AI is an answer-validation and monitoring component within the workflow.
-   It does not make hiring decisions."
+  - HR (Actor): The HR team authors assessments and reviews the results that
+    come back.
+  - Create Assessment (Django REST): Assessment definition, question set and
+    mode are stored through the Django REST API.
+  - Candidate (Actor): The candidate receives the assessment and completes it in
+    the React client.
+  - MCQ / Technical (React client): React delivers either a multiple-choice or a
+    technical assessment depending on how HR configured it.
+  - Unproctored (No monitoring): The candidate completes the assessment without
+    active monitoring.
+  - Proctored (Monitored): The assessment runs with monitoring functionality
+    enabled for the duration of the session.
+  - Monitoring Model (Trained model): A trained monitoring model runs as part of
+    the proctored assessment workflow.
+  - Answer Validation (Backend step): Submitted answers are passed into the
+    validation step before results are produced.
+  - DeepSeek 32B (Local model): Hosted locally on a self-managed server —
+    assessment content is validated without leaving private infrastructure.
+  - Results (Back to HR): Validated outcomes are stored and surfaced to the HR
+    team for review.
 
-Deliberately NOT claimed: accuracy percentages, candidate counts, hiring
-decisions made by AI, performance improvements.
-
-
-================================================================================
-9. PROJECT 02 — COURT CASE MANAGEMENT & AUTOMATION PLATFORM
-================================================================================
-
-Category   Legal Tech / Automation / Full Stack
-Status     Multi-tenant platform
-Accent     Blue
-
-Summary
-  A full-stack, multi-tenant platform that automates court case tracking across
-  multiple Indian High Courts. Django, React, Selenium and OCR automate official
-  court-portal navigation, CAPTCHA processing, case extraction and scheduled
-  case-status monitoring.
-
-Problem
-  Legal chambers track cases by hand across several High Court websites — each
-  with its own layout, search workflow, case-identifier format and CAPTCHA.
-
-Solution
-  A Django and React platform where a case is registered once. Court-specific
-  Selenium integrations navigate each portal, OCR clears the CAPTCHA steps,
-  scheduled background jobs re-check for updates, and results land in
-  role-scoped workspaces.
-
-My contribution
-  - Multi-tenant workspace architecture and the five-level role hierarchy, with
-    permissions enforced server-side in Django.
-  - DRF APIs for authentication, case, user, workspace and court operations.
-  - Separate Selenium integrations per High Court.
-  - PaddleOCR / EasyOCR / OpenCV CAPTCHA processing inside the automation run.
-  - Scheduled background jobs for automated case monitoring.
-  - Cause-list PDF extraction with pdfplumber.
-  - React frontend with role-specific dashboards.
-
-Role hierarchy (permissions narrow down the chain)
-  Superadmin → Admin → Workspace Admin → Supervisor → Client
-
-Courts covered
-  Calcutta High Court    Original Side · Appellate Side · Jalpaiguri Circuit
-                         Bench · Port Blair Circuit Bench
-  Madras High Court      Principal Seat, Chennai · Madurai Bench
-  Karnataka High Court   single-portal integration
-  Bombay High Court      single-portal integration
-
-Case identifiers
-  Case Number · Filing Number · CNR Number
-
-Key features (11)
-  Multi-tenant workspaces · Role-based case management · Multi-court coverage ·
-  Automated portal navigation · OCR CAPTCHA processing · Automated case
-  monitoring · Cause-list PDF extraction · Court-specific integrations ·
-  Multiple case identifiers · Case management dashboard · Server-side access
-  control
-
-Technology stack
-  Frontend        React, JavaScript, Tailwind CSS, Zustand, Axios,
-                  React Hook Form, Zod
-  Backend         Python, Django, Django REST Framework
-  Database        PostgreSQL
-  Automation      Selenium, Headless Chrome, ChromeDriver
-  OCR / Imaging   PaddleOCR, EasyOCR, OpenCV
-  Documents       pdfplumber, PyMuPDF
-  Background      Scheduled case monitoring
-  Deployment      Linux / Ubuntu, Nginx, Git, GitHub
-
-Architecture (interactive 3D diagram, 12 nodes)
-  React Frontend → Django REST API → { PostgreSQL, Case Logic,
-                                       Workspace & Users }
-    Case Logic → Scheduled Jobs → Selenium Automation
-      → { Court Portal, OCR, Cause-List PDF } → Case Information
-      → React Dashboard
+  Connections:
+    HR -> Create Assessment
+    Create Assessment -> Candidate
+    Candidate -> MCQ / Technical
+    MCQ / Technical -> Unproctored
+    MCQ / Technical -> Proctored
+    Proctored -> Monitoring Model
+    Unproctored -> Answer Validation
+    Monitoring Model -> Answer Validation
+    Answer Validation -> DeepSeek 32B
+    DeepSeek 32B -> Results
 
 Note shown on the site
-  "The visualisation uses abstract UI representations — no court website content
-   is reproduced."
-
-Deliberately NOT claimed: case volumes, success rates, time saved.
+----------------------
+The AI is an answer-validation and monitoring component within the workflow. It
+does not make hiring decisions.
 
 
 ================================================================================
-10. PROJECT 03 — PDF PROCESSING & DOCUMENT TOOLS
+6. PROJECT 03 - COURT CASE MANAGEMENT & AUTOMATION PLATFORM
 ================================================================================
 
-Category   Document Processing / FastAPI / Flutter
-Status     Production platform — web + mobile
-Accent     Violet
+Category    Legal Tech / Automation / Full Stack
+Status      Multi-tenant platform
+Highlights  Multi-Tenant Architecture, Role-Based Access Control, Four High
+            Court Integrations, Automation + OCR
 
 Summary
-  A comprehensive PDF platform covering organise, edit, security,
-  optimise and conversion tooling — built so the company would not have to
-  depend on expensive premium PDF services.
+-------
+A full-stack, multi-tenant platform that automates court case tracking across
+multiple Indian High Courts. Django, React, Selenium and OCR automate official
+court-portal navigation, CAPTCHA processing, case extraction and scheduled
+case-status monitoring.
 
-Problem
-  Common document work — merging, splitting, converting, compressing, OCR — was
-  spread across paid services. That meant recurring cost, and documents leaving
-  our control.
+Overview
+--------
+A full-stack, multi-tenant court case management platform for legal chambers to
+manage and monitor cases across multiple Indian High Courts. Instead of visiting
+each court website and searching for a case by hand, users register a case once
+and the system retrieves and monitors its latest information automatically.
 
-Solution
-  A FastAPI service that routes each operation to a specialised PDF engine,
-  exposed through a web client and a Flutter mobile app, running on the
-  self-managed infrastructure.
+The application is built around workspaces: organisations manage their own
+workspaces, users and cases, and a hierarchical role structure — Superadmin,
+Admin, Workspace Admin, Supervisor and Client — controls what each user can see
+and do. Every restriction is enforced on the backend, so a user can never reach
+a workspace or case outside their assignment.
 
-My contribution
-  - Built the FastAPI backend and the endpoints behind every tool.
-  - Designed the processing layer that routes each operation to the right engine.
+The automation layer drives headless Chrome through the official portals:
+entering case information, following each site's own search workflow,
+identifying the right result and extracting the case details. Because every
+portal differs, each court is a separate integration rather than one generic
+scraper.
+
+CAPTCHA-protected portals are handled with OCR and image processing, and
+court-published cause-list PDFs are parsed into structured data. Scheduled
+background jobs re-check registered cases periodically, so status updates arrive
+without anyone repeating the search.
+
+The problem
+-----------
+Legal chambers track cases by hand across several High Court websites — each
+with its own layout, search workflow, case-identifier format and CAPTCHA.
+Checking a caseload means repeating that navigation over and over, for every
+case, indefinitely.
+
+The solution
+------------
+A Django and React platform where a case is registered once. Court-specific
+Selenium integrations navigate each portal, OCR clears the CAPTCHA steps,
+scheduled background jobs re-check for updates, and results land in role-scoped
+workspaces in the React dashboard.
+
+What I built
+------------
+  - Built the multi-tenant workspace architecture and the five-level role
+    hierarchy, with permissions enforced server-side in Django.
+  - Developed Django REST Framework APIs for authentication, case, user,
+    workspace and court-specific operations.
+  - Implemented separate Selenium integrations per High Court, each following
+    that portal's own structure, search workflow and result navigation.
+  - Integrated PaddleOCR, EasyOCR and OpenCV to process CAPTCHA images inside
+    the automation workflow.
+  - Added scheduled background jobs that re-check registered cases and pick up
+    updated case information.
+  - Built cause-list PDF extraction with pdfplumber, turning court documents
+    into structured data.
+  - Developed the React frontend — role-specific dashboards for case
+    registration, assignment, client and workspace management.
+
+User roles (highest to lowest access)
+-------------------------------------
+  Superadmin > Admin > Workspace Admin > Supervisor > Client
+
+Courts covered
+--------------
+  - Calcutta High Court: Original Side, Appellate Side, Jalpaiguri Circuit
+    Bench, Port Blair Circuit Bench
+  - Madras High Court: Principal Seat, Chennai, Madurai Bench
+  - Karnataka High Court
+  - Bombay High Court
+
+Case identifiers
+----------------
+  Case Number, Filing Number, CNR Number
+
+Key features
+------------
+  - Multi-tenant workspaces: Organisations manage their own workspaces, users
+    and cases, with data kept separate between them.
+  - Role-based case management: Superadmin, Admin, Workspace Admin, Supervisor
+    and Client each get different permissions and workflows.
+  - Multi-court coverage: Calcutta, Madras, Karnataka and Bombay High Courts,
+    each matched to its own portal structure.
+  - Automated portal navigation: Selenium handles navigation, case search, form
+    submission, result identification and extraction.
+  - OCR CAPTCHA processing: PaddleOCR, EasyOCR and OpenCV process CAPTCHA images
+    inside the automation run.
+  - Automated case monitoring: Scheduled background jobs periodically re-check
+    registered cases for updated information.
+  - Cause-list PDF extraction: Court-published cause lists parsed into
+    structured data with pdfplumber.
+  - Court-specific integrations: Each court is its own integration, because
+    portals differ in structure, search flow and identifiers.
+  - Multiple case identifiers: Cases can be registered by Case Number, Filing
+    Number or CNR Number, per court requirements.
+  - Case management dashboard: Registration, listing, assignment, client and
+    supervisor management, and status viewing.
+  - Server-side access control: Workspace and role permissions enforced in the
+    backend, not just hidden in the UI.
+
+Technology stack
+----------------
+  Frontend          React, JavaScript, Tailwind CSS, Zustand, Axios, React Hook
+                    Form, Zod
+  Backend           Python, Django, Django REST Framework
+  Database          PostgreSQL
+  Automation        Selenium, Headless Chrome, ChromeDriver
+  OCR / Imaging     PaddleOCR, EasyOCR, OpenCV
+  Documents         pdfplumber, PyMuPDF
+  Background jobs   Scheduled case monitoring
+  Deployment        Linux / Ubuntu, Nginx, Git, GitHub
+
+Architecture
+------------
+Register once → scheduled automation → OCR and PDF extraction → role-scoped
+dashboard
+
+  - React Frontend (Role dashboards): Role-specific dashboards for cases, users,
+    workspaces and assignments.
+  - Django REST API (DRF): Authentication, case, user, workspace and
+    court-specific endpoints.
+  - PostgreSQL (Persistence): Models are separated by court to fit each portal's
+    data structure and identifiers.
+  - Case Logic (Domain rules): Case registration, identifier handling and the
+    rules for each court workflow.
+  - Workspace & Users (RBAC): Multi-tenant workspaces and the five-level role
+    hierarchy, enforced server-side.
+  - Scheduled Jobs (Case monitoring): Background jobs re-check registered cases
+    periodically for updated information.
+  - Selenium Automation (Headless Chrome): Drives a real browser: navigation,
+    search, form submission and result navigation.
+  - Court Portal (Per-court integration): Calcutta, Madras, Karnataka and Bombay
+    — each with its own integration.
+  - OCR (PaddleOCR · EasyOCR): Processes CAPTCHA images so the search can
+    proceed automatically.
+  - Cause-List PDF (pdfplumber): Extracts structured case information from
+    court-published cause lists.
+  - Case Information (Structured): Extracted and validated case details, stored
+    against the registered case.
+  - React Dashboard (Role-scoped): Users see only the cases and workspaces their
+    role allows.
+
+  Connections:
+    React Frontend -> Django REST API
+    Django REST API -> PostgreSQL
+    Django REST API -> Case Logic
+    Django REST API -> Workspace & Users
+    Case Logic -> Scheduled Jobs
+    Scheduled Jobs -> Selenium Automation
+    Selenium Automation -> Court Portal
+    Selenium Automation -> OCR
+    Selenium Automation -> Cause-List PDF
+    Court Portal -> Case Information
+    OCR -> Case Information
+    Cause-List PDF -> Case Information
+    Case Information -> React Dashboard
+
+Note shown on the site
+----------------------
+The visualisation uses abstract UI representations — no court website content is
+reproduced.
+
+
+================================================================================
+7. PROJECT 04 - PDF PROCESSING & DOCUMENT TOOLS
+================================================================================
+
+Category    Document Processing / FastAPI / Flutter
+Status      Production platform — web + mobile
+Highlights  Production Platform, Web + Mobile, Large File Processing, Document
+            Engineering
+
+Summary
+-------
+A comprehensive PDF platform covering organise, edit, security, optimise and
+conversion tooling — built to remove any dependence on expensive premium PDF
+services.
+
+Overview
+--------
+I developed a comprehensive PDF processing platform. The goal was to provide the
+PDF functionality people needed day to day without paying for premium document
+services.
+
+The application supports large PDF files and ships as both a web application and
+a mobile application. The backend is FastAPI; the mobile client is Flutter.
+
+Rather than one library doing everything, the processing layer routes each
+operation to the engine best suited to it — page manipulation, low-level repair,
+text extraction, OCR and rendering are all handled by different specialised
+tools.
+
+The problem
+-----------
+Common document work — merging, splitting, converting, compressing, OCR — was
+spread across paid services. That meant recurring cost, and documents leaving
+our control.
+
+The solution
+------------
+A FastAPI service that routes each operation to a specialised PDF engine,
+exposed through a web client and a Flutter mobile app, running on the company's
+own infrastructure.
+
+What I built
+------------
+  - Built the FastAPI backend and the endpoints behind every tool in the
+    platform.
+  - Designed the processing layer that routes each operation to the right PDF
+    engine.
   - Integrated the PDF, Office, OCR and image-processing libraries into one
-    pipeline.
+    coherent pipeline.
   - Developed the Flutter mobile application against the same API.
   - Handled large-file support across upload, processing and download.
 
-Tool catalogue (31 tools in 6 groups)
-  Organize      Merge PDF, Split PDF, Remove Pages, Extract Pages,
-                Organize Pages, Duplex Scan Merge
-  Edit          Rotate PDF, Page Numbers, Watermark, Crop PDF, Sign PDF,
-                Edit PDF, PDF Forms
-  Security      Unlock PDF, Protect PDF, Redact PDF, Compare PDF
-  Optimize      Compress PDF, Repair PDF, OCR PDF
-  Convert to    JPG → PDF, Scan → PDF, Word → PDF, PowerPoint → PDF,
-                Excel → PDF, HTML → PDF
-  Convert from  PDF → JPG, PDF → Word, PDF → PowerPoint, PDF → Excel,
-                PDF → PDF/A
+How it works, step by step
+--------------------------
+  1. Upload: Large files accepted from the web client or the Flutter app.
+  2. Analyze: Inspect the document — page count, structure, whether it is a
+     scan.
+  3. Process: Route the operation to the engine best suited to it.
+  4. Convert: Cross-format conversion via the PDF, Office and rendering engines.
+  5. Optimize: Compression, repair and OCR passes over the result.
+  6. Export: Return the finished document to the client.
 
-Pipeline (6 stages)
-  Upload → Analyze → Process → Convert → Optimize → Export
+Tools (31)
+----------
+  - Organize: Merge PDF, Split PDF, Remove Pages, Extract Pages, Organize Pages,
+    Duplex Scan Merge
+  - Edit: Rotate PDF, Page Numbers, Watermark, Crop PDF, Sign PDF, Edit PDF, PDF
+    Forms
+  - Security: Unlock PDF, Protect PDF, Redact PDF, Compare PDF
+  - Optimize: Compress PDF, Repair PDF, OCR PDF
+  - Convert to PDF: JPG → PDF, Scan → PDF, Word → PDF, PowerPoint → PDF, Excel →
+    PDF, HTML → PDF
+  - Convert from PDF: PDF → JPG, PDF → Word, PDF → PowerPoint, PDF → Excel, PDF
+    → PDF/A
 
-Processing engines (14, each with its role shown on hover)
-  PyMuPDF       Page rendering, rotation, redaction, image insertion, editing
-  pypdf         Merge, split, organise, page removal, page-level operations
-  pikepdf       Lower-level PDF repair and rewriting for malformed files
-  pdfplumber    Structured text extraction from pages
-  pdfminer.six  Text-extraction fallback when other parsers fail
-  pdf2docx      PDF → Word conversion
-  img2pdf       Image → PDF without re-encoding the source
-  WeasyPrint    HTML and rich text → PDF rendering
-  OCRmyPDF      Adds a searchable text layer to scanned PDFs
-  Tesseract     The OCR engine behind the searchable-PDF pipeline
-  OpenCV        Deskew, cleanup, scan handling before OCR
-  Pillow        Image handling, thumbnails, format conversion
-  NumPy         Array operations underpinning image processing
-  pi_heif       HEIF/HEIC support so phone photos convert cleanly
+Processing engines
+------------------
+  - PyMuPDF: Page rendering, rotation, redaction, image insertion, PDF editing
+    and document manipulation.
+  - pypdf: Merge, split, organise, page removal and page-level operations.
+  - pikepdf: Lower-level PDF repair and rewriting for malformed files.
+  - pdfplumber: Structured text extraction from pages.
+  - pdfminer.six: Text-extraction fallback when other parsers fail.
+  - pdf2docx: PDF → Word conversion.
+  - img2pdf: Image → PDF without re-encoding the source.
+  - WeasyPrint: HTML and rich text → PDF rendering.
+  - OCRmyPDF: Adds a searchable text layer to scanned PDFs.
+  - Tesseract: The OCR engine behind the searchable-PDF pipeline.
+  - OpenCV: Image preprocessing — deskew, cleanup, scan handling before OCR.
+  - Pillow: Image handling, thumbnails and format conversion.
+  - NumPy: Array operations underpinning image processing.
+  - pi_heif: HEIF/HEIC support so phone photos convert cleanly.
 
 Technology stack
-  API           FastAPI, Uvicorn, Pydantic
-  PDF           PyMuPDF, pypdf, pikepdf, pdfplumber, pdfminer.six, pdf2docx,
-                img2pdf
-  Office        python-docx, python-pptx, openpyxl, xlsxwriter, mammoth
-  HTML → PDF    WeasyPrint
-  OCR/Imaging   OCRmyPDF, Tesseract, OpenCV, Pillow, NumPy, pi_heif
-  Clients       Flutter, Dart, Web client
+----------------
+  API               FastAPI, Uvicorn, Pydantic
+  PDF               PyMuPDF, pypdf, pikepdf, pdfplumber, pdfminer.six, pdf2docx,
+                    img2pdf
+  Office            python-docx, python-pptx, openpyxl, xlsxwriter, mammoth
+  HTML → PDF        WeasyPrint
+  OCR / Imaging     OCRmyPDF, Tesseract, OpenCV, Pillow, NumPy, pi_heif
+  Clients           Flutter, Dart, Web client
 
-Architecture (interactive 3D diagram, 14 nodes)
-  Flutter App + Web Client → FastAPI → Document Processing Layer
-    → PyMuPDF, pypdf, pikepdf, pdfplumber, pdf2docx, img2pdf, WeasyPrint,
-      OCRmyPDF, OpenCV, Pillow
+Architecture
+------------
+Two clients, one API, a routing layer, and specialised engines underneath
 
+  - Flutter App (Mobile): Flutter client — file picking, job progress and
+    results on device.
+  - Web Client (Browser): Browser client covering the same toolset as the mobile
+    app.
+  - FastAPI (Uvicorn · Pydantic): Async API layer handling uploads, validation
+    and long-running document jobs.
+  - Document Processing Layer (Operation routing): Decides which engine handles
+    each operation, then composes the result.
+  - PyMuPDF (Render · edit): Page rendering, rotation, redaction, image
+    insertion and document manipulation.
+  - pypdf (Page ops): Merge, split, organise, remove and extract pages.
+  - pikepdf (Repair): Lower-level PDF repair and rewriting.
+  - pdfplumber (Extract): Structured text extraction, with pdfminer.six as
+    fallback.
+  - pdf2docx (PDF → Word): Converts PDF documents into editable Word files.
+  - img2pdf (Image → PDF): Wraps images into PDF without re-encoding them.
+  - WeasyPrint (HTML → PDF): Renders HTML and rich text to PDF.
+  - OCRmyPDF (Tesseract): Adds a searchable text layer to scans using Tesseract.
+  - OpenCV (Preprocess): Deskew, cleanup and scan preprocessing before OCR runs.
+  - Pillow (Imaging): Image handling, thumbnails, compression and format
+    conversion.
 
-================================================================================
-11. PROJECT COMPARISON
-================================================================================
-
-  Project              Backend   Frontend        Main focus
-  -------------------  --------  --------------  -------------------------
-  Assessment Platform  Django    React           AI + Assessments
-  Court Case Platform  Django    React           Automation + Multi-tenant
-  PDF Platform         FastAPI   Flutter + Web   Document Processing
-
-
-================================================================================
-12. TECH STACK (8 categories, ~50 technologies)
-================================================================================
-
-Every entry carries a "how I use it" line and which projects it appears in.
-No proficiency bars or percentages anywhere.
-
-BACKEND       Python, Django, Django REST Framework, FastAPI, Uvicorn, Pydantic
-FRONTEND      React, JavaScript, HTML, CSS, Tailwind CSS, Zustand, Axios,
-              React Hook Form, Zod
-MOBILE        Flutter, Dart
-AI / ML       DeepSeek 32B, Local LLM Hosting, AI Answer Validation,
-              Monitoring Model, Computer Vision, Machine Learning (learning)
-AUTOMATION    Selenium, Web Scraping, Browser Automation, Headless Chrome,
-              Scheduled Jobs
-OCR           PaddleOCR, EasyOCR, Tesseract, OCRmyPDF
-PDF/DOCUMENTS PyMuPDF, pypdf, pikepdf, pdfplumber, pdfminer.six, pdf2docx,
-              img2pdf, WeasyPrint, python-docx, python-pptx, openpyxl,
-              xlsxwriter, mammoth, OpenCV, Pillow, NumPy, pi_heif
-DATABASES     MySQL, PostgreSQL, MongoDB
-& TOOLS       REST APIs, Git, GitHub, Linux, Nginx, Power BI
-
-
-================================================================================
-13. AI / MACHINE LEARNING
-================================================================================
-
-Heading   Exploring intelligent systems.
-
-Intro
-  My professional work has introduced me to practical AI integration — AI-based
-  answer validation, monitoring models, OCR and computer vision workflows. I'm
-  currently expanding that foundation by learning Machine Learning and Deep
-  Learning.
-
-ALREADY APPLIED IN MY WORK
-  Local LLM integration   A DeepSeek 32B model hosted on a self-managed server,
-                          wired into the assessment platform as an
-                          answer-validation step.
-  Monitoring model        A trained model participating in the proctored
-                          assessment workflow.
-  OCR & computer vision   PaddleOCR, EasyOCR, Tesseract and OpenCV across
-                          document pipelines and automated extraction runs.
-
-CURRENTLY EXPLORING
-  Machine Learning        Working through the fundamentals — models, training,
-                          evaluation.
-  Deep Learning           Neural network architectures and how they are trained.
-  Computer Vision         Building on the image-processing and OCR work already
-                          in my projects.
-  AI Engineering          Designing systems around models rather than just
-                          calling them.
-  LLM Applications        Extending the local-model integration work from the
-                          assessment platform.
-  AI-powered Automation   Combining automation workflows with model-driven
-                          decisions.
-
-Disclaimer shown on the site
-  "Listed as active learning, not professional expertise — the applied AI work
-   above is what has shipped."
+  Connections:
+    Flutter App -> FastAPI
+    Web Client -> FastAPI
+    FastAPI -> Document Processing Layer
+    Document Processing Layer -> PyMuPDF
+    Document Processing Layer -> pypdf
+    Document Processing Layer -> pikepdf
+    Document Processing Layer -> pdfplumber
+    Document Processing Layer -> pdf2docx
+    Document Processing Layer -> img2pdf
+    Document Processing Layer -> WeasyPrint
+    Document Processing Layer -> OCRmyPDF
+    Document Processing Layer -> OpenCV
+    Document Processing Layer -> Pillow
 
 
 ================================================================================
-14. HOW I BUILD SOFTWARE
+8. PROJECT COMPARISON
 ================================================================================
 
-Heading  Start from the workflow, not the feature list.
+IT Asset System
+  Backend     FastAPI
+  Frontend    React
+  Main focus  Face Recognition + ML
+  Every handover confirmed by a live face scan and logged.
 
-01 Understand  Start with the business problem and the workflow people actually
-               follow today — not the feature list.
-02 Design      Break it into backend, frontend, data and integration layers, and
-               decide where each responsibility lives.
-03 Build       Implement with the technology that fits the job — the right PDF
-               engine, the right automation approach.
-04 Test        Validate against real workflows and the edge cases that only show
-               up with real documents and real sites.
-05 Improve     Tighten performance, reliability and usability once the system is
-               in front of the people using it.
+Assessment Platform
+  Backend     Django
+  Frontend    React
+  Main focus  AI + Assessments
+  A locally hosted DeepSeek 32B model validating candidate answers.
 
+Court Case Platform
+  Backend     Django
+  Frontend    React
+  Main focus  Automation + Multi-tenant
+  Four High Court portals automated, with OCR clearing the CAPTCHAs.
 
-================================================================================
-15. CONTACT & FOOTER
-================================================================================
-
-Headline   Let's build something useful.
-
-Body       I'm interested in building reliable software, automation systems,
-           document-processing tools and practical AI-powered applications.
-
-Buttons    LinkedIn (professional profile) · GitHub (code and projects) ·
-           Email (direct message) · Resume (download PDF)
-
-Footer     Sanjai Kumar · Junior Software Developer
-           GitHub · LinkedIn · Email · back-to-top
-           © 2026 Sanjai Kumar
-           Built with React, Vite, Tailwind CSS, Framer Motion and
-           React Three Fiber.
+PDF Platform
+  Backend     FastAPI
+  Frontend    Flutter + Web
+  Main focus  Document Processing
+  One API routing work across a dozen specialised PDF engines.
 
 
 ================================================================================
-16. SEO / METADATA
+9. ADDITIONAL PROJECTS (FROM MY RESUME, NOT ON THE SITE)
 ================================================================================
 
-Title        Sanjai Kumar | Junior Software Developer | Full-Stack & AI
-Description  Portfolio of Sanjai Kumar, a Junior Software Developer building
-             full-stack applications, AI-powered assessment systems,
-             document-processing platforms and automation tools.
-Also set     Open Graph tags, Twitter/X card, JSON-LD Person schema,
-             canonical URL, favicon (SK monogram), OG image, robots.txt,
-             sitemap.xml
+Supply Chain Management Analysis
+  Technologies: Power BI, SQL, Excel, DAX
+  Cleaned supply chain data with SQL queries and Excel preprocessing, then built
+  a Power BI dashboard covering inventory, order fulfilment, supplier
+  performance, transportation efficiency and costs using calculated fields and
+  DAX measures.
 
-[!] Domain placeholder "https://sanjaikumar.dev/" still appears in index.html
-    (canonical + og:url), public/robots.txt and public/sitemap.xml. Replace it
-    after your first deploy.
+Cricket Data Analytics Dashboard
+  Technologies: Power BI, DAX, Row-Level Security
+  Analysed delivery-level cricket data to track runs, wickets and player
+  performance, with drill-down reports and role-based access implemented through
+  row-level security.
 
-
-================================================================================
-17. STILL TO FILL IN
-================================================================================
-
-  [x] public/resume.pdf — added (2 pages). Source: resume-source.html
-  [ ] Exact employment dates in src/data/experience.js (currently
-      "Approximately 1 year")
-  [ ] Real domain in index.html, robots.txt and sitemap.xml
+DoS Detection and Mitigation Framework for SDN-Based IoT Networks
+  Technologies: Machine Learning, KNN, LightGBM
+  Hybrid approach using KNN for initial traffic classification and LightGBM for
+  anomaly detection, with a workflow that identifies suspicious traffic and
+  generates real-time alerts for administrators.
 
 
 ================================================================================
-18. WHAT IS DELIBERATELY ABSENT
+10. TECHNICAL SKILLS
 ================================================================================
 
-Nothing on this site is invented. There are no:
-  fabricated years of experience · client names · user or candidate counts ·
-  revenue figures · performance metrics · AI or model accuracy percentages ·
-  certifications · awards · GitHub stars or contribution counts ·
-  testimonials · salary · uptime or production statistics ·
-  skill percentage bars · stock photography
+
+Backend (6)
+-----------
+  - Python: Primary language across backend services, automation scripts,
+    document processing and AI workflows.
+    Used in: IT Asset System, Assessment Platform, PDF Platform, Court Case
+    Platform
+  - Django: Building production backend systems, REST APIs, authentication,
+    business logic and data workflows.
+    Used in: Assessment Platform, Court Case Platform
+  - Django REST Framework: Designing serializers, viewsets and role-aware API
+    endpoints consumed by React frontends.
+    Used in: Assessment Platform, Court Case Platform
+  - FastAPI: Async APIs behind the asset system and the PDF platform —
+    handovers, file uploads and long-running jobs.
+    Used in: IT Asset System, PDF Platform
+  - Uvicorn: ASGI server running my FastAPI services.
+    Used in: IT Asset System, PDF Platform
+  - Pydantic: Request/response validation and typed configuration for FastAPI
+    endpoints.
+    Used in: IT Asset System, PDF Platform
+
+Frontend (9)
+------------
+  - React: Building the interfaces for the asset system, the assessment platform
+    and the court case dashboard.
+    Used in: IT Asset System, Assessment Platform, Court Case Platform
+  - JavaScript: Application logic, API integration and interactive behaviour on
+    the client.
+    Used in: IT Asset System, Assessment Platform, Court Case Platform
+  - HTML: Semantic, accessible markup as the base of every interface I build.
+  - CSS: Layout, responsive behaviour and component styling.
+  - Tailwind CSS: Utility-first styling for building consistent UI quickly
+    without fighting a stylesheet.
+    Used in: IT Asset System
+  - Zustand: Lightweight client state — auth, workspace context and case
+    filters, without Redux boilerplate.
+    Used in: Court Case Platform
+  - Axios: HTTP layer with interceptors for auth tokens and consistent API error
+    handling.
+    Used in: IT Asset System, Court Case Platform
+  - React Hook Form: Case registration and management forms, kept fast and
+    uncontrolled.
+    Used in: Court Case Platform
+  - Zod: Schema validation on form input before it reaches the API.
+    Used in: Court Case Platform
+
+Mobile (2)
+----------
+  - Flutter: Mobile client for the PDF platform — file picking, job progress and
+    result handling on device.
+    Used in: PDF Platform
+  - Dart: Language behind the Flutter mobile application.
+    Used in: PDF Platform
+
+AI / ML (8)
+-----------
+  - InsightFace: Face recognition (ArcFace, run on ONNX Runtime) that verifies
+    asset handovers and admin sign-in.
+    Used in: IT Asset System
+  - scikit-learn: Isolation Forest to flag unusual activity and Random Forest to
+    score maintenance risk.
+    Used in: IT Asset System
+  - DeepSeek 32B: Locally hosted model used to validate candidate answers on the
+    assessment platform.
+    Used in: Assessment Platform
+  - Local LLM Hosting: Running a model on self-managed infrastructure so
+    assessment data never leaves it.
+    Used in: Assessment Platform
+  - AI Answer Validation: Wiring model output into the assessment flow as a
+    validation step for submitted answers.
+    Used in: Assessment Platform
+  - Monitoring Model: A trained model used as part of the proctored assessment
+    workflow.
+    Used in: Assessment Platform
+  - Computer Vision: Face verification, plus image preprocessing for scans,
+    CAPTCHAs and document pipelines.
+    Used in: IT Asset System, PDF Platform, Court Case Platform
+  - Machine Learning: Applied through scikit-learn in the IT asset system, while
+    I keep working through the fundamentals.
+    Used in: IT Asset System
+
+Automation (5)
+--------------
+  - Selenium: Driving real browsers: navigation, form interaction and extraction
+    from dynamic official websites.
+    Used in: Court Case Platform
+  - Web Scraping: Designing extraction flows that reach the right page and pull
+    structured data reliably.
+    Used in: Court Case Platform
+  - Browser Automation: Handling waits, dynamic content, session state and
+    failure retries in automated runs.
+    Used in: Court Case Platform
+  - Headless Chrome: The browser the automation drives, run headless on the
+    server via ChromeDriver.
+    Used in: Court Case Platform
+  - Scheduled Jobs: Background tasks that re-check registered cases periodically
+    for updated information.
+    Used in: Court Case Platform
+
+OCR (4)
+-------
+  - PaddleOCR: Text recognition on images encountered during automated
+    extraction runs.
+    Used in: Court Case Platform
+  - EasyOCR: Alternative recognition engine used where it performs better on a
+    given image type.
+    Used in: Court Case Platform
+  - Tesseract: OCR engine behind the searchable-PDF pipeline.
+    Used in: PDF Platform
+  - OCRmyPDF: Adding a searchable text layer to scanned PDFs without altering
+    the original page image.
+    Used in: PDF Platform
+
+PDF / Documents (17)
+--------------------
+  - PyMuPDF: Page rendering, rotation, redaction, image insertion and general
+    document manipulation.
+    Used in: PDF Platform, Court Case Platform
+  - pypdf: Merge, split, organise, page removal and other page-level operations.
+    Used in: PDF Platform
+  - pikepdf: Lower-level PDF repair and rewriting when a file is malformed.
+    Used in: PDF Platform
+  - pdfplumber: Structured text extraction from PDF pages, including court
+    cause-list documents.
+    Used in: PDF Platform, Court Case Platform
+  - pdfminer.six: Extraction fallback when other parsers cannot read a document.
+    Used in: PDF Platform
+  - pdf2docx: PDF → Word conversion.
+    Used in: PDF Platform
+  - img2pdf: Image → PDF conversion without re-encoding the source image.
+    Used in: PDF Platform
+  - WeasyPrint: HTML and rich-text → PDF rendering.
+    Used in: PDF Platform
+  - python-docx: Reading and writing Word documents.
+    Used in: PDF Platform
+  - python-pptx: Reading and writing PowerPoint files.
+    Used in: PDF Platform
+  - openpyxl: Reading and writing Excel workbooks.
+    Used in: PDF Platform
+  - xlsxwriter: Generating Excel output from extracted document data.
+    Used in: PDF Platform
+  - mammoth: Converting Word documents to clean HTML during conversion flows.
+    Used in: PDF Platform
+  - OpenCV: Image processing for face scans, and deskewing and cleanup before
+    OCR.
+    Used in: IT Asset System, PDF Platform, Court Case Platform
+  - Pillow: Image handling, thumbnails and format conversion.
+    Used in: PDF Platform
+  - NumPy: Array operations underpinning the image-processing steps.
+    Used in: PDF Platform
+  - pi_heif: HEIF/HEIC image support so phone photos convert cleanly.
+    Used in: PDF Platform
+
+Databases & Tools (11)
+----------------------
+  - MySQL: Relational database backing the Django applications.
+    Used in: Assessment Platform, Court Case Platform
+  - PostgreSQL: Relational database used alongside MySQL on Django projects.
+  - MongoDB: Main database for the IT asset system — assets, people, history and
+    the audit trail.
+    Used in: IT Asset System
+  - SQL Server: Read-only HR system integration over ODBC.
+    Used in: IT Asset System
+  - pytest: Automated testing — 225 tests on the IT asset system.
+    Used in: IT Asset System
+  - REST APIs: Designing and consuming the API contracts between backend and
+    clients.
+  - Git: Version control and collaboration on every project.
+  - GitHub: Hosting repositories and reviewing changes.
+  - Linux: Primary development and deployment environment — Ubuntu on the
+    server.
+    Used in: IT Asset System
+  - Nginx: Reverse proxy and static file serving in front of the application.
+    Used in: Court Case Platform
+  - Power BI: Building dashboards over cleaned datasets, with DAX measures and
+    row-level security.
+
+Also on my resume
+-----------------
+  SQL, VS Code, PyCharm, Jupyter, Power Query, DAX, Excel
+
 
 ================================================================================
-END
+11. AI AND MACHINE LEARNING
 ================================================================================
+
+
+Already applied in my work
+--------------------------
+  - Face recognition and ML insights: InsightFace verifies every asset handover,
+    while scikit-learn models flag unusual activity and score maintenance risk.
+  - Local LLM integration: a DeepSeek 32B model hosted on a self-managed server
+    validates answers on the assessment platform.
+  - Monitoring model: a trained model takes part in the proctored assessment
+    workflow.
+  - OCR and computer vision: PaddleOCR, EasyOCR, Tesseract and OpenCV across
+    document pipelines and automated extraction runs.
+
+Currently learning
+------------------
+  - Machine Learning: Working through the fundamentals — models, training,
+    evaluation.
+  - Deep Learning: Neural network architectures and how they are trained in
+    practice.
+  - Computer Vision: Building on the image-processing and OCR work already in my
+    projects.
+  - AI Engineering: Designing systems around models rather than just calling
+    them.
+  - LLM Applications: Extending the local-model integration work from the
+    assessment platform.
+  - AI-powered Automation: Combining automation workflows with model-driven
+    decisions.
+
+
+================================================================================
+12. EDUCATION
+================================================================================
+
+Bachelor of Engineering, Computer Science
+  SA Engineering College
+  2021 - 2025 | 80%
+
+Higher Secondary (Computer Science)
+  SethuBhaskara Matriculation Higher Secondary School
+  2020 - 2021 | 85.6%
+
+SSLC
+  St. Joseph's Matriculation School
+  83.6%
+
+
+================================================================================
+13. CERTIFICATIONS
+================================================================================
+
+  - AWS Cloud
+  - Full Stack Development (internship certification)
+  - Data Science and Analytics (internship certification)
+
+
+================================================================================
+14. ENGINEERING JOURNEY
+================================================================================
+
+01  Full-Stack Development: Started with Django and React — APIs on one side,
+    interfaces on the other, and the contract between them.
+02  Assessment Platform: Built into a live platform: role-based flows, two
+    assessment modes, real HR users.
+03  AI Integration: Wired a locally hosted DeepSeek 32B model into answer
+    validation, and a trained monitoring model into proctoring.
+04  PDF & Document Engineering: FastAPI + Flutter platform routing document work
+    across a dozen specialised engines.
+05  Court Automation Platform: A multi-tenant platform automating four High
+    Court portals, with OCR clearing the CAPTCHA steps.
+06  Face-Verified Asset System: Built an IT asset system on my own, end to end,
+    with face-scan handovers, HR sync and ML insights.
+07  Machine Learning Exploration: Now working outward from applied AI
+    integration into the ML and deep-learning fundamentals underneath it.
+
+
+================================================================================
+15. HOW I BUILD SOFTWARE
+================================================================================
+
+01  Understand: Start with the business problem and the workflow people actually
+    follow today — not the feature list.
+02  Design: Break it into backend, frontend, data and integration layers, and
+    decide where each responsibility lives.
+03  Build: Implement with the technology that fits the job — the right PDF
+    engine, the right automation approach.
+04  Test: Validate against real workflows and the edge cases that only show up
+    with real documents and real sites.
+05  Improve: Tighten performance, reliability and usability once the system is
+    in front of the people using it.
+
+
+================================================================================
+16. ABOUT THE WEBSITE
+================================================================================
+
+A single-page portfolio with a dark theme, cyan, blue, violet and magenta
+accents, and interactive 3D scenes. Each project opens a full-screen case study
+with an interactive architecture diagram.
+
+Page order
+----------
+   1. Navigation: Home, About, Experience, Projects, Tech Stack, AI/ML, Contact,
+      and a Resume button
+   2. Hero: name, role, introduction, call-to-action buttons and a 3D technology
+      system
+   3. Highlights: four summary cards
+   4. About: who I am, with a 3D architecture object
+   5. Engineering Journey: a timeline of seven stages
+   6. Experience: my current role and responsibilities
+   7. Projects: four project cards, case studies and a side-by-side comparison
+   8. Tech Stack: a 3D view and filterable technology cards
+   9. AI / ML: what I have applied and what I am learning
+  10. How I Build: my five-step process
+  11. Contact: LinkedIn, GitHub, email and resume
+  12. Footer: links and back-to-top button
+
+Main text
+---------
+  Headline    Building real-world software, automation, and AI-powered
+              applications.
+  About       I build practical software that solves real problems.
+  Contact     Let's build something useful.
+
+Built with
+----------
+React 18, Vite 5, Tailwind CSS 3, Framer Motion, Three.js (React Three Fiber and
+drei) and Lucide icons. It builds to static files and is set up for GitHub and
+Vercel.
+
+Notable behaviour
+-----------------
+  - Experience is calculated automatically from my joining date.
+  - Works on desktop and mobile.
+  - Visitors without WebGL, or who prefer reduced motion, get simple 2D versions
+    of the 3D scenes.
+  - Only one 3D scene runs at a time, to keep the page responsive.
+
+Where to edit the content
+-------------------------
+  Links and name      src/data/site.js
+  Joining date        src/data/tenure.js
+  Role and journey    src/data/experience.js
+  Projects            src/data/projects.js
+  Skills              src/data/technologies.js
+
+
+================================================================================
+17. STILL TO COMPLETE
+================================================================================
+
+  - Update the resume PDF: it does not have the IT asset project or my joining
+    date yet.
+  - Confirm the real website domain. The site currently uses
+    https://sanjaikumar.dev/ as a placeholder.
+  - Add the internship dates and the SSLC year.
+  - Consider adding education, certifications and the internship to the website.
+    They are only on the resume now.

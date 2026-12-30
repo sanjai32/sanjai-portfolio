@@ -1,23 +1,22 @@
-/**
- * Company name, dates and any other specifics are intentionally left as
- * placeholders — fill them in from `company` / `period` below when available.
- */
+import { joinedLabel, tenure } from './tenure'
+
+/** `period` and the experience highlight update themselves — see tenure.js. */
 
 export const experience = [
   {
     role: 'Junior Software Developer',
-    company: 'RediSolve Software Private Limited', // TODO: replace with real company
-    period: 'Approximately 1 year', // TODO: replace with real dates
+    company: 'RediSolve Software Private Limited',
+    period: `${joinedLabel} – Present · ${tenure.exact}`,
     current: true,
     intro:
-      'Working across the full stack on applications that are in real, day-to-day production use — an assessment platform, a multi-tenant court case automation platform and a document-processing platform.',
+      'Working across the full stack on applications that are in real, day-to-day production use — a face-verified IT asset system, an assessment platform, a multi-tenant court case automation platform and a document-processing platform.',
     responsibilities: [
       { label: 'Full-stack development', text: 'Building applications end to end, from API design through to the interface.' },
       { label: 'Django backend development', text: 'REST APIs, authentication, role-based access and business logic.' },
-      { label: 'FastAPI development', text: 'Async endpoints handling file uploads and long-running document jobs.' },
-      { label: 'React frontend development', text: 'Assessment interfaces and role-specific court case dashboards.' },
+      { label: 'FastAPI development', text: 'Async APIs for asset handovers, file uploads and long-running document jobs.' },
+      { label: 'React frontend development', text: 'Asset management, assessment interfaces and role-specific court case dashboards.' },
       { label: 'Flutter application development', text: 'Mobile client for the document-processing platform.' },
-      { label: 'AI integration', text: 'Wiring a locally hosted model into an answer-validation workflow.' },
+      { label: 'AI integration', text: 'Face verification for asset handovers, and a locally hosted model for answer validation.' },
       { label: 'Automation', text: 'Selenium flows that navigate official court portals unattended, on a schedule.' },
       { label: 'OCR', text: 'PaddleOCR, EasyOCR and Tesseract across extraction and document pipelines.' },
       { label: 'PDF processing', text: 'Routing document operations across specialised PDF engines.' },
@@ -34,6 +33,7 @@ export const experience = [
       'OCR',
       'MySQL',
       'PostgreSQL',
+      'MongoDB',
       'Linux',
       'Git',
     ],
@@ -41,8 +41,8 @@ export const experience = [
 ]
 
 export const highlights = [
-  { value: '1 Year', label: 'Professional development experience', tone: 'cyan' },
-  { value: '3', label: 'Major application areas', tone: 'blue' },
+  { value: tenure.short, label: 'Professional development experience', tone: 'cyan' },
+  { value: '4', label: 'Applications in real use', tone: 'blue' },
   { value: 'Full Stack', label: 'Backend + frontend + mobile', tone: 'violet' },
   { value: 'AI + Automation', label: 'Real-world AI and automation workflows', tone: 'magenta' },
 ]
@@ -80,6 +80,12 @@ export const journey = [
   },
   {
     step: '06',
+    title: 'Face-Verified Asset System',
+    text: 'Built an IT asset system on my own, end to end, with face-scan handovers, HR sync and ML insights.',
+    tone: 'magenta',
+  },
+  {
+    step: '07',
     title: 'Machine Learning Exploration',
     text: 'Now working outward from applied AI integration into the ML and deep-learning fundamentals underneath it.',
     tone: 'magenta',

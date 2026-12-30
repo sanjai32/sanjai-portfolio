@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
+import AssetCaseStudy from './AssetCaseStudy'
 import AssessmentCaseStudy from './AssessmentCaseStudy'
 import PdfCaseStudy from './PdfCaseStudy'
 import CourtCaseStudy from './CourtCaseStudy'
@@ -8,12 +9,14 @@ import { getProject } from '../../data/projects'
 import { suspendScenes } from '../3d/sceneGate'
 
 const BODIES = {
+  asset: AssetCaseStudy,
   assessment: AssessmentCaseStudy,
   court: CourtCaseStudy,
   pdf: PdfCaseStudy,
 }
 
 const ACCENT = {
+  magenta: { text: 'text-acc-magenta', bar: 'from-fuchsia-400 to-violet-500', glow: 'rgba(217,70,239,0.2)' },
   cyan: { text: 'text-acc-cyan', bar: 'from-cyan-400 to-blue-500', glow: 'rgba(34,211,238,0.2)' },
   violet: { text: 'text-acc-violet', bar: 'from-violet-400 to-fuchsia-500', glow: 'rgba(139,92,246,0.2)' },
   blue: { text: 'text-acc-blue', bar: 'from-blue-400 to-cyan-400', glow: 'rgba(59,130,246,0.2)' },

@@ -4,6 +4,7 @@ import Reveal, { RevealGroup, RevealItem } from './ui/Reveal'
 import TiltCard from './ui/TiltCard'
 import { SectionGlow } from './ui/Ambient'
 import { experience } from '../data/experience'
+import { tenure } from '../data/tenure'
 
 export default function Experience() {
   return (
@@ -16,7 +17,7 @@ export default function Experience() {
           eyebrow="Experience"
           title="Applications that are"
           accentWord="actually in use."
-          lede="Approximately one year of professional development work — building and maintaining systems that people depend on day to day."
+          lede={`${tenure.short} of professional development work — building and maintaining systems that people depend on day to day.`}
           accent="blue"
         />
 

@@ -6,12 +6,13 @@ import Reveal, { RevealGroup, RevealItem } from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
 import TiltCard from './ui/TiltCard'
 import { SectionGlow } from './ui/Ambient'
+import { tenure } from '../data/tenure'
 import { aboutArchitecture, stackCaption } from '../data/stack'
 import { useRenderTier } from '../hooks/useEnvironment'
 
 const FACTS = [
   { icon: Compass, label: 'Current Role', value: 'Junior Software Developer', tone: 'text-acc-cyan' },
-  { icon: Timer, label: 'Experience', value: '~1 Year', tone: 'text-acc-blue' },
+  { icon: Timer, label: 'Experience', value: tenure.exact, tone: 'text-acc-blue' },
   { icon: Layers, label: 'Focus', value: 'Full-Stack Development', tone: 'text-acc-violet' },
   { icon: BrainCircuit, label: 'Exploring', value: 'Machine Learning & AI', tone: 'text-acc-magenta' },
 ]
@@ -73,10 +74,10 @@ export default function About() {
                   engineering.
                 </p>
                 <p>
-                  The three systems in my portfolio are all in real, day-to-day use — an assessment platform with a
+                  The four systems in my portfolio are all in real, day-to-day use — a face-verified IT asset system, an assessment platform with a
                   locally hosted model, a multi-tenant platform that automates court case tracking across four High
                   Courts, and a document-processing platform on web and mobile. Each one started from a workflow
-                  someone was doing by hand.
+                  that was slow, manual or hard to track.
                 </p>
               </div>
             </Reveal>

@@ -236,7 +236,51 @@ export function CourtArt() {
   )
 }
 
+/** Face scan on the left, the assets it unlocks on the right. */
+export function AssetArt() {
+  const assets = [
+    ['Laptop', 'Issued', '#F0ABFC'],
+    ['Security key', 'Available', '#6EE7B7'],
+    ['Headset', 'Issued', '#F0ABFC'],
+    ['Access key', 'Maintenance', '#FCD34D'],
+  ]
+  return (
+    <Frame tint="rgba(217,70,239,0.15)">
+      <svg viewBox="0 0 320 190" className="h-full w-full" role="img" aria-label="A face scan confirming an asset handover">
+        {/* scan frame */}
+        <g fill="none" stroke="#D946EF" strokeWidth="2" strokeLinecap="round">
+          <path d="M34 62V46h16 M106 46h16v16 M122 118v16h-16 M50 134H34v-16" />
+        </g>
+        <g fill="none" stroke="#e2e8f0" strokeOpacity="0.75" strokeWidth="1.5">
+          <ellipse cx="78" cy="83" rx="17" ry="21" />
+          <path d="M48 126c4-14 16-18 30-18s26 4 30 18" />
+        </g>
+        <path d="M40 88h76" stroke="#22D3EE" strokeWidth="1.5" />
+        <text x="78" y="153" textAnchor="middle" fill="#6EE7B7" fontSize="8" fontFamily="ui-monospace, monospace">
+          Face verified
+        </text>
+
+        <path d="M130 90h22" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="4 4" />
+
+        {assets.map(([name, status, color], i) => (
+          <g key={name} transform={`translate(160 ${35 + i * 31})`}>
+            <rect width="134" height="25" rx="6" fill="#0b0b0f" stroke="#ffffff" strokeOpacity="0.12" />
+            <circle cx="12" cy="12.5" r="3" fill={color} />
+            <text x="22" y="15.5" fill="#e2e8f0" fontSize="8" fontFamily="ui-monospace, monospace">
+              {name}
+            </text>
+            <text x="126" y="15.5" textAnchor="end" fill={color} fontSize="7" fontFamily="ui-monospace, monospace">
+              {status}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </Frame>
+  )
+}
+
 export const PROJECT_ART = {
+  asset: AssetArt,
   assessment: AssessmentArt,
   court: CourtArt,
   pdf: PdfArt,

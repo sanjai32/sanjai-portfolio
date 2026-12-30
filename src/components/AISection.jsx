@@ -1,4 +1,4 @@
-import { Cpu, GraduationCap, ScanEye, Sparkles } from 'lucide-react'
+import { Cpu, GraduationCap, ScanEye, ScanFace, Sparkles } from 'lucide-react'
 import Stage from './3d/Stage'
 import { NeuralNetwork } from './3d/lazy'
 import { NetworkFallback } from './3d/Fallbacks'
@@ -11,6 +11,11 @@ import { useRenderTier } from '../hooks/useEnvironment'
 
 /** Applied AI already shipped, kept clearly separate from what's being learned. */
 const APPLIED = [
+  {
+    icon: ScanFace,
+    title: 'Face recognition & ML insights',
+    text: 'InsightFace verifies every asset handover, while scikit-learn models flag unusual activity and score maintenance risk.',
+  },
   {
     icon: Cpu,
     title: 'Local LLM integration',
@@ -76,7 +81,7 @@ export default function AISection() {
             </div>
           </Reveal>
 
-          <RevealGroup className="mt-7 grid gap-3.5 md:grid-cols-3">
+          <RevealGroup className="mt-7 grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
             {APPLIED.map(({ icon: Icon, title, text }) => (
               <RevealItem key={title}>
                 <TiltCard className="group h-full rounded-3xl glass hairline p-6" intensity={8} lift={12}>

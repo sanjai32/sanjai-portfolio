@@ -5,6 +5,7 @@ import { HeroScene } from './3d/lazy'
 import { OrbitFallback } from './3d/Fallbacks'
 import { heroTech } from '../data/technologies'
 import { site } from '../data/site'
+import { tenure } from '../data/tenure'
 import { useIsTouch, useRenderTier } from '../hooks/useEnvironment'
 
 const ease = [0.22, 1, 0.36, 1]
@@ -75,7 +76,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.p variants={rise} className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
-              Full-stack developer with approximately 1 year of professional experience building
+              Full-stack developer with {tenure.short} of professional experience building
               production-oriented applications using Python, Django, React, FastAPI, Flutter, Selenium, OCR and AI
               technologies.
             </motion.p>

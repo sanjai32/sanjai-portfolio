@@ -1,5 +1,5 @@
 /**
- * The three real projects. Everything here reflects work actually done —
+ * The four real projects, newest first. Everything here reflects work actually done —
  * no invented metrics, user counts, accuracy figures or performance claims.
  *
  * Node `pos` values are [x, y, z] in an abstract unit space; the 3D scenes
@@ -9,8 +9,116 @@
 export const projects = [
   /* ────────────────────────────── 01 ────────────────────────────── */
   {
-    id: 'assessment',
+    id: 'asset',
     number: '01',
+    title: 'Smart IT Asset Circulation System',
+    category: 'Face Recognition / Full Stack / ML',
+    categoryShort: 'Biometrics + Asset Tracking',
+    accent: 'magenta',
+    status: 'Latest project — in daily use',
+    summary:
+      'A face-verified web app that lets an IT team issue, return and track company assets — laptops, security keys, headsets and access keys — in real time, with HR system sync, automated email reminders and ML-based anomaly detection.',
+    description: [
+      'I built this system for the IT team as the sole developer, from the database layer to the user interface. It is deployed and in daily use.',
+      "An asset is issued or returned only after a live face scan confirms the employee. Administrators sign in with their face too, so there are no passwords. Employee records stay in line with the company's HR system automatically.",
+      'I handled every stage: requirements with the IT team, database design, the backend API, the face-recognition and machine-learning features, the frontend, security hardening, automated tests and deployment.',
+    ],
+    problem:
+      'The IT team needed to know who holds which asset at any moment. With manual entries, it is difficult to prove who took an asset, follow up on late returns or keep employee records in line with HR.',
+    solution:
+      'A React and FastAPI application where every handover is confirmed by a live face scan and logged. Employee records sync from HR every 15 minutes, overdue reminders send themselves, and access is controlled by role on the server as well as in the UI.',
+    metrics: [
+      { value: '82,000+', label: 'Records held in the system' },
+      { value: '225', label: 'Automated tests with pytest' },
+      { value: '~97 req/s', label: 'Load-tested with 20 concurrent administrators and no errors' },
+      { value: '15 min', label: 'Interval for automatic HR record sync' },
+    ],
+    pipeline: [
+      { id: 'select', label: 'Select', text: 'The administrator picks the asset to issue or return.' },
+      { id: 'scan', label: 'Scan', text: 'The employee completes a live face scan.' },
+      { id: 'verify', label: 'Verify', text: 'The scan confirms who they are. It is single-use and expires after 5 minutes.' },
+      { id: 'record', label: 'Record', text: 'Asset status, history and the audit trail are updated.' },
+      { id: 'notify', label: 'Notify', text: 'An itemised receipt goes out by email.' },
+      { id: 'remind', label: 'Remind', text: 'Overdue reminders repeat until the asset comes back.' },
+    ],
+    contribution: [
+      'Gathered requirements with the IT team and improved the system from user feedback after launch.',
+      'Designed the MongoDB database, which holds 82,000+ records, with verified backups before every data change.',
+      'Built the FastAPI backend, including face recognition, HR sync, role-based access and the email queue.',
+      'Added machine-learning insights that flag unusual activity and assets at risk of needing maintenance.',
+      'Developed the React interface and tested every page and dialog at common laptop sizes.',
+      'Handled security hardening, 225 automated tests, and deployment on Linux with HTTPS.',
+    ],
+    highlights: ['In Daily Use', 'Face Verification', 'Sole Developer', '225 Automated Tests'],
+    cardStack: ['React 19', 'FastAPI', 'MongoDB', 'InsightFace', 'scikit-learn', 'OpenCV', 'pytest'],
+    stack: {
+      Frontend: ['React 19', 'Vite', 'Tailwind CSS 4', 'React Router', 'Framer Motion', 'Axios', 'Lucide icons'],
+      Backend: ['Python', 'FastAPI', 'Pydantic', 'Uvicorn'],
+      Database: ['MongoDB', 'PyMongo (async)'],
+      'Face recognition': ['InsightFace', 'ArcFace', 'ONNX Runtime', 'OpenCV'],
+      'Machine learning': ['scikit-learn', 'Isolation Forest', 'Random Forest'],
+      Integrations: ['SQL Server (ODBC, read-only)', 'SMTP email'],
+      Security: ['AES-256-GCM', 'HTTPS (TLS 1.3)', 'Rate limiting', 'Server-side sessions'],
+      Quality: ['pytest', 'ESLint'],
+      Deployment: ['Linux', 'systemd'],
+    },
+    features: [
+      { title: 'Face-verified handovers', text: 'Assets are issued or returned only after a live face scan confirms the employee.' },
+      { title: 'Passwordless admin sign-in', text: "Administrators sign in with their face, matched only against administrators' faces." },
+      { title: 'Asset management', text: 'Asset groups, statuses and full history, with bulk status change, search, filters and CSV export.' },
+      { title: 'HR system sync', text: 'Employee records sync every 15 minutes. Leavers and excluded departments are deactivated automatically.' },
+      { title: 'Email receipts and reminders', text: 'Itemised issue and return receipts, plus overdue reminders that repeat until the asset is returned.' },
+      { title: 'Recipient rules', text: 'Email rules by department and asset group, plus a shared CC list, set from the admin panel.' },
+      { title: 'Role-based access', text: 'Super Admin and Admin roles, with per-page access by role or individual user.' },
+      { title: 'Dashboard and ML insights', text: 'Live counts, daily activity, unusual-activity flags and maintenance-risk scoring.' },
+      { title: 'Audit trail', text: 'Sign-ins, scans, issues, returns, settings changes and exports are logged with the admin responsible.' },
+    ],
+    engineering: [
+      { title: 'Encrypted biometrics', text: 'Face templates and photos are encrypted at rest with AES-256-GCM.' },
+      { title: 'Replay protection', text: 'Each face scan can be used only once and expires after 5 minutes.' },
+      { title: 'Reliable email delivery', text: 'A background outbox queue retries failures. Each email is claimed in one atomic step, so several server instances never send it twice.' },
+      { title: 'Load-tested', text: 'About 97 requests per second with 20 concurrent administrators and no errors.' },
+      { title: 'Safe HR integration', text: 'The HR database is strictly read-only, and a preview shows exactly who would change before a sync runs.' },
+      { title: 'Responsive UI', text: 'Tested down to 14-inch screens with display scaling, with a custom dropdown that always fits on screen.' },
+    ],
+    note: 'Internal details such as server addresses and employee data are left out because this page is public.',
+    architecture: {
+      caption: 'Face scan confirms the person → handover is recorded → email and insights follow',
+      nodes: [
+        { id: 'admin', label: 'IT Administrator', sub: 'Face sign-in', kind: 'actor', tone: 'slate', pos: [0, 6.2, 0], detail: 'Signs in with a face scan, with no password, and runs the handover.' },
+        { id: 'ui', label: 'React Frontend', sub: 'React 19 · Vite', kind: 'ui', tone: 'blue', pos: [0, 4.4, 0], detail: 'Handovers, assets, people, settings and the dashboard.' },
+        { id: 'api', label: 'FastAPI', sub: 'Async backend', kind: 'api', tone: 'cyan', pos: [0, 2.6, 0], detail: 'Sessions, rate limiting and role-based access, enforced on the server.' },
+        { id: 'hr', label: 'HR System', sub: 'SQL Server', kind: 'external', tone: 'slate', pos: [3.6, 2.6, 0.3], detail: 'The source of employee records. The connection is strictly read-only.' },
+        { id: 'face', label: 'Face Verification', sub: 'InsightFace', kind: 'ai', tone: 'magenta', pos: [-3.6, 0.8, 0.3], detail: 'Confirms the employee from a live scan that is single-use and expires after 5 minutes.' },
+        { id: 'flow', label: 'Issue / Return', sub: 'Handover logic', kind: 'flow', tone: 'cyan', pos: [0, 0.8, 0], detail: 'Completes a handover only after the face scan is confirmed.' },
+        { id: 'sync', label: 'HR Sync', sub: 'Every 15 minutes', kind: 'engine', tone: 'violet', pos: [3.6, 0.8, 0.3], detail: 'Updates employee records and deactivates leavers automatically.' },
+        { id: 'db', label: 'MongoDB', sub: 'Assets · audit trail', kind: 'store', tone: 'violet', pos: [0, -1.2, 0], detail: 'Assets, people, history and the audit trail, with face data encrypted at rest.' },
+        { id: 'ml', label: 'ML Insights', sub: 'scikit-learn', kind: 'ai', tone: 'magenta', pos: [-3.2, -3.1, 0.3], detail: 'Isolation Forest flags unusual activity, and Random Forest scores maintenance risk.' },
+        { id: 'outbox', label: 'Email Outbox', sub: 'Automatic retries', kind: 'engine', tone: 'blue', pos: [3.2, -3.1, 0.3], detail: 'A background queue that claims each email once, so nothing is sent twice.' },
+        { id: 'dash', label: 'Dashboard', sub: 'Live analytics', kind: 'ui', tone: 'blue', pos: [-3.2, -4.9, 0], detail: 'Live counts, daily issue and return activity, and ML insights.' },
+        { id: 'mail', label: 'Receipts & Reminders', sub: 'SMTP', kind: 'external', tone: 'slate', pos: [3.2, -4.9, 0], detail: 'Itemised receipts, and overdue reminders that repeat until the asset is back.' },
+      ],
+      edges: [
+        { from: 'admin', to: 'ui' },
+        { from: 'ui', to: 'api' },
+        { from: 'api', to: 'face' },
+        { from: 'api', to: 'flow' },
+        { from: 'face', to: 'flow' },
+        { from: 'hr', to: 'sync' },
+        { from: 'sync', to: 'db' },
+        { from: 'flow', to: 'db' },
+        { from: 'db', to: 'ml' },
+        { from: 'db', to: 'outbox' },
+        { from: 'ml', to: 'dash' },
+        { from: 'outbox', to: 'mail' },
+      ],
+    },
+  },
+
+  /* ────────────────────────────── 02 ────────────────────────────── */
+  {
+    id: 'assessment',
+    number: '02',
     title: 'AI-Powered Assessment Platform',
     category: 'AI / Full Stack / Assessment',
     categoryShort: 'AI + Assessments',
@@ -82,10 +190,10 @@ export const projects = [
     },
   },
 
-  /* ────────────────────────────── 02 ────────────────────────────── */
+  /* ────────────────────────────── 03 ────────────────────────────── */
   {
     id: 'court',
-    number: '02',
+    number: '03',
     title: 'Court Case Management & Automation Platform',
     category: 'Legal Tech / Automation / Full Stack',
     categoryShort: 'Automation + Multi-tenant',
@@ -183,10 +291,10 @@ export const projects = [
     },
   },
 
-  /* ────────────────────────────── 03 ────────────────────────────── */
+  /* ────────────────────────────── 04 ────────────────────────────── */
   {
     id: 'pdf',
-    number: '03',
+    number: '04',
     title: 'PDF Processing & Document Tools',
     category: 'Document Processing / FastAPI / Flutter',
     categoryShort: 'Document Processing',
@@ -291,6 +399,15 @@ export const projects = [
 
 /** Side-by-side view used by the comparison section. */
 export const projectComparison = [
+  {
+    id: 'asset',
+    project: 'IT Asset System',
+    backend: 'FastAPI',
+    frontend: 'React',
+    focus: 'Face Recognition + ML',
+    signature: 'Every handover confirmed by a live face scan and logged.',
+    accent: 'magenta',
+  },
   {
     id: 'assessment',
     project: 'Assessment Platform',

@@ -1,6 +1,6 @@
 # Sanjai Kumar — Developer Portfolio
 
-A personal portfolio for **Sanjai Kumar**, Junior Software Developer — built as an interactive 3D site around three real projects rather than a list of technologies.
+A personal portfolio for **Sanjai Kumar**, Junior Software Developer — built as an interactive 3D site around four real projects rather than a list of technologies.
 
 > Building real-world software, automation, and AI-powered applications.
 
@@ -14,17 +14,18 @@ A personal portfolio for **Sanjai Kumar**, Junior Software Developer — built a
 | **About** | Split layout with a 3D abstract object representing the data / logic / interface layers of an application. |
 | **Engineering Journey** | Scroll-pinned horizontal rail — the timeline advances as you scroll, with the background responding to the active stage. |
 | **Experience** | Current role, real responsibilities, and the working stack. |
-| **Projects** | Three large cards, each opening a full-screen case study with an interactive 3D architecture diagram. |
+| **Projects** | Four large cards, each opening a full-screen case study with an interactive 3D architecture diagram. |
 | **Tech Stack** | Rotatable 3D technology ecosystem, plus a filterable card wall with per-technology detail modals. |
 | **AI / ML** | A neural-network-inspired scene, separating AI already shipped from what's actively being learned. |
 | **How I Build** | Five-stage process, cards that tilt toward the cursor. |
 | **Contact** | Cinematic close with a 3D object behind the content. |
 
-### The three case studies
+### The four case studies
 
-1. **AI-Powered Assessment Platform** — Django + DRF + React, proctored/unproctored modes, a trained monitoring model, and a locally hosted DeepSeek 32B validating candidate answers.
-2. **PDF Processing & Document Tools** — FastAPI backend and a Flutter mobile client, routing document operations across PyMuPDF, pypdf, pikepdf, pdfplumber, pdf2docx, WeasyPrint, OCRmyPDF, OpenCV and more.
-3. **Automated Web Data Extraction** — Django + React with Selenium driving real browsers through dynamic official sites, and PaddleOCR / EasyOCR clearing image and CAPTCHA steps.
+1. **Smart IT Asset Circulation System** — FastAPI + React + MongoDB, with InsightFace verifying every handover, HR sync, email reminders and scikit-learn insights.
+2. **AI-Powered Assessment Platform** — Django + DRF + React, proctored/unproctored modes, a trained monitoring model, and a locally hosted DeepSeek 32B validating candidate answers.
+3. **PDF Processing & Document Tools** — FastAPI backend and a Flutter mobile client, routing document operations across PyMuPDF, pypdf, pikepdf, pdfplumber, pdf2docx, WeasyPrint, OCRmyPDF, OpenCV and more.
+4. **Automated Web Data Extraction** — Django + React with Selenium driving real browsers through dynamic official sites, and PaddleOCR / EasyOCR clearing image and CAPTCHA steps.
 
 ---
 
@@ -60,7 +61,7 @@ Everything you need to edit lives in **`src/data/`** — no component changes re
 | File | Contains |
 | --- | --- |
 | `src/data/site.js` | Name, role, and **all external links** (GitHub, LinkedIn, email, resume). |
-| `src/data/projects.js` | The three projects, including the node/edge graphs that drive the 3D architecture diagrams. |
+| `src/data/projects.js` | The four projects, including the node/edge graphs that drive the 3D architecture diagrams. |
 | `src/data/technologies.js` | Every technology, grouped by category, with "how I use it" and which projects it appears in. |
 | `src/data/experience.js` | Role, responsibilities, highlights, journey stages, build process, and current learning. |
 
@@ -69,7 +70,7 @@ Everything you need to edit lives in **`src/data/`** — no component changes re
 1. **Links** — set the real URLs in `src/data/site.js`, then flip `linksArePlaceholders` to `false` to hide the placeholder note under the contact section.
    `links.email` accepts either a bare address or a full `mailto:` URI.
 2. **Resume** — drop your PDF at `public/resume.pdf`.
-3. **Company & dates** — fill in `company` and `period` in `src/data/experience.js`.
+3. **Joining date** — set in `src/data/tenure.js`. Experience is calculated from it on every page load.
 4. **Domain** — replace `https://sanjaikumar.dev/` in `index.html` (canonical + `og:url`), `public/robots.txt` and `public/sitemap.xml`.
 
 ### Editing an architecture diagram

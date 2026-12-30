@@ -13,7 +13,7 @@ export const techCategories = [
       {
         name: 'Python',
         use: 'Primary language across backend services, automation scripts, document processing and AI workflows.',
-        projects: ['Assessment Platform', 'PDF Platform', 'Court Case Platform'],
+        projects: ['IT Asset System', 'Assessment Platform', 'PDF Platform', 'Court Case Platform'],
       },
       {
         name: 'Django',
@@ -27,18 +27,18 @@ export const techCategories = [
       },
       {
         name: 'FastAPI',
-        use: 'Async API layer for the PDF platform — file uploads, long-running document jobs and typed request models.',
-        projects: ['PDF Platform'],
+        use: 'Async APIs behind the asset system and the PDF platform — handovers, file uploads and long-running jobs.',
+        projects: ['IT Asset System', 'PDF Platform'],
       },
       {
         name: 'Uvicorn',
-        use: 'ASGI server running the FastAPI document-processing service.',
-        projects: ['PDF Platform'],
+        use: 'ASGI server running my FastAPI services.',
+        projects: ['IT Asset System', 'PDF Platform'],
       },
       {
         name: 'Pydantic',
-        use: 'Request/response validation and typed configuration for document-processing endpoints.',
-        projects: ['PDF Platform'],
+        use: 'Request/response validation and typed configuration for FastAPI endpoints.',
+        projects: ['IT Asset System', 'PDF Platform'],
       },
     ],
   },
@@ -50,20 +50,20 @@ export const techCategories = [
     items: [
       {
         name: 'React',
-        use: 'Building the interfaces for the assessment platform and the court case dashboard.',
-        projects: ['Assessment Platform', 'Court Case Platform'],
+        use: 'Building the interfaces for the asset system, the assessment platform and the court case dashboard.',
+        projects: ['IT Asset System', 'Assessment Platform', 'Court Case Platform'],
       },
       {
         name: 'JavaScript',
         use: 'Application logic, API integration and interactive behaviour on the client.',
-        projects: ['Assessment Platform', 'Court Case Platform'],
+        projects: ['IT Asset System', 'Assessment Platform', 'Court Case Platform'],
       },
       { name: 'HTML', use: 'Semantic, accessible markup as the base of every interface I build.', projects: [] },
       { name: 'CSS', use: 'Layout, responsive behaviour and component styling.', projects: [] },
       {
         name: 'Tailwind CSS',
         use: 'Utility-first styling for building consistent UI quickly without fighting a stylesheet.',
-        projects: [],
+        projects: ['IT Asset System'],
       },
       {
         name: 'Zustand',
@@ -73,7 +73,7 @@ export const techCategories = [
       {
         name: 'Axios',
         use: 'HTTP layer with interceptors for auth tokens and consistent API error handling.',
-        projects: ['Court Case Platform'],
+        projects: ['IT Asset System', 'Court Case Platform'],
       },
       {
         name: 'React Hook Form',
@@ -108,6 +108,16 @@ export const techCategories = [
     blurb: 'Integrated in production, still actively learning the theory.',
     items: [
       {
+        name: 'InsightFace',
+        use: 'Face recognition (ArcFace, run on ONNX Runtime) that verifies asset handovers and admin sign-in.',
+        projects: ['IT Asset System'],
+      },
+      {
+        name: 'scikit-learn',
+        use: 'Isolation Forest to flag unusual activity and Random Forest to score maintenance risk.',
+        projects: ['IT Asset System'],
+      },
+      {
         name: 'DeepSeek 32B',
         use: 'Locally hosted model used to validate candidate answers on the assessment platform.',
         projects: ['Assessment Platform'],
@@ -129,13 +139,13 @@ export const techCategories = [
       },
       {
         name: 'Computer Vision',
-        use: 'Image preprocessing for scans, CAPTCHA handling and document pipelines.',
-        projects: ['PDF Platform', 'Court Case Platform'],
+        use: 'Face verification, plus image preprocessing for scans, CAPTCHAs and document pipelines.',
+        projects: ['IT Asset System', 'PDF Platform', 'Court Case Platform'],
       },
       {
         name: 'Machine Learning',
-        use: 'Actively learning — currently working through the fundamentals alongside applied AI integration.',
-        projects: [],
+        use: 'Applied through scikit-learn in the IT asset system, while I keep working through the fundamentals.',
+        projects: ['IT Asset System'],
         learning: true,
       },
     ],
@@ -240,7 +250,7 @@ export const techCategories = [
       { name: 'openpyxl', use: 'Reading and writing Excel workbooks.', projects: ['PDF Platform'] },
       { name: 'xlsxwriter', use: 'Generating Excel output from extracted document data.', projects: ['PDF Platform'] },
       { name: 'mammoth', use: 'Converting Word documents to clean HTML during conversion flows.', projects: ['PDF Platform'] },
-      { name: 'OpenCV', use: 'Image preprocessing for scans, deskewing and cleanup before OCR.', projects: ['PDF Platform', 'Court Case Platform'] },
+      { name: 'OpenCV', use: 'Image processing for face scans, and deskewing and cleanup before OCR.', projects: ['IT Asset System', 'PDF Platform', 'Court Case Platform'] },
       { name: 'Pillow', use: 'Image handling, thumbnails and format conversion.', projects: ['PDF Platform'] },
       { name: 'NumPy', use: 'Array operations underpinning the image-processing steps.', projects: ['PDF Platform'] },
       { name: 'pi_heif', use: 'HEIF/HEIC image support so phone photos convert cleanly.', projects: ['PDF Platform'] },
@@ -264,13 +274,15 @@ export const techCategories = [
       },
       {
         name: 'MongoDB',
-        use: 'Document storage where the data does not fit a fixed relational shape.',
-        projects: [],
+        use: 'Main database for the IT asset system — assets, people, history and the audit trail.',
+        projects: ['IT Asset System'],
       },
+      { name: 'SQL Server', use: 'Read-only HR system integration over ODBC.', projects: ['IT Asset System'] },
+      { name: 'pytest', use: 'Automated testing — 225 tests on the IT asset system.', projects: ['IT Asset System'] },
       { name: 'REST APIs', use: 'Designing and consuming the API contracts between backend and clients.', projects: [] },
       { name: 'Git', use: 'Version control and collaboration on every project.', projects: [] },
       { name: 'GitHub', use: 'Hosting repositories and reviewing changes.', projects: [] },
-      { name: 'Linux', use: 'Primary development and deployment environment — Ubuntu on the server.', projects: [] },
+      { name: 'Linux', use: 'Primary development and deployment environment — Ubuntu on the server.', projects: ['IT Asset System'] },
       { name: 'Nginx', use: 'Reverse proxy and static file serving in front of the application.', projects: ['Court Case Platform'] },
       { name: 'Power BI', use: 'Building dashboards over cleaned datasets, with DAX measures and row-level security.', projects: [] },
     ],

@@ -19,9 +19,9 @@ export default function Projects() {
         <SectionHeading
           index="05"
           eyebrow="Featured Projects"
-          title="Three systems,"
+          title="Four systems,"
           accentWord="all in real use."
-          lede="An AI-assisted assessment platform, a multi-tenant court case automation platform, and a document-processing platform on web and mobile. Open any one for the full architecture."
+          lede="A face-verified IT asset system, an AI-assisted assessment platform, a multi-tenant court case automation platform, and a document-processing platform on web and mobile. Open any one for the full architecture."
           accent="cyan"
         />
 

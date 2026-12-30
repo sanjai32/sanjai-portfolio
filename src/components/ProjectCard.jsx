@@ -3,6 +3,13 @@ import TiltCard from './ui/TiltCard'
 import { PROJECT_ART } from './ProjectArt'
 
 const ACCENT = {
+  magenta: {
+    text: 'text-acc-magenta',
+    num: 'from-fuchsia-300/90 to-fuchsia-500/20',
+    border: 'group-hover:border-fuchsia-400/35',
+    glow: 'rgba(217,70,239,0.55)',
+    dot: '#D946EF',
+  },
   cyan: {
     text: 'text-acc-cyan',
     num: 'from-cyan-300/90 to-cyan-500/20',

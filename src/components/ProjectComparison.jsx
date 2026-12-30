@@ -5,6 +5,7 @@ import Reveal from './ui/Reveal'
 import { projectComparison } from '../data/projects'
 
 const ACCENT = {
+  magenta: { text: 'text-acc-magenta', dot: '#D946EF', glow: 'rgba(217,70,239,0.16)', border: 'border-fuchsia-400/35' },
   cyan: { text: 'text-acc-cyan', dot: '#22D3EE', glow: 'rgba(34,211,238,0.16)', border: 'border-cyan-400/35' },
   violet: { text: 'text-acc-violet', dot: '#8B5CF6', glow: 'rgba(139,92,246,0.16)', border: 'border-violet-400/35' },
   blue: { text: 'text-acc-blue', dot: '#3B82F6', glow: 'rgba(59,130,246,0.16)', border: 'border-blue-400/35' },
@@ -17,7 +18,7 @@ const ROWS = [
 ]
 
 /**
- * The comparison the brief asked for — as three linked panels rather than a
+ * The comparison the brief asked for — as linked panels rather than a
  * table, so it works on a phone and rewards hovering.
  */
 export default function ProjectComparison({ onOpen }) {
@@ -33,7 +34,7 @@ export default function ProjectComparison({ onOpen }) {
         </div>
       </Reveal>
 
-      <div className="mt-7 grid gap-3.5 lg:grid-cols-3">
+      <div className="mt-7 grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
         {projectComparison.map((item, i) => {
           const accent = ACCENT[item.accent] ?? ACCENT.cyan
           const isActive = active === item.id
